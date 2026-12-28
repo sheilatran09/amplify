@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.400
+Gym A has two prices, and they work in
+different ways.
+
+00:00:04.450 --> 00:00:08.043
+The join fee is $20. You pay it one time.
+
+00:00:08.093 --> 00:00:12.902
+Each visit is $15. You pay that again every
+time you go.
+
+00:00:12.952 --> 00:00:18.418
+The part you pay once is the starting value.
+The part that repeats is the rate.
+
+00:00:18.468 --> 00:00:24.310
+Here is the method. Start with the fee, then
+add the rate times the number of visits.
+
+00:00:24.360 --> 00:00:26.679
+Let's find the cost of 4 visits.
+
+00:00:26.729 --> 00:00:30.383
+Four visits at $15 each is $60.
+
+00:00:30.433 --> 00:00:33.812
+That covers the visits. We still need the join
+fee.
+
+00:00:33.862 --> 00:00:38.695
+20 plus 60 is 80. Four visits cost $80.
+
+00:00:38.745 --> 00:00:44.760
+Check by counting up: 20, 35, 50, 65, 80. It
+matches.
+
+00:00:44.810 --> 00:00:51.184
+If you got 60, you left out the join fee. If
+you got 140, you paid it 4 times.
+
+00:00:51.234 --> 00:00:53.527
+Now try one with new numbers.

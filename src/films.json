@@ -1,0 +1,109 @@
+{
+ "start": {
+  "title": "Join once, pay every visit",
+  "length": 54.627,
+  "chapters": [
+   {
+    "name": "What you need to know",
+    "start": 0.4
+   },
+   {
+    "name": "The method",
+    "start": 18.17
+   },
+   {
+    "name": "Work it out",
+    "start": 24.06
+   },
+   {
+    "name": "Check it",
+    "start": 38.45
+   }
+  ],
+  "lines": [
+   "Gym A has two prices, and they work in different ways.",
+   "The join fee is $20. You pay it one time.",
+   "Each visit is $15. You pay that again every time you go.",
+   "The part you pay once is the starting value. The part that repeats is the rate.",
+   "Here is the method. Start with the fee, then add the rate times the number of visits.",
+   "Let's find the cost of 4 visits.",
+   "Four visits at $15 each is $60.",
+   "That covers the visits. We still need the join fee.",
+   "20 plus 60 is 80. Four visits cost $80.",
+   "Check by counting up: 20, 35, 50, 65, 80. It matches.",
+   "If you got 60, you left out the join fee. If you got 140, you paid it 4 times.",
+   "Now try one with new numbers."
+  ]
+ },
+ "tie": {
+  "title": "When do two prices meet?",
+  "length": 65.891,
+  "chapters": [
+   {
+    "name": "What you need to know",
+    "start": 0.4
+   },
+   {
+    "name": "The method",
+    "start": 18.99
+   },
+   {
+    "name": "Work it out",
+    "start": 24.65
+   },
+   {
+    "name": "Check it",
+    "start": 45.66
+   }
+  ],
+  "lines": [
+   "Gym A costs less to join. Gym B costs less to visit. Which one is cheaper?",
+   "It depends on how many times you go.",
+   "At the start, Gym B costs $30 more, so its side goes down.",
+   "But on every visit, Gym A adds $5 more than Gym B. The gap gets smaller.",
+   "To find the tie, write a cost for each gym. Then set the two costs equal.",
+   "Gym A is 20 plus 15n. Gym B is 50 plus 10n. The letter n is the number of visits.",
+   "Subtract 10n from both sides. That leaves 20 plus 5n equals 50.",
+   "Subtract 20 from both sides. 5n equals 30.",
+   "Divide both sides by 5. n equals 6.",
+   "Check 6 in Gym A: 15 times 6 is 90, plus 20 is 110.",
+   "Check 6 in Gym B: 10 times 6 is 60, plus 50 is 110. The scale is level.",
+   "After 6 visits, the two gyms cost the same. Now try one with new numbers."
+  ]
+ },
+ "cheaper": {
+  "title": "A tie is not cheaper yet",
+  "length": 53.611,
+  "chapters": [
+   {
+    "name": "What you need to know",
+    "start": 0.4
+   },
+   {
+    "name": "The method",
+    "start": 8.33
+   },
+   {
+    "name": "Work it out",
+    "start": 14.61
+   },
+   {
+    "name": "Check it",
+    "start": 34.28
+   }
+  ],
+  "lines": [
+   "Finding the tie is a big step, but it isn't the answer yet.",
+   "Costing the same is not the same as costing less.",
+   "When a question asks which is cheaper first, find the tie. Then check the next whole visit.",
+   "At 6 visits, both gyms cost $110. The scale is level.",
+   "Now add one more visit to each side.",
+   "Gym A goes up by 15, to $125.",
+   "Gym B goes up by only 10, to $120.",
+   "So Gym B first costs less at 7 visits.",
+   "Why not 8 or 9? Gym B is cheaper there too, but 7 is the first time.",
+   "As an inequality: 50 plus 10n is less than 20 plus 15n, so n is greater than 6.",
+   "Visits are whole numbers, so the first one is 7. Now try one with new numbers."
+  ]
+ }
+}

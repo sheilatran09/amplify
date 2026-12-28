@@ -1,0 +1,192 @@
+{
+ "start": {
+  "title": "Join once, pay every visit",
+  "lines": [
+   [
+    "know",
+    "Gym A has two prices, and they work in different ways.",
+    "Gym eigh has two prices, and they work in different ways."
+   ],
+   [
+    "know",
+    "The join fee is $20. You pay it one time.",
+    "The join fee is twenty dollars. You pay it one time."
+   ],
+   [
+    "know",
+    "Each visit is $15. You pay that again every time you go.",
+    "Each visit is fifteen dollars. You pay that again, every time you go."
+   ],
+   [
+    "know",
+    "The part you pay once is the starting value. The part that repeats is the rate.",
+    ""
+   ],
+   [
+    "method",
+    "Here is the method. Start with the fee, then add the rate times the number of visits.",
+    ""
+   ],
+   [
+    "work",
+    "Let's find the cost of 4 visits.",
+    "Let's find the cost of four visits."
+   ],
+   [
+    "work",
+    "Four visits at $15 each is $60.",
+    "Four visits, at fifteen dollars each, is sixty dollars."
+   ],
+   [
+    "work",
+    "That covers the visits. We still need the join fee.",
+    ""
+   ],
+   [
+    "work",
+    "20 plus 60 is 80. Four visits cost $80.",
+    "Twenty plus sixty is eighty. Four visits cost eighty dollars."
+   ],
+   [
+    "check",
+    "Check by counting up: 20, 35, 50, 65, 80. It matches.",
+    "Check by counting up. Twenty. Thirty-five. Fifty. Sixty-five. Eighty. It matches."
+   ],
+   [
+    "check",
+    "If you got 60, you left out the join fee. If you got 140, you paid it 4 times.",
+    "If you got sixty, you left out the join fee. If you got one hundred forty, you paid it four times."
+   ],
+   [
+    "check",
+    "Now try one with new numbers.",
+    ""
+   ]
+  ]
+ },
+ "tie": {
+  "title": "When do two prices meet?",
+  "lines": [
+   [
+    "know",
+    "Gym A costs less to join. Gym B costs less to visit. Which one is cheaper?",
+    "Gym eigh costs less to join. Gym B costs less to visit. Which one is cheaper?"
+   ],
+   [
+    "know",
+    "It depends on how many times you go.",
+    ""
+   ],
+   [
+    "know",
+    "At the start, Gym B costs $30 more, so its side goes down.",
+    "At the start, Gym B costs thirty dollars more, so its side goes down."
+   ],
+   [
+    "know",
+    "But on every visit, Gym A adds $5 more than Gym B. The gap gets smaller.",
+    "But on every visit, Gym eigh adds five dollars more than Gym B. The gap gets smaller."
+   ],
+   [
+    "method",
+    "To find the tie, write a cost for each gym. Then set the two costs equal.",
+    ""
+   ],
+   [
+    "work",
+    "Gym A is 20 plus 15n. Gym B is 50 plus 10n. The letter n is the number of visits.",
+    "Gym eigh is twenty plus fifteen n. Gym B is fifty plus ten n. The letter n is the number of visits."
+   ],
+   [
+    "work",
+    "Subtract 10n from both sides. That leaves 20 plus 5n equals 50.",
+    "Subtract ten n from both sides. That leaves twenty plus five n equals fifty."
+   ],
+   [
+    "work",
+    "Subtract 20 from both sides. 5n equals 30.",
+    "Subtract twenty from both sides. Five n equals thirty."
+   ],
+   [
+    "work",
+    "Divide both sides by 5. n equals 6.",
+    "Divide both sides by five. n equals six."
+   ],
+   [
+    "check",
+    "Check 6 in Gym A: 15 times 6 is 90, plus 20 is 110.",
+    "Check six in Gym eigh. Fifteen times six is ninety, plus twenty is one hundred ten."
+   ],
+   [
+    "check",
+    "Check 6 in Gym B: 10 times 6 is 60, plus 50 is 110. The scale is level.",
+    "Check six in Gym B. Ten times six is sixty, plus fifty is one hundred ten. The scale is level."
+   ],
+   [
+    "check",
+    "After 6 visits, the two gyms cost the same. Now try one with new numbers.",
+    "After six visits, the two gyms cost the same. Now try one with new numbers."
+   ]
+  ]
+ },
+ "cheaper": {
+  "title": "A tie is not cheaper yet",
+  "lines": [
+   [
+    "know",
+    "Finding the tie is a big step, but it isn't the answer yet.",
+    ""
+   ],
+   [
+    "know",
+    "Costing the same is not the same as costing less.",
+    ""
+   ],
+   [
+    "method",
+    "When a question asks which is cheaper first, find the tie. Then check the next whole visit.",
+    ""
+   ],
+   [
+    "work",
+    "At 6 visits, both gyms cost $110. The scale is level.",
+    "At six visits, both gyms cost one hundred ten dollars. The scale is level."
+   ],
+   [
+    "work",
+    "Now add one more visit to each side.",
+    ""
+   ],
+   [
+    "work",
+    "Gym A goes up by 15, to $125.",
+    "Gym eigh goes up by fifteen, to one hundred twenty-five dollars."
+   ],
+   [
+    "work",
+    "Gym B goes up by only 10, to $120.",
+    "Gym B goes up by only ten, to one hundred twenty dollars."
+   ],
+   [
+    "work",
+    "So Gym B first costs less at 7 visits.",
+    "So Gym B first costs less at seven visits."
+   ],
+   [
+    "check",
+    "Why not 8 or 9? Gym B is cheaper there too, but 7 is the first time.",
+    "Why not eight, or nine? Gym B is cheaper there too, but seven is the first time."
+   ],
+   [
+    "check",
+    "As an inequality: 50 plus 10n is less than 20 plus 15n, so n is greater than 6.",
+    "As an inequality, fifty plus ten n is less than twenty plus fifteen n. So n is greater than six."
+   ],
+   [
+    "check",
+    "Visits are whole numbers, so the first one is 7. Now try one with new numbers.",
+    "Visits are whole numbers, so the first one is seven. Now try one with new numbers."
+   ]
+  ]
+ }
+}
