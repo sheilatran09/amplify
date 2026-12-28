@@ -72,7 +72,7 @@ function drawStage() {
 
 function drawData() {
   const m = metrics(events);
-  [[`${m.solved}/${count}`, 'k1'], [`${m.first}/${m.tried}`, 'k2'], [`${m.finished}/${m.helped}`, 'k3'], [`${m.recovered}/${m.helped}`, 'k4']].forEach(([v, id]) => {
+  [[`${m.solved}/${count}`, 'k1'], [`${m.first}/${m.tried}`, 'k2'], [`${m.finished}/${m.offers}`, 'k3'], [`${m.recovered}/${m.helped}`, 'k4']].forEach(([v, id]) => {
     if ($(id).textContent !== v) { $(id).textContent = v; $(id).classList.remove('pop'); void $(id).offsetWidth; $(id).classList.add('pop'); }
   });
   $('log').innerHTML = events.length ? events.slice().reverse().map(e => `<li><span>${e.t}s</span> ${[e.name, e.q, e.code, e.version ? 'new numbers' : ''].filter(Boolean).join(' · ')}</li>`).join('') : '<li>Answer a question to see events arrive.</li>';
@@ -96,7 +96,13 @@ function closeFilm(fresh) {
   if (!finished) track('film_skipped', { q: q().id, idea: q().idea });
   $('player').pause(); film = null; $('film').hidden = true;
   if (fresh && !solved && !played) $('ans').focus();
-  if (fresh && !solved && played) { version = 1; visits = 1; say(''); $('ans').value = ''; drawQuestion(); $('ans').focus(); }
+  if (fresh && !solved && played) {
+    if (version === 0) {
+      version = 1;
+      track('retry_started', { q: q().id, idea: q().idea, version });
+    }
+    visits = 1; say(''); $('ans').value = ''; drawQuestion(); $('ans').focus();
+  }
 }
 $('bigplay').onclick = () => { $('player').play().catch(() => say('The film could not start. Read the transcript, or try again.', 'no')); };
 $('player').addEventListener('play', () => { played = true; if (document.activeElement === $('bigplay')) $('player').focus({ preventScroll: true }); $('bigplay').hidden = true; $('tryit').textContent = 'Try new numbers'; $('tryit').className = 'btn'; });
