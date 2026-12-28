@@ -21,9 +21,21 @@ Each reviewer was a separate AI agent with its own role. None had helped build t
 | Math and curriculum teacher | Math errors, weak teaching, misdiagnosed answers | One question accepted the wrong gym's cost |
 | Hiring product leader | Overclaims and weak product thinking | The main measure had no fair comparison |
 | Struggling student and busy teacher (simulated) | Where each would give up | The setting had to be made on 32 devices, so it moved into the link |
-| Frontend and accessibility tester | Bugs with keyboard, zoom, no 3D and failed films | See below |
+| Frontend and accessibility tester | Bugs with keyboard, zoom, no 3D and failed films | Ten confirmed bugs, listed below |
 
-<!--QA-->
+### Bugs found in testing, all fixed
+1. A failed 3D download left an empty workspace. It now shows the table
+2. Keyboard focus was lost in four places
+3. The Next button could land off screen
+4. Double-clicks opened a film or logged two misses
+5. Holding Enter skipped ahead
+6. A missing caption file was reported as a missing film
+7. Three colors had too little contrast
+8. The menu covered focused controls on small phones
+9. Printing the plan dropped three cards
+10. The process page was still a placeholder
+
+Not covered: a real screen reader, Safari, Firefox or school Chromebooks.
 
 ## Human direction that changed the product
 1. "The on-ramps don't make sense." The idea became help matched to a mistake.

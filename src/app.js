@@ -32,11 +32,12 @@ if (webgl) document.fonts.load('800 92px "Lexend Variable"', '$20 join 15n').the
   go(0);
   const watch = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) go(Number(e.target.dataset.i)); }), { rootMargin: innerWidth <= 860 ? '-68% 0px -22% 0px' : '-45% 0px -45% 0px' });
   document.querySelectorAll('.step').forEach(s => watch.observe(s));
-}).catch(() => document.documentElement.classList.add('flat'));
+}).catch(() => { document.documentElement.classList.add('flat'); if (way === 'scale') { way = 'table'; drawStage(); } });
 else document.documentElement.classList.add('flat');
 
 /* ---------- lesson ---------- */
-let at = 0, version = 0, solved = false, visits = 1, way = webgl ? 'scale' : 'table', limit = [1, 2, 3].includes(Number(params.get('after'))) ? Number(params.get('after')) : 2, events = [], started = Date.now(), film = null, played = false, finished = false, lastCode = '';
+let at = 0, version = 0, solved = false, visits = 1, way = webgl ? 'scale' : 'table', limit = [1, 2, 3].includes(Number(params.get('after'))) ? Number(params.get('after')) : 2, events = [], started = Date.now(), film = null, played = false, finished = false, lastCode = '', tapped = -1e3;
+const justTapped = () => performance.now() - tapped < 450;
 const q = () => question(at, version);
 function track(name, data = {}) { events.push({ name, t: Math.round((Date.now() - started) / 1000), ...data }); drawData(); }
 
@@ -58,7 +59,7 @@ function drawStage() {
   $('n').value = n; $('nl').textContent = n;
   $('scalebox').hidden = way !== 'scale'; $('stage').hidden = way === 'scale';
   const ca = cost(a, n), cb = cost(b, n);
-  $('read').textContent = totals ? `${a.name} $${ca}, ${b.name} $${cb}. ${ca === cb ? 'Level: they cost the same.' : `${ca > cb ? a.name : b.name} costs more, so its side sinks.`}` : 'Yellow is the join fee. Each blue block is one visit.';
+  $('read').textContent = totals ? `${a.name} $${ca}, ${b.name} $${cb}. ${ca === cb ? `${way === 'scale' ? 'Level: they' : 'They'} cost the same.` : `${ca > cb ? a.name : b.name} costs more${way === 'scale' ? ', so its side goes down' : ''}.`}` : way === 'scale' ? 'Yellow is the join fee. Each blue block is one visit.' : 'Change the visits to see each cost grow.';
   if (scale) { scale.setNames([a.name, b.name]); scale.set(visitBlocks(`${at}-${version}a`, a, n), visitBlocks(`${at}-${version}b`, b, n)); }
   if (way === 'table') {
     const rows = Array.from({ length: n + 1 }, (_, i) => i), cell = (g, v) => totals ? `$${cost(g, v)}` : `${g.join} + ${g.per} × ${v}`;
@@ -83,7 +84,7 @@ function openFilm(key, reason) {
   film = key; played = finished = false; const f = films[key], v = $('player'), base = `${import.meta.env.BASE_URL}video/${key}`;
   $('ft').textContent = f.title; $('fq').textContent = `Your question: ${q().ask}`; $('film').hidden = false; $('bigplay').hidden = false; $('tryit').textContent = 'Keep trying without it'; $('tryit').className = 'btn alt';
   v.innerHTML = `<source src="${base}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="${base}.vtt" default><track kind="captions" srclang="es" label="Español (draft)" src="${base}.es.vtt">`;
-  v.poster = `${base}.jpg`; v.volume = .9; v.load();
+  v.poster = `${base}.jpg`; if (!v.dataset.set) { v.volume = .9; v.dataset.set = '1'; } v.load();
   $('chapters').innerHTML = f.chapters.map(c => `<button type="button" data-t="${c.start}">${c.name}</button>`).join('');
   $('script').textContent = f.lines.join(' ');
   track('help_shown', { q: q().id, idea: q().idea, code: `${key} (${reason})` });
@@ -98,8 +99,8 @@ function closeFilm(fresh) {
   if (fresh && !solved && played) { version = 1; visits = 1; say(''); $('ans').value = ''; drawQuestion(); $('ans').focus(); }
 }
 $('bigplay').onclick = () => { $('player').play().catch(() => say('The film could not start. Read the transcript, or try again.', 'no')); };
-$('player').addEventListener('play', () => { played = true; $('bigplay').hidden = true; $('tryit').textContent = 'Try new numbers'; $('tryit').className = 'btn'; });
-$('player').addEventListener('error', () => { $('bigplay').hidden = true; $('fq').textContent = 'The film did not load. Read the transcript below, then try new numbers.'; $('film').querySelector('details').open = true; played = true; $('tryit').textContent = 'Try new numbers'; }, true);
+$('player').addEventListener('play', () => { played = true; if (document.activeElement === $('bigplay')) $('player').focus({ preventScroll: true }); $('bigplay').hidden = true; $('tryit').textContent = 'Try new numbers'; $('tryit').className = 'btn'; });
+$('player').addEventListener('error', e => { if (e.target.tagName === 'TRACK') return; const lost = document.activeElement === $('bigplay'); $('bigplay').hidden = true; $('fq').textContent = 'The film did not load. Read the transcript below, then try new numbers.'; $('film').querySelector('details').open = true; played = true; $('tryit').textContent = 'Try new numbers'; if (lost) $('tryit').focus(); }, true);
 $('player').addEventListener('ended', () => { if (!finished) { finished = true; track('film_finished', { q: q().id, idea: q().idea }); } $('tryit').classList.add('ready'); });
 $('player').addEventListener('timeupdate', () => {
   if (!film) return; const t = $('player').currentTime, c = films[film].chapters;
@@ -109,18 +110,19 @@ $('chapters').onclick = e => { const b = e.target.closest('button'); if (b) { $(
 $('tryit').onclick = () => { $('tryit').classList.remove('ready'); closeFilm(true); };
 
 $('form').onsubmit = e => {
-  e.preventDefault(); if (solved) return;
+  e.preventDefault(); if (solved || justTapped()) return; tapped = performance.now();
   if (film && played) { say('Close the film first. Then try the new numbers.', 'no'); return; }
   const x = q(), raw = $('ans').value, r = diagnose(x, raw === '' ? NaN : Number(raw));
   track('answered', { q: x.id, idea: x.idea, ok: r.ok, code: r.code, version });
   if (r.ok) {
     solved = true; closeFilm(false); if (!x.gym) visits = Number(raw); else visits = x.visits; drawQuestion();
     say(at === count - 1 ? 'Yes. You solved a new situation with the same idea.' : r.say, 'yes'); $('lesson').classList.remove('win'); void $('lesson').offsetWidth; $('lesson').classList.add('win');
-    if (at < count - 1) $('next').focus({ preventScroll: true });
+    const go = at < count - 1 ? $('next') : $('again');
+    go.focus({ preventScroll: true }); setTimeout(() => { const r = go.getBoundingClientRect(); if (r.top < 100 || r.bottom > innerHeight) go.scrollIntoView({ behavior: 'instant', block: 'center' }); }, 60);
   } else { say(r.say, 'no'); lastCode = r.code; if (!film && needsHelp(events, x.id, limit)) { track('help_eligible', { q: x.id, idea: x.idea }); openFilm(filmFor(x, r.code), 'offered'); } }
 };
-$('next').onclick = () => { at += 1; version = 0; lastCode = ''; solved = false; visits = 1; $('ans').value = ''; say(''); drawQuestion(); $('ans').focus({ preventScroll: true }); };
-$('help').onclick = () => { if (!film) openFilm(filmFor(q(), lastCode), 'asked'); };
+$('next').onclick = () => { tapped = performance.now(); at += 1; version = 0; lastCode = ''; solved = false; visits = 1; $('ans').value = ''; say(''); drawQuestion(); $('ans').focus({ preventScroll: true }); };
+$('help').onclick = () => { if (!film && !justTapped()) openFilm(filmFor(q(), lastCode), 'asked'); };
 $('ways').onclick = e => { const b = e.target.closest('button'); if (b) { way = b.dataset.w; track('way_chosen', { code: way }); drawStage(); } };
 const setVisits = v => { visits = Math.max(0, Math.min(10, v)); drawStage(); };
 $('n').oninput = e => setVisits(Number(e.target.value)); $('less').onclick = () => setVisits(visits - 1); $('more').onclick = () => setVisits(visits + 1);
@@ -128,5 +130,6 @@ $('limit').value = limit; $('limit').onchange = e => { limit = Number(e.target.v
 const link = () => { const u = new URL(location.href); u.search = `?view=student&after=${limit}`; u.hash = ''; return u.href; };
 $('share').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('shared').textContent = 'Copied. Students see only the lesson, with your setting.'; } catch { $('shared').textContent = link(); } };
 $('again').onclick = () => $('reset').click();
-$('reset').onclick = () => { closeFilm(false); at = version = 0; lastCode = ''; solved = false; visits = 1; events = []; started = Date.now(); $('ans').value = ''; say(''); drawQuestion(); drawData(); $('lesson').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
+$('reset').onclick = () => { closeFilm(false); at = version = 0; lastCode = ''; solved = false; visits = 1; events = []; started = Date.now(); $('ans').value = ''; say(''); drawQuestion(); drawData(); $('lesson').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); $('ans').focus({ preventScroll: true }); };
+$('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); });
 drawQuestion(); drawData();

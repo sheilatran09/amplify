@@ -48,6 +48,7 @@ export class Scale3D {
 
   // blocks: [{ id, label, value, kind }] from the bottom up
   set(a, b) {
+    this.dirty = true;
     [a, b].forEach((next, s) => {
       const now = this.sides[s];
       for (const block of now) if (!block.leaving && !next.some(n => n.id === block.id)) { block.leaving = .001; }
@@ -85,7 +86,7 @@ export class Scale3D {
   }
 
   frame(dt) {
-    if (this.calm) { for (let i = 0; i < 240; i++) this.step(1 / 60); } else for (let i = 0; i < 4; i++) this.step(dt / 4);
+    if (this.calm) { if (this.dirty) for (let i = 0; i < 400; i++) this.step(1 / 60); this.dirty = false; } else for (let i = 0; i < 4; i++) this.step(dt / 4);
     const { angle } = this.beam;
     this.bar.rotation.z = angle;
     this.pans.forEach((pan, s) => { const d = s ? 1 : -1; pan.position.set(d * ARM * Math.cos(angle), PIVOT + d * ARM * Math.sin(angle), 0); });

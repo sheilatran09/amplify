@@ -17,7 +17,7 @@
 <section class="band" id="try"><div class="in"><h2><span class="adult">Get one wrong on purpose</span><span class="kid">Which place costs less?</span></h2>
 <p class="adult"><b>Enter 60 twice.</b> It's the wrong answer students get when they forget the join fee. The lesson then offers a film about that idea.</p><p class="kid">Answer 5 questions. If you get stuck, ask for help.</p>
 <div class="lesson" id="lesson" style="margin-top:28px">
- <section class="film" id="film" hidden aria-label="Lesson film" style="padding:clamp(18px,2.4vw,32px)"><header><div><h3 id="ft"></h3><p id="fq" class="small" style="margin:4px 0 0"></p></div><button type="button" class="btn alt" id="tryit">Keep trying without it</button></header>
+ <section class="film" id="film" hidden aria-label="Lesson film" style="padding:clamp(18px,2.4vw,32px)"><header><div><h3 id="ft"></h3><p id="fq" role="status" class="small" style="margin:4px 0 0"></p></div><button type="button" class="btn alt" id="tryit">Keep trying without it</button></header>
   <div class="screen"><video id="player" controls playsinline preload="metadata"></video><button type="button" class="btn" id="bigplay">Play the 1-minute film</button></div><div class="chapters" id="chapters" role="group" aria-label="Film chapters"></div>
   <details><summary>Read the transcript</summary><p id="script"></p></details></section>
  <div><div class="dots" id="dots" role="img"></div><div class="prices" id="prices"></div>
@@ -25,7 +25,7 @@
   <p id="say" role="status"></p><div id="done" hidden><h3>You solved all 5</h3><p>The last one had new places, new prices and no tools.</p><button type="button" class="btn alt" id="again">Do it again</button></div></div>
  <div class="work"><div id="locked" hidden><h3>This one is without the tools</h3><p>Write a cost for each park. Use paper. The scale comes back when you solve it.</p></div><div id="tools"><div class="pick" id="ways" role="group" aria-label="Choose how to work"><button type="button" data-w="scale">3D scale</button><button type="button" data-w="table">Table</button><button type="button" data-w="graph">Graph</button></div>
   <div id="scalebox"><canvas id="scale" role="img" aria-label="A balance scale. Each side holds the cost of one place. The line below describes it."></canvas></div><div id="stage" hidden></div>
-  <div class="visits"><label for="n">Visits <output id="nl" for="n"></output></label><button type="button" id="less" aria-label="One fewer visit">−</button><input type="range" id="n" min="0" max="10"><button type="button" id="more" aria-label="One more visit">+</button></div><p id="read" role="status"></p></div></div>
+  <div class="visits"><label for="n">Visits <output id="nl" for="n" aria-live="off"></output></label><button type="button" id="less" aria-label="One fewer visit">−</button><input type="range" id="n" min="0" max="10"><button type="button" id="more" aria-label="One more visit">+</button></div><p id="read" role="status"></p></div></div>
 </div></div></section>
 
 <section class="band deep" style="padding-bottom:0"><div class="in"><h2>Scroll to solve it</h2><p>Whatever you do to one side, you do to the other. The scale shows why: it stays level at every step.</p>
