@@ -1,7 +1,7 @@
 name: Render membership film
 on:
-  push:
-    branches: [feature/interactive-case-study]
+  pull_request:
+    branches: [main]
     paths: [studio/blender_lesson.py, .github/workflows/blender.yml]
   workflow_dispatch:
     inputs:
@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   blender:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'feature/interactive-case-study' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
