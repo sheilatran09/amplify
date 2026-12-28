@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:06.006
+Gym A costs less to join. Gym B costs less to
+visit. Which one is cheaper?
+
+00:00:06.056 --> 00:00:08.388
+It depends on how many times you go.
+
+00:00:08.438 --> 00:00:13.023
+At the start, Gym B costs $30 more, so its
+side goes down.
+
+00:00:13.073 --> 00:00:19.241
+But on every visit, Gym A adds $5 more than
+Gym B. The gap gets smaller.
+
+00:00:19.291 --> 00:00:24.897
+To find the tie, write a cost for each gym.
+Then set the two costs equal.
+
+00:00:24.947 --> 00:00:32.201
+Gym A is 20 plus 15n. Gym B is 50 plus 10n.
+The letter n is the number of visits.
+
+00:00:32.251 --> 00:00:37.712
+Subtract 10n from both sides. That leaves 20
+plus 5n equals 50.
+
+00:00:37.762 --> 00:00:41.814
+Subtract 20 from both sides. 5n equals 30.
+
+00:00:41.864 --> 00:00:45.913
+Divide both sides by 5. n equals 6.
+
+00:00:45.963 --> 00:00:51.951
+Check 6 in Gym A: 15 times 6 is 90, plus 20 is
+110.
+
+00:00:52.001 --> 00:00:59.269
+Check 6 in Gym B: 10 times 6 is 60, plus 50 is
+110. The scale is level.
+
+00:00:59.319 --> 00:01:04.791
+After 6 visits, the two gyms cost the same.
+Now try one with new numbers.

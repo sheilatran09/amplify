@@ -1,0 +1,24 @@
+{
+  "name": "more-ways-in",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A concept for Amplify Desmos Math: a high school lesson that answers a mistake with a matching short film",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
+    "cannon-es": "^0.20.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}

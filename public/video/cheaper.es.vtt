@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:04.594
+Encontrar el empate es un gran paso, pero
+todavía no es la respuesta.
+
+00:00:04.644 --> 00:00:08.580
+Costar lo mismo no es costar menos.
+
+00:00:08.630 --> 00:00:14.858
+Cuando preguntan cuál es más barato primero,
+encuentra el empate. Luego revisa la siguiente
+visita entera.
+
+00:00:14.908 --> 00:00:20.048
+Con 6 visitas, los dos gimnasios cuestan $110.
+La balanza está nivelada.
+
+00:00:20.098 --> 00:00:22.492
+Ahora suma una visita más a cada lado.
+
+00:00:22.542 --> 00:00:26.699
+El Gimnasio A sube 15, a $125.
+
+00:00:26.749 --> 00:00:30.846
+El Gimnasio B sube solo 10, a $120.
+
+00:00:30.896 --> 00:00:34.525
+Entonces, el Gimnasio B cuesta menos por
+primera vez con 7 visitas.
+
+00:00:34.575 --> 00:00:39.832
+¿Por qué no 8 o 9? Ahí el B también es más
+barato, pero 7 es la primera vez.
+
+00:00:39.882 --> 00:00:46.910
+Como desigualdad: 50 más 10n es menor que 20
+más 15n, así que n es mayor que 6.
+
+00:00:46.960 --> 00:00:52.511
+Las visitas son números enteros, así que la
+primera es 7. Ahora intenta uno con números
+nuevos.

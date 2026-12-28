@@ -1,0 +1,296 @@
+{
+ "start": {
+  "title": "Join once, pay every visit",
+  "length": 54.627,
+  "chapters": [
+   {
+    "id": "know",
+    "name": "What you need to know",
+    "start": 0.4
+   },
+   {
+    "id": "method",
+    "name": "The method",
+    "start": 18.17
+   },
+   {
+    "id": "work",
+    "name": "Work it out",
+    "start": 24.06
+   },
+   {
+    "id": "check",
+    "name": "Check it",
+    "start": 38.45
+   }
+  ],
+  "lines": [
+   {
+    "chapter": "know",
+    "text": "Gym A has two prices, and they work in different ways.",
+    "start": 0.7,
+    "end": 3.95
+   },
+   {
+    "chapter": "know",
+    "text": "The join fee is $20. You pay it one time.",
+    "start": 4.45,
+    "end": 7.593
+   },
+   {
+    "chapter": "know",
+    "text": "Each visit is $15. You pay that again every time you go.",
+    "start": 8.093,
+    "end": 12.452
+   },
+   {
+    "chapter": "know",
+    "text": "The part you pay once is the starting value. The part that repeats is the rate.",
+    "start": 12.952,
+    "end": 17.418
+   },
+   {
+    "chapter": "method",
+    "text": "Here is the method. Start with the fee, then add the rate times the number of visits.",
+    "start": 18.468,
+    "end": 23.31
+   },
+   {
+    "chapter": "work",
+    "text": "Let's find the cost of 4 visits.",
+    "start": 24.36,
+    "end": 26.229
+   },
+   {
+    "chapter": "work",
+    "text": "Four visits at $15 each is $60.",
+    "start": 26.729,
+    "end": 29.933
+   },
+   {
+    "chapter": "work",
+    "text": "That covers the visits. We still need the join fee.",
+    "start": 30.433,
+    "end": 33.362
+   },
+   {
+    "chapter": "work",
+    "text": "20 plus 60 is 80. Four visits cost $80.",
+    "start": 33.862,
+    "end": 37.695
+   },
+   {
+    "chapter": "check",
+    "text": "Check by counting up: 20, 35, 50, 65, 80. It matches.",
+    "start": 38.745,
+    "end": 44.31
+   },
+   {
+    "chapter": "check",
+    "text": "If you got 60, you left out the join fee. If you got 140, you paid it 4 times.",
+    "start": 44.81,
+    "end": 50.734
+   },
+   {
+    "chapter": "check",
+    "text": "Now try one with new numbers.",
+    "start": 51.234,
+    "end": 52.927
+   }
+  ]
+ },
+ "tie": {
+  "title": "When do two prices meet?",
+  "length": 65.891,
+  "chapters": [
+   {
+    "id": "know",
+    "name": "What you need to know",
+    "start": 0.4
+   },
+   {
+    "id": "method",
+    "name": "The method",
+    "start": 18.99
+   },
+   {
+    "id": "work",
+    "name": "Work it out",
+    "start": 24.65
+   },
+   {
+    "id": "check",
+    "name": "Check it",
+    "start": 45.66
+   }
+  ],
+  "lines": [
+   {
+    "chapter": "know",
+    "text": "Gym A costs less to join. Gym B costs less to visit. Which one is cheaper?",
+    "start": 0.7,
+    "end": 5.556
+   },
+   {
+    "chapter": "know",
+    "text": "It depends on how many times you go.",
+    "start": 6.056,
+    "end": 7.938
+   },
+   {
+    "chapter": "know",
+    "text": "At the start, Gym B costs $30 more, so its side goes down.",
+    "start": 8.438,
+    "end": 12.573
+   },
+   {
+    "chapter": "know",
+    "text": "But on every visit, Gym A adds $5 more than Gym B. The gap gets smaller.",
+    "start": 13.073,
+    "end": 18.241
+   },
+   {
+    "chapter": "method",
+    "text": "To find the tie, write a cost for each gym. Then set the two costs equal.",
+    "start": 19.291,
+    "end": 23.897
+   },
+   {
+    "chapter": "work",
+    "text": "Gym A is 20 plus 15n. Gym B is 50 plus 10n. The letter n is the number of visits.",
+    "start": 24.947,
+    "end": 31.751
+   },
+   {
+    "chapter": "work",
+    "text": "Subtract 10n from both sides. That leaves 20 plus 5n equals 50.",
+    "start": 32.251,
+    "end": 37.262
+   },
+   {
+    "chapter": "work",
+    "text": "Subtract 20 from both sides. 5n equals 30.",
+    "start": 37.762,
+    "end": 41.364
+   },
+   {
+    "chapter": "work",
+    "text": "Divide both sides by 5. n equals 6.",
+    "start": 41.864,
+    "end": 44.913
+   },
+   {
+    "chapter": "check",
+    "text": "Check 6 in Gym A: 15 times 6 is 90, plus 20 is 110.",
+    "start": 45.963,
+    "end": 51.501
+   },
+   {
+    "chapter": "check",
+    "text": "Check 6 in Gym B: 10 times 6 is 60, plus 50 is 110. The scale is level.",
+    "start": 52.001,
+    "end": 58.819
+   },
+   {
+    "chapter": "check",
+    "text": "After 6 visits, the two gyms cost the same. Now try one with new numbers.",
+    "start": 59.319,
+    "end": 64.191
+   }
+  ]
+ },
+ "cheaper": {
+  "title": "A tie is not cheaper yet",
+  "length": 53.611,
+  "chapters": [
+   {
+    "id": "know",
+    "name": "What you need to know",
+    "start": 0.4
+   },
+   {
+    "id": "method",
+    "name": "The method",
+    "start": 8.33
+   },
+   {
+    "id": "work",
+    "name": "Work it out",
+    "start": 14.61
+   },
+   {
+    "id": "check",
+    "name": "Check it",
+    "start": 34.28
+   }
+  ],
+  "lines": [
+   {
+    "chapter": "know",
+    "text": "Finding the tie is a big step, but it isn't the answer yet.",
+    "start": 0.7,
+    "end": 4.144
+   },
+   {
+    "chapter": "know",
+    "text": "Costing the same is not the same as costing less.",
+    "start": 4.644,
+    "end": 7.58
+   },
+   {
+    "chapter": "method",
+    "text": "When a question asks which is cheaper first, find the tie. Then check the next whole visit.",
+    "start": 8.63,
+    "end": 13.858
+   },
+   {
+    "chapter": "work",
+    "text": "At 6 visits, both gyms cost $110. The scale is level.",
+    "start": 14.908,
+    "end": 19.598
+   },
+   {
+    "chapter": "work",
+    "text": "Now add one more visit to each side.",
+    "start": 20.098,
+    "end": 22.042
+   },
+   {
+    "chapter": "work",
+    "text": "Gym A goes up by 15, to $125.",
+    "start": 22.542,
+    "end": 26.249
+   },
+   {
+    "chapter": "work",
+    "text": "Gym B goes up by only 10, to $120.",
+    "start": 26.749,
+    "end": 30.396
+   },
+   {
+    "chapter": "work",
+    "text": "So Gym B first costs less at 7 visits.",
+    "start": 30.896,
+    "end": 33.525
+   },
+   {
+    "chapter": "check",
+    "text": "Why not 8 or 9? Gym B is cheaper there too, but 7 is the first time.",
+    "start": 34.575,
+    "end": 39.382
+   },
+   {
+    "chapter": "check",
+    "text": "As an inequality: 50 plus 10n is less than 20 plus 15n, so n is greater than 6.",
+    "start": 39.882,
+    "end": 46.46
+   },
+   {
+    "chapter": "check",
+    "text": "Visits are whole numbers, so the first one is 7. Now try one with new numbers.",
+    "start": 46.96,
+    "end": 51.911
+   }
+  ]
+ }
+}

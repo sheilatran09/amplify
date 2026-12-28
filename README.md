@@ -1,1 +1,36 @@
-# amplify
+# More Ways In
+
+A working concept for Amplify Desmos Math: a high school lesson that notices a mistake, offers a one-minute film that reteaches the idea, then asks for proof with new numbers.
+
+By **Sheila Tran**, high school math teacher. Independent work, not affiliated with or endorsed by Amplify.
+
+**Live:** https://more-ways-in-sheila-tran.vercel.app
+
+## See it in one minute
+1. Enter `60` twice on the first question. Students get 60 when they forget the join fee.
+2. Play the film.
+3. Choose **Try new numbers** and answer `90`.
+4. Scroll down to watch the events and measures change.
+
+## Documents
+| Document | Question it answers |
+| --- | --- |
+| [Requirements](docs/REQUIREMENTS.md) | What are we building, for whom, and what is out of scope? |
+| [Telemetry](docs/TELEMETRY.md) | How will we know it works? |
+| [Decisions](docs/DECISIONS.md) | What did we choose, and why? |
+| [Architecture](docs/ARCHITECTURE.md) | How does the code fit together? |
+| [AI process](docs/AI_PROCESS.md) | How was AI directed, checked and corrected? |
+| [Film studio](studio/README.md) | How is a film made from a script? |
+| [Release checklist](docs/RELEASE.md) | What must be true before students use it? |
+| [Product plan](https://more-ways-in-sheila-tran.vercel.app/plan) | Strategy, competitors, roadmap and ranked backlog |
+
+## Run it
+```
+npm install
+npm run dev
+npm test
+```
+Tests also run on every push and before every deployment.
+
+## Status
+Prototype. It has not been tested with students. The lesson sends no data. Narration uses a computer-generated voice, and the Spanish captions are an unreviewed draft.

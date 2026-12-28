@@ -1,0 +1,132 @@
+import '@fontsource-variable/lexend';
+import './style.css';
+import { count, question, diagnose, needsHelp, filmFor, metrics, cost } from './engine.js';
+import films from './films.json';
+import { reveal, webgl, calm } from './motion.js';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search), student = params.get('view') === 'student';
+if (student) document.documentElement.classList.add('student');
+reveal();
+
+/* ---------- 3D, loaded after the text so the page is readable at once ---------- */
+let scale = null;
+const visitBlocks = (side, g, n) => [{ id: `${side}join`, label: `$${g.join} join`, value: g.join, kind: 'join' },
+  ...Array.from({ length: n }, (_, i) => ({ id: `${side}${i}`, label: `$${g.per}`, value: g.per, kind: 'visit' }))];
+if (webgl) document.fonts.load('800 92px "Lexend Variable"', '$20 join 15n').then(async () => {
+  const [{ hero }, { Scale3D }] = await Promise.all([import('./hero3d.js'), import('./scale3d.js')]);
+  hero($('hero3d'), calm);
+  scale = new Scale3D($('scale'), { calm }); drawStage();
+  const story = new Scale3D($('story3d'), { calm });
+  const J = (id, label, value) => ({ id, label, value, kind: 'join' }), V = (id, label, value, show) => ({ id, label, value, kind: 'visit', show });
+  const five = (id, label, make) => Array.from({ length: 5 }, (_, i) => make(id + i, label, 6, 12));
+  const steps = [
+    [[J('aj', '$20 join', 20), V('ax', '15n', 90)], [J('bj', '$50 join', 50), V('bx', '10n', 60)]],
+    [[J('aj', '$20 join', 20), V('ax', '5n', 30)], [J('bj', '$50 join', 50)]],
+    [[V('ax', '5n', 30, 60)], [{ ...J('bj', '30', 30), show: 60 }]],
+    [five('an', 'n', V), five('bn', '6', (id, label, value, show) => ({ id, label, value, show, kind: 'join' }))],
+    [[J('aj', '$20', 20), V('ay', '15 × 6', 90)], [J('bj2', '$50', 50), V('by', '10 × 6', 60)]],
+  ];
+  let shown = -1;
+  const go = i => { if (i !== shown) { shown = i; story.set(...steps[i]); document.querySelectorAll('.step').forEach((s, k) => s.classList.toggle('on', k === i)); } };
+  go(0);
+  const watch = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) go(Number(e.target.dataset.i)); }), { rootMargin: innerWidth <= 860 ? '-68% 0px -22% 0px' : '-45% 0px -45% 0px' });
+  document.querySelectorAll('.step').forEach(s => watch.observe(s));
+}).catch(() => document.documentElement.classList.add('flat'));
+else document.documentElement.classList.add('flat');
+
+/* ---------- lesson ---------- */
+let at = 0, version = 0, solved = false, visits = 1, way = webgl ? 'scale' : 'table', limit = [1, 2, 3].includes(Number(params.get('after'))) ? Number(params.get('after')) : 2, events = [], started = Date.now(), film = null, played = false, finished = false, lastCode = '';
+const q = () => question(at, version);
+function track(name, data = {}) { events.push({ name, t: Math.round((Date.now() - started) / 1000), ...data }); drawData(); }
+
+function drawQuestion() {
+  const x = q();
+  $('dots').innerHTML = Array.from({ length: count }, (_, i) => `<i class="${i < at || (i === at && solved) ? 'done' : i === at ? 'now' : ''}"></i>`).join('');
+  $('dots').setAttribute('aria-label', `Question ${at + 1} of ${count}`);
+  $('prices').innerHTML = [x.a, x.b].map(g => `<div><b>${g.name}</b><span>$${g.join}</span> to join<br><span>$${g.per}</span> a visit</div>`).join('');
+  $('help').hidden = solved; $('done').hidden = !(solved && at === count - 1);
+  $('fresh').hidden = version === 0; $('ask').textContent = x.ask;
+  $('next').hidden = !solved || at === count - 1; $('check').disabled = solved;
+  drawStage();
+}
+
+function drawStage() {
+  const x = q(), { a, b } = x, locked = x.id === 'transfer' && !solved, totals = (at > 1 || solved) && !locked, n = visits, max = 10;
+  $('locked').hidden = !locked; $('tools').hidden = locked;
+  document.querySelectorAll('#ways button').forEach(k => k.setAttribute('aria-pressed', k.dataset.w === way));
+  $('n').value = n; $('nl').textContent = n;
+  $('scalebox').hidden = way !== 'scale'; $('stage').hidden = way === 'scale';
+  const ca = cost(a, n), cb = cost(b, n);
+  $('read').textContent = totals ? `${a.name} $${ca}, ${b.name} $${cb}. ${ca === cb ? 'Level: they cost the same.' : `${ca > cb ? a.name : b.name} costs more, so its side sinks.`}` : 'Yellow is the join fee. Each blue block is one visit.';
+  if (scale) { scale.setNames([a.name, b.name]); scale.set(visitBlocks(`${at}-${version}a`, a, n), visitBlocks(`${at}-${version}b`, b, n)); }
+  if (way === 'table') {
+    const rows = Array.from({ length: n + 1 }, (_, i) => i), cell = (g, v) => totals ? `$${cost(g, v)}` : `${g.join} + ${g.per} × ${v}`;
+    $('stage').innerHTML = `<table><thead><tr><th>Visits</th><th>${a.name}</th><th>${b.name}</th></tr></thead><tbody>${rows.map(v => `<tr><td>${v}</td><td>${cell(a, v)}</td><td>${cell(b, v)}</td></tr>`).join('')}</tbody></table>`;
+  } else if (way === 'graph') {
+    const top = Math.max(cost(a, max), cost(b, max)), X = v => 44 + v * 36, Y = c => 290 - c / top * 240;
+    $('stage').innerHTML = `<svg viewBox="-14 0 440 336" role="img" aria-label="Graph of ${a.name} and ${b.name} up to ${n} visits">${Array.from({ length: 6 }, (_, i) => `<path d="M${X(i * 2)} 40V290" class="grid"/><text x="${X(i * 2)}" y="310" text-anchor="middle">${i * 2}</text>`).join('')}${[0, 50, 100, 150].filter(c => c <= top).map(c => `<path d="M44 ${Y(c)}H404" class="grid"/><text x="38" y="${Y(c) + 5}" text-anchor="end">$${c}</text>`).join('')}<text x="224" y="328" text-anchor="middle">visits</text>${[[a, 'coral'], [b, 'blue']].map(([g, c]) => `<path class="line ${c}" d="M${X(0)} ${Y(g.join)}L${X(n)} ${Y(cost(g, n))}"/><circle class="dot ${c}" cx="${X(n)}" cy="${Y(cost(g, n))}" r="8"/>`).join('')}<text x="44" y="22" class="coral">${a.name}${totals ? ` $${ca}` : ''}</text><text x="404" y="22" text-anchor="end" class="blue">${b.name}${totals ? ` $${cb}` : ''}</text></svg>`;
+  }
+}
+
+function drawData() {
+  const m = metrics(events);
+  [[`${m.solved}/${count}`, 'k1'], [`${m.first}/${m.tried}`, 'k2'], [`${m.finished}/${m.helped}`, 'k3'], [`${m.recovered}/${m.helped}`, 'k4']].forEach(([v, id]) => {
+    if ($(id).textContent !== v) { $(id).textContent = v; $(id).classList.remove('pop'); void $(id).offsetWidth; $(id).classList.add('pop'); }
+  });
+  $('log').innerHTML = events.length ? events.slice().reverse().map(e => `<li><span>${e.t}s</span> ${[e.name, e.q, e.code, e.version ? 'new numbers' : ''].filter(Boolean).join(' · ')}</li>`).join('') : '<li>Answer a question to see events arrive.</li>';
+}
+const say = (text, kind = '') => { $('say').textContent = text; $('say').className = kind; };
+
+/* ---------- films: the browser's own player, so sound, captions, speed and full screen all work ---------- */
+function openFilm(key, reason) {
+  film = key; played = finished = false; const f = films[key], v = $('player'), base = `${import.meta.env.BASE_URL}video/${key}`;
+  $('ft').textContent = f.title; $('fq').textContent = `Your question: ${q().ask}`; $('film').hidden = false; $('bigplay').hidden = false; $('tryit').textContent = 'Keep trying without it'; $('tryit').className = 'btn alt';
+  v.innerHTML = `<source src="${base}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="${base}.vtt" default><track kind="captions" srclang="es" label="Español (draft)" src="${base}.es.vtt">`;
+  v.poster = `${base}.jpg`; v.volume = .9; v.load();
+  $('chapters').innerHTML = f.chapters.map(c => `<button type="button" data-t="${c.start}">${c.name}</button>`).join('');
+  $('script').textContent = f.lines.join(' ');
+  track('help_shown', { q: q().id, idea: q().idea, code: `${key} (${reason})` });
+  $('bigplay').focus({ preventScroll: true });
+  $('film').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+}
+function closeFilm(fresh) {
+  if (!film) return;
+  if (!finished) track('film_skipped', { q: q().id, idea: q().idea });
+  $('player').pause(); film = null; $('film').hidden = true;
+  if (fresh && !solved && !played) $('ans').focus();
+  if (fresh && !solved && played) { version = 1; visits = 1; say(''); $('ans').value = ''; drawQuestion(); $('ans').focus(); }
+}
+$('bigplay').onclick = () => { $('player').play().catch(() => say('The film could not start. Read the transcript, or try again.', 'no')); };
+$('player').addEventListener('play', () => { played = true; $('bigplay').hidden = true; $('tryit').textContent = 'Try new numbers'; $('tryit').className = 'btn'; });
+$('player').addEventListener('error', () => { $('bigplay').hidden = true; $('fq').textContent = 'The film did not load. Read the transcript below, then try new numbers.'; $('film').querySelector('details').open = true; played = true; $('tryit').textContent = 'Try new numbers'; }, true);
+$('player').addEventListener('ended', () => { if (!finished) { finished = true; track('film_finished', { q: q().id, idea: q().idea }); } $('tryit').classList.add('ready'); });
+$('player').addEventListener('timeupdate', () => {
+  if (!film) return; const t = $('player').currentTime, c = films[film].chapters;
+  $('chapters').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', t >= c[i].start && t < (c[i + 1]?.start ?? 1e9)));
+});
+$('chapters').onclick = e => { const b = e.target.closest('button'); if (b) { $('player').currentTime = Number(b.dataset.t); $('player').play().catch(() => {}); } };
+$('tryit').onclick = () => { $('tryit').classList.remove('ready'); closeFilm(true); };
+
+$('form').onsubmit = e => {
+  e.preventDefault(); if (solved) return;
+  if (film && played) { say('Close the film first. Then try the new numbers.', 'no'); return; }
+  const x = q(), raw = $('ans').value, r = diagnose(x, raw === '' ? NaN : Number(raw));
+  track('answered', { q: x.id, idea: x.idea, ok: r.ok, code: r.code, version });
+  if (r.ok) {
+    solved = true; closeFilm(false); if (!x.gym) visits = Number(raw); else visits = x.visits; drawQuestion();
+    say(at === count - 1 ? 'Yes. You solved a new situation with the same idea.' : r.say, 'yes'); $('lesson').classList.remove('win'); void $('lesson').offsetWidth; $('lesson').classList.add('win');
+    if (at < count - 1) $('next').focus({ preventScroll: true });
+  } else { say(r.say, 'no'); lastCode = r.code; if (!film && needsHelp(events, x.id, limit)) { track('help_eligible', { q: x.id, idea: x.idea }); openFilm(filmFor(x, r.code), 'offered'); } }
+};
+$('next').onclick = () => { at += 1; version = 0; lastCode = ''; solved = false; visits = 1; $('ans').value = ''; say(''); drawQuestion(); $('ans').focus({ preventScroll: true }); };
+$('help').onclick = () => { if (!film) openFilm(filmFor(q(), lastCode), 'asked'); };
+$('ways').onclick = e => { const b = e.target.closest('button'); if (b) { way = b.dataset.w; track('way_chosen', { code: way }); drawStage(); } };
+const setVisits = v => { visits = Math.max(0, Math.min(10, v)); drawStage(); };
+$('n').oninput = e => setVisits(Number(e.target.value)); $('less').onclick = () => setVisits(visits - 1); $('more').onclick = () => setVisits(visits + 1);
+$('limit').value = limit; $('limit').onchange = e => { limit = Number(e.target.value); };
+const link = () => { const u = new URL(location.href); u.search = `?view=student&after=${limit}`; u.hash = ''; return u.href; };
+$('share').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('shared').textContent = 'Copied. Students see only the lesson, with your setting.'; } catch { $('shared').textContent = link(); } };
+$('again').onclick = () => $('reset').click();
+$('reset').onclick = () => { closeFilm(false); at = version = 0; lastCode = ''; solved = false; visits = 1; events = []; started = Date.now(); $('ans').value = ''; say(''); drawQuestion(); drawData(); $('lesson').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
+drawQuestion(); drawData();
