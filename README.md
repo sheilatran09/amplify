@@ -6,9 +6,9 @@ By **Sheila Tran**, high school math teacher. Independent work, not affiliated w
 
 **Live:** https://more-ways-in-sheila-tran.vercel.app
 
-## Interactive case study
+## Explore the lesson
 
-[Replay a sample mistake](https://more-ways-in-sheila-tran.vercel.app/review) or open [the standalone page](public/review.html) locally. Follow the $60 response, watch a silent 22-second example and practice with fresh numbers. The teacher view shows the current run and labels simulated attempts. The pilot plan explains how to test learning the next day.
+[Predict the next visit](https://more-ways-in-sheila-tran.vercel.app/#predict) and [watch the films](https://more-ways-in-sheila-tran.vercel.app/#films) in the lesson. The prediction experiment and film previews leave practice metrics unchanged.
 
 ## See it in one minute
 1. Enter `60` twice on the first question. This amount covers four visits and could suggest a missed joining fee.

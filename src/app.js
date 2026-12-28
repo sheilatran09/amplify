@@ -47,6 +47,10 @@ function drawQuestion() {
   $('dots').setAttribute('aria-label', `Question ${at + 1} of ${count}`);
   $('prices').innerHTML = [x.a, x.b].map(g => `<div><b>${g.name}</b><span>$${g.join}</span> to join<br><span>$${g.per}</span> a visit</div>`).join('');
   $('help').hidden = solved; $('done').hidden = !(solved && at === count - 1);
+  if (student) {
+    $('predict').hidden = $('done').hidden;
+    if (!$('predict').hidden) import('./lab.js');
+  }
   $('fresh').hidden = version === 0; $('ask').textContent = x.ask;
   $('next').hidden = !solved || at === count - 1; $('check').disabled = solved;
   drawStage();
@@ -139,3 +143,5 @@ $('again').onclick = () => $('reset').click();
 $('reset').onclick = () => { closeFilm(false); at = version = 0; lastCode = ''; solved = false; visits = 1; events = []; started = Date.now(); $('ans').value = ''; say(''); drawQuestion(); drawData(); $('lesson').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); $('ans').focus({ preventScroll: true }); };
 $('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); });
 drawQuestion(); drawData();
+
+if (!student) import('./lab.js');
