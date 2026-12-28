@@ -6,6 +6,10 @@ By **Sheila Tran**, high school math teacher. Independent work, not affiliated w
 
 **Live:** https://more-ways-in-sheila-tran.vercel.app
 
+## Continue the work
+
+Read [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md) for the current branch, demo script, media build instructions and pending checks. The two new short films include on-screen text and an optional browser read-aloud mode. The separate Blender study still needs rendering.
+
 ## Explore the lesson
 
 [Predict the next visit](https://more-ways-in-sheila-tran.vercel.app/#predict) and [watch the films](https://more-ways-in-sheila-tran.vercel.app/#films) in the lesson. The prediction experiment and film previews leave practice metrics unchanged.

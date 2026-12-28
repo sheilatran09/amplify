@@ -1,3 +1,4 @@
+import { mountRebuild } from './rebuild.js';
 import '@fontsource-variable/lexend';
 import './style.css';
 import { count, question, diagnose, needsHelp, filmFor, metrics, cost } from './engine.js';
@@ -41,7 +42,9 @@ const justTapped = () => performance.now() - tapped < 450;
 const q = () => question(at, version);
 function track(name, data = {}) { events.push({ name, t: Math.round((Date.now() - started) / 1000), ...data }); drawData(); }
 
+let clearRebuild;
 function drawQuestion() {
+  clearRebuild?.(); clearRebuild=null; $('rebuild').replaceChildren();
   const x = q();
   $('dots').innerHTML = Array.from({ length: count }, (_, i) => `<i class="${i < at || (i === at && solved) ? 'done' : i === at ? 'now' : ''}"></i>`).join('');
   $('dots').setAttribute('aria-label', `Question ${at + 1} of ${count}`);
@@ -123,6 +126,9 @@ $('form').onsubmit = e => {
   e.preventDefault(); if (solved || justTapped()) return; tapped = performance.now();
   if (film && played) { say('Close the film first. Then try the new numbers.', 'no'); return; }
   const x = q(), raw = $('ans').value, r = diagnose(x, raw === '' ? NaN : Number(raw));
+  if (x.id==='cost-a' && version===0 && r.code==='forgot-join' && !$('rebuild').childElementCount) {
+    clearRebuild=mountRebuild($('rebuild'));
+  }
   track('answered', { q: x.id, idea: x.idea, ok: r.ok, code: r.code, version });
   if (r.ok) {
     solved = true; closeFilm(false); if (!x.gym) visits = Number(raw); else visits = x.visits; drawQuestion();
@@ -145,3 +151,5 @@ $('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) 
 drawQuestion(); drawData();
 
 if (!student) import('./lab.js');
+
+if (!student) import('./coach.js').then(({coach})=>coach('algebra'));
