@@ -8,7 +8,7 @@ By **Sheila Tran**, high school math teacher. Independent work, not affiliated w
 
 ## Continue the work
 
-Read [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md) for the current branch, demo script, media build instructions and pending checks. The two new short films include on-screen text and an optional browser read-aloud mode. The separate Blender study still needs rendering.
+Read [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md) for the current branch, demo script, media build instructions and pending checks. The two new short films include on-screen text and an optional browser read-aloud mode. The [16-second Blender short](https://more-ways-in-sheila-tran.vercel.app/#cinema) includes a prediction pause, four chapters and a downloadable MP4.
 
 ## Explore the lesson
 

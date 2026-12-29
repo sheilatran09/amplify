@@ -44,6 +44,7 @@ function track(name, data = {}) { events.push({ name, t: Math.round((Date.now() 
 
 let clearRebuild;
 function drawQuestion() {
+  if(student){$('membership').pause();$('cinema').hidden=true;}
   clearRebuild?.(); clearRebuild=null; $('rebuild').replaceChildren();
   const x = q();
   $('dots').innerHTML = Array.from({ length: count }, (_, i) => `<i class="${i < at || (i === at && solved) ? 'done' : i === at ? 'now' : ''}"></i>`).join('');
@@ -128,6 +129,12 @@ $('form').onsubmit = e => {
   const x = q(), raw = $('ans').value, r = diagnose(x, raw === '' ? NaN : Number(raw));
   if (x.id==='cost-a' && version===0 && r.code==='forgot-join' && !$('rebuild').childElementCount) {
     clearRebuild=mountRebuild($('rebuild'));
+    if(student){
+      $('cinema').hidden=false;
+      const link=document.createElement('a');
+      link.href='#cinema';link.textContent='Watch the 16-second example ↓';
+      $('rebuild').append(link);
+    }
   }
   track('answered', { q: x.id, idea: x.idea, ok: r.ok, code: r.code, version });
   if (r.ok) {
@@ -153,3 +160,34 @@ drawQuestion(); drawData();
 if (!student) import('./lab.js');
 
 if (!student) import('./coach.js').then(({coach})=>coach('algebra'));
+
+// A short visual explanation is separate from the narrated intervention.
+const shortFilm=$('membership'), pauseChoice=$('predictPause'), cueText=$('pausePrompt');
+const scenes=[...document.querySelectorAll('#cinema [data-scene]')];
+let waiting=false, pausedOnce=false;
+function chapter(){
+  const t=shortFilm.currentTime;
+  scenes.forEach((b,i)=>b.setAttribute('aria-current',String(t>=i*4 && (i===3||t<(i+1)*4))));
+  if(t<4){pausedOnce=false;cueText.textContent=''}
+  if(pauseChoice.checked && !pausedOnce && t>=6.4 && t<8 && !shortFilm.paused && !shortFilm.seeking){
+    pausedOnce=true;shortFilm.pause();
+    cueText.textContent='What would you still owe with zero visits? Press play to check.';
+  }
+}
+shortFilm.addEventListener('timeupdate',chapter);
+shortFilm.addEventListener('play',()=>{cueText.textContent=''});
+shortFilm.addEventListener('loadedmetadata',()=>{
+  if(waiting!==false){shortFilm.currentTime=waiting;waiting=false}
+});
+for(const b of scenes)b.addEventListener('click',()=>{
+  const t=Number(b.dataset.scene);pausedOnce=t>=8;
+  if(shortFilm.readyState)shortFilm.currentTime=t;
+  else waiting=t;
+  shortFilm.play().catch(()=>{cueText.textContent='Use the video controls or open the MP4 below.'});
+});
+document.addEventListener('play',e=>{
+  if(e.target instanceof HTMLVideoElement){
+    for(const video of document.querySelectorAll('video'))if(video!==e.target)video.pause();
+  }
+},true);
+chapter();

@@ -1,6 +1,6 @@
 # Blender film study
 
-This is a new, optional production study for the joining-fee mistake in Algebra 1. It does not replace the three narrated Python films or alter the interactive Three.js scale. The generator and workflow have been checked for syntax and storyboard math only. The Blender render still needs to be run and visually reviewed. The clip is silent with WebVTT text.
+The finished 16-second film is in public/video/membership.mp4 with a JPEG poster and WebVTT captions. The Algebra 1 lesson offers an optional prediction pause before the reveal. The original narrated films remain available.
 
 ## Storyboard
 
