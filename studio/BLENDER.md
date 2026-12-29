@@ -1,8 +1,10 @@
 # Blender film study
 
-The finished 16-second film is in public/video/membership.mp4 with a JPEG poster and WebVTT captions. The Algebra 1 lesson offers an optional prediction pause before the reveal. The original narrated films remain available.
+The published 24-second film in public/video/membership.mp4 opens with eight seconds of animated climbing club chat and continues with the 16-second Blender scene. Six chapters start every four seconds. The optional pause is at 14.4 seconds, shortly before the fee appears at 16 seconds. See the [studio guide](README.md) for final assembly, voice, JPEG poster and WebVTT captions. The Algebra 1 lesson offers an optional prediction pause before the reveal. The original narrated films remain available.
 
-## Storyboard
+## Blender source storyboard
+
+Add eight seconds to the times below when reviewing the published cut.
 
 | Seconds | Camera and action | Teaching purpose |
 | --- | --- | --- |

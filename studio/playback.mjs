@@ -44,6 +44,12 @@ try {
  assert.match(await page.textContent('.path-detail'),/four groups/);
  await page.click('[data-path="other"]');assert.match(await page.textContent('.path-detail'),/sketch/);
  assert.equal(await page.locator('#log li').count(),4);
+ await page.waitForTimeout(470);
+ await page.click('#check');await page.click('#bigplay');
+ await page.waitForFunction(()=>!document.getElementById('player').paused);
+ await page.click('#tryit');
+ await page.fill('#ans','90');await page.waitForTimeout(470);await page.click('#check');
+ assert.match(await page.textContent('#k4'),/1\/1/);
  await page.reload();await page.goto(host+'/#cinema');
  await play('#membership','[data-scene="0"]',24);
  await page.click('[data-extra="15"]');
@@ -53,6 +59,7 @@ try {
  assert.match(await page.textContent('#betResult'),/called it/);
  await page.setViewportSize({width:390,height:844});
  await page.goto(host+(process.env.SITE?'/story':'/story.html'));
+ assert.equal(await page.textContent('#sampleCount'),'41');
  await page.click('#work button:last-child');
  assert.match(await page.textContent('#equation'),/multiple-paths/);
  assert.match(await page.textContent('#finding'),/Recurring charges/);

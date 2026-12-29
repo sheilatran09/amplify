@@ -9,8 +9,15 @@
 | Films are offered and never start alone | Classrooms, headphones and student choice | Autoplay |
 | The browser's own player | Sound, captions, speed and full screen work everywhere | A custom player (version 1) |
 | A balance scale for the 3D tool | Equal cost looks and behaves equal | 3D as decoration in the lesson |
-| Rules, not live AI | Every response can be reviewed in advance | An AI chat tutor |
+| Deterministic grading and optional teacher suggestions | Every response can be reviewed in advance | An AI chat tutor |
 | Settings in the link | One setup for a whole class, with no accounts | A setting on each device |
 | Its own product name | It must not pass for an official Amplify product | Using Amplify's name |
+
+## What changed after review
+
+- **A number can fit two rules.** The $60 path now asks which calculation fits. A separate event records the learner’s selection. This adds a choice but leaves immediate retry available.
+- **The transfer item accepted a repeated answer.** Changing Park B’s fee from $30 to $33 moves the crossover from 6⅔ to 7⅔. Both versions now reject the preceding question’s answer.
+- **Shortcuts in language matching.** A second operation can reverse the interpretation of the first phrase. Abstaining costs coverage and gives teachers a chance to inspect the work.
+- **Missing outcomes.** The simulator bounds missing results before recommending a larger pilot. An observed difference by itself is insufficient for rollout.
 
 A pilot could change any of these.

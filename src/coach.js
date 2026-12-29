@@ -1,4 +1,4 @@
-import { classify, examples } from './reasoning.js';
+import { classify, examples, corpusSize } from './reasoning.js';
 export function coach(topic){
  const host=document.getElementById('reasoning');
  host.innerHTML=`<p class="kicker">Teacher lab · Local model</p>
@@ -9,7 +9,7 @@ export function coach(topic){
  <button class="btn" id="match">Suggest a question</button></div>
  <div aria-live="polite"><h3 id="label"></h3><p id="evidence" class="small"></p><p id="promptCoach"></p>
  <button class="btn alt" id="decline">Use an open question instead</button></div></div>
- <details><summary>How the model works</summary><p>In this prototype, a TF-IDF nearest-neighbor classifier compares words with 39 authored examples across the three lessons. It can miss paraphrases and misread context. It asks for clarification on weak or conflicting matches. Teachers decide what to ask. The model cannot grade work or change a learner’s path.</p></details>`;
+ <details><summary>How the model works</summary><p>In this prototype, a TF-IDF nearest-neighbor classifier compares words with ${corpusSize} authored examples across the three lessons. It can miss paraphrases and misread context. It asks for clarification on weak or conflicting matches. Teachers decide what to ask. The model cannot grade work or change a learner’s path.</p></details>`;
  if(topic==='algebra')host.insertAdjacentHTML('beforeend','<p><a class="btn" href="./classroom">Compare two $60 answers →</a></p>');
  const panel=document.createElement('details');
  panel.id='cohort';

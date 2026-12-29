@@ -1,4 +1,6 @@
-# Requirements: first release
+# Algebra 1 pilot requirements
+
+This is the proposed first classroom pilot. The public prototype also includes demonstration lessons in addition and calculus, a teacher rehearsal and a case study. These extensions have no live school integration.
 
 ## Problem
 Students with gaps often can't name the concept they are missing, so they don't know what help to ask for. Help after the lesson can be too late, especially on an 18-week schedule.

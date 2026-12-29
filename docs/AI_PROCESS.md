@@ -1,6 +1,14 @@
 # AI process
 
-Sheila Tran set direction and judged results. Claude (Anthropic) researched, coded, produced the films and ran the reviews.
+Sheila Tran directed the prototype. Claude assisted with the original research, coding, Algebra films and reviews. ChatGPT/Codex assisted with the [age-specific films](https://github.com/sheilatran09/amplify/pull/8), [teacher rehearsal](https://github.com/sheilatran09/amplify/pull/9) and [case study](https://github.com/sheilatran09/amplify/pull/10), including implementation, documentation and automated checks.
+
+## What runs at lesson time
+
+No live generative tutor is connected. Kokoro speech is embedded in the exported movies. Optional browser read-aloud is separate. The local teacher assistant draws on 12 addition, 14 Algebra and 15 calculus phrases. These are authored examples, not a validation sample.
+
+A phrase such as “I multiplied $15 by 4 then I added $20” exposed a false suggestion. A new rule abstains on mixed multiplication and addition in Algebra. This conservative choice can also withhold helpful suggestions. Before a pilot, have teachers independently annotate consented and de-identified explanations, separate training and evaluation examples, and review false suggestions and abstentions by topic and language. Human review remains necessary.
+
+## Original production record
 
 ## Pipeline
 | Step | Output | Check before moving on |

@@ -3,8 +3,9 @@ import './style.css';
 import './story.css';
 import {question,diagnose,answer,cost} from './engine.js';
 import {plans,at,decide} from './evidence.js';
-import {classify} from './reasoning.js';
+import {classify,corpusSize} from './reasoning.js';
 const $=id=>document.getElementById(id);
+$('sampleCount').textContent=corpusSize;
 const first=question(0),park=question(4);
 function select(i){
  const p=plans[i],sum=at(4)[i];

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, examples } from '../src/reasoning.js';
+import { classify, examples, corpusSize } from '../src/reasoning.js';
 
 test('teacher examples distinguish three hypotheses per topic and one abstention',()=>{
   const labels={
@@ -44,3 +44,5 @@ test('output does not repeat arbitrary student input',()=>{
   const result=classify('algebra',name+' multiplied fifteen by four');
   assert.ok(!JSON.stringify(result).includes(name));
 });
+
+test('public example counts track the current training corpus',()=>assert.equal(corpusSize,12+14+15));

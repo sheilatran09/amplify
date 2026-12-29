@@ -1,7 +1,7 @@
 import '@fontsource-variable/lexend';
 import './style.css';
 import './classroom.css';
-import {classify} from './reasoning.js';
+import {classify,corpusSize} from './reasoning.js';
 import {plans,at,tickets,expressions,record,summary,decide} from './evidence.js';
 const $=id=>document.getElementById(id);
 const session=location.hash.match(/^#seat-([0-5])-([a-f0-9-]{36})$/);
@@ -51,6 +51,7 @@ function graph(){
  $('insight').textContent=n===4?'Their totals agree here. Try zero visits to reveal the starting fee.':n===0?'Leo starts at zero. Sam starts at $20. Compare what changes after one visit.':'Each extra visit adds $15 for Leo and $10 for Sam. Their totals are $'+Math.abs(values[0]-values[1])+' apart.';
 }
 function coach(){
+ $('sampleCount').textContent=corpusSize;
  let active;
  const samples=[...plans.slice(0,2).map(x=>x.work),'I multiplied $15 by 4 then I added $20.'];
  const replies=[

@@ -1,6 +1,23 @@
 # Architecture
 
-Vite builds three static pages. There is no server and no database.
+Vite builds six entry points. The application has no backend or database. Vercel hosts the static build and serves clean URLs.
+
+| URL | Responsibility |
+| --- | --- |
+| / | Algebra, film selection and session counters |
+| /course | Addition and calculus, selected by topic |
+| /classroom | Teacher rehearsal, first-response board, printable slip and simulated pilot |
+| /story | Interactive walkthrough using the same lesson rules and language model |
+| /how | Film studio, storyboard and production choices |
+| /plan | Proposed scope, roadmap, experiment and prioritization |
+
+## Three independent decisions
+
+1. **Arithmetic.** The engine checks the numeric answer. For the first $60 it detects two matching calculations. The student can select a strategy in `src/rebuild.js`. That optional event changes the prompt without adding a scored attempt.
+2. **Teacher prompts.** `src/reasoning.js` matches text within one subject using binary TF-IDF and cosine similarity. The minimum score, margin and wording guards can trigger a request for clarification. Suggestions never enter grading.
+3. **Evidence.** `src/evidence.js` scores a selected expression and a total independently, keeps the first submission for each seat and computes hypothetical pilot bounds separately. `src/classroom.js` uses BroadcastChannel with a random channel per session. Same-origin tabs in one browser profile can communicate. This provides no roster authentication. Reload or reset clears the board.
+
+## Core files
 
 | File | Job |
 | --- | --- |
