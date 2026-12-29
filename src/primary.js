@@ -49,14 +49,15 @@ function board(svg,moved,stage,progress=1) {
 }
 
 export const lesson={
-  title:'Star keepers',
-  subtitle:'Make ten',
-  context:'You have 8 gold stars. You find 5 green stars.',
-  prompt:'How many stars do you have now?',
+  title:'Light up the sky with Pip',
+  subtitle:'Can you fill Pip’s sky?',
+  context:'Pip has 8 gold stars. 5 green stars fly in.',
+  prompt:'How many stars are in the sky?',
   unit:'stars', answer:13, wrong:12,
+  retry:'Tap the green stars. Count the full box, then count on.',
   hint:'Look at the empty spots. Can you fill the box with green stars?',
   why:'You may have counted 8 as your first step. Start at 8. The first new star makes 9.',
-  transfer:{prompt:'You see 9 fireflies. Then 5 more fly in. How many fireflies do you see now?',answer:14,unit:'fireflies'},
+  transfer:{prompt:'You put 9 star stickers on a card. A friend adds 5 more. How many stickers are on the card?',answer:14,unit:'stickers',hint:'Start with nine. Use one sticker to make ten. How many are left to count?',reason:'One sticker makes ten. Four more make fourteen!'},
   reason:'Move 2 of the 5 stars to make 10. There are still 3 more. That makes 13 stars.',
   scenes:[
     {caption:'8 gold stars. 5 green stars.',spoken:'Here are eight gold stars. Five green stars came to play. How many stars are here now?',formula:'8 + 5 = ?'},

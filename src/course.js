@@ -24,15 +24,15 @@ async function run(){
  if(!student)coach(topic);
  const base=import.meta.env.BASE_URL+'video/'+topic;
  const starts=await fetch(base+'.json').then(r=>r.json()).catch(()=>null);
- $('level').textContent=topic==='primary'?'Age 6 · Make ten':'Calculus · Rates of change';
+ $('level').textContent=topic==='primary'?'Ages 5–7 · Make ten':'Ages 16–18 · Calculus';
  document.title=l.title+' | More Ways In';
  $('name').textContent=l.title;$('intro').textContent=l.context;
  $('limit').value=['1','2','3'].includes(params.get('after'))?params.get('after'):'2';
  $('read').hidden=$('listen').hidden=!voice;
  $('filmTitle').textContent=l.subtitle;
  video.poster=base+'.jpg';
- video.innerHTML='<source src="'+base+'.webm" type="video/webm"><track kind="captions" label="English" srclang="en" src="'+base+'.vtt">';
- $('fallback').textContent='Animated film with on-screen text. Use Read the steps aloud for device narration.';
+ video.innerHTML='<source src="'+base+'.mp4" type="video/mp4"><track kind="captions" label="English" srclang="en" src="'+base+'.vtt">';
+ $('fallback').textContent='Press play for sound. Turn on CC for captions.';
  const still=document.createElementNS('http://www.w3.org/2000/svg','svg');
  still.setAttribute('viewBox','0 0 600 350');still.hidden=true;still.style.display='none';video.after(still);
  let misses=0,fresh=false,passed=false,offered=false,played=false,finished=false,reading=false,events=[];
@@ -45,7 +45,7 @@ async function run(){
    l.draw(still,i);$('fallback').textContent=l.scenes[i].caption+'  ·  '+l.scenes[i].formula;
  }
  function normal(){
-  reading=false;stop();$('listen').textContent='Read the steps aloud';video.hidden=false;still.style.display='none';$('fallback').textContent='Animated film with on-screen text.';
+  reading=false;stop();$('listen').textContent='Read the steps aloud';video.hidden=false;still.style.display='none';$('fallback').textContent='Press play for sound. Turn on CC for captions.';
  }
  function readStep(i){
    if(i===4){normal();return}
@@ -55,14 +55,33 @@ async function run(){
  $('listen').onclick=()=>{if(reading)normal();else readStep(0)};
  l.scenes.forEach((s,i)=>{
   const li=document.createElement('li');li.textContent=s.spoken;$('script').append(li);
-  const button=document.createElement('button');button.textContent='Step '+(i+1);
-  button.onclick=()=>{normal();if(!starts||!video.canPlayType('video/webm')||video.error){showStep(i);return}
+  const button=document.createElement('button');button.textContent=(topic==='primary'?['Meet Pip','Find the gaps','Hop in','Count on']:['Freeze frame','Average','Zoom in','Take the limit'])[i];
+  button.onclick=()=>{normal();if(!starts||!video.canPlayType('video/mp4')||video.error){showStep(i);return}
     video.currentTime=starts[i];video.play().catch(()=>showStep(i))};
   $('jump').append(button);
  });
+ fetch(base+'.vtt').then(r=>r.text()).then(track=>{
+  const lines=track.trim().split(/\r?\n\r?\n/).slice(1).map(block=>block.split(/\r?\n/).slice(1).join(' ')).filter(Boolean);
+  if(!lines.length)return;
+  $('script').replaceChildren(...lines.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
+  $('script').previousElementSibling.textContent='Film transcript';
+ }).catch(()=>{ /* Keep the four-step explanation offline. */ });
  video.ontimeupdate=()=>{if(starts)Array.from($('jump').children).forEach((b,i)=>b.setAttribute('aria-current',String(video.currentTime>=starts[i]&&video.currentTime<starts[i+1])))};
  video.onplay=()=>{stop();if(!played)log('film_started','Started the worked example.');played=true};
- video.onended=()=>{if(!finished)log('film_finished','Reached the end of the film.');finished=true};
+ const review=document.createElement('div');
+ review.hidden=true;
+ $('jump').after(review);
+ review.innerHTML=topic==='primary'
+   ? '<h3>Which stars moved?</h3><div class="row"><button class="btn alt">Two green</button><button class="btn alt">Five green</button></div><p role="status"></p>'
+   : '<h3>What does 3 m/s measure?</h3><div class="row"><button class="btn alt">Average over 0–3 s</button><button class="btn alt">Velocity at 3 s</button></div><p role="status"></p>';
+ review.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   const feedback=topic==='primary'
+    ? (i?'Look again. Three stayed below. How many jumped up?':'Yes! Two jumped up. We still have thirteen.')
+    : (i?'That would require the tangent. Which two times gave you 9 divided by 3?':'Exactly. The secant spans three seconds. The tangent at the finish of that interval is twice as steep.');
+   review.querySelector('p').textContent=feedback;
+   if(topic==='primary'&&video.paused)speak(feedback);
+ });
+ video.onended=()=>{review.hidden=false;if(!finished)log('film_finished','Reached the end of the film.');finished=true};
  video.querySelector('source').onerror=()=>{showStep(0);$('script').parentElement.open=true};
  function showHelp(){
   if(fresh)return;
@@ -75,11 +94,24 @@ async function run(){
   $('ask').textContent=q.prompt;$('units').textContent=q.unit;
   $('step').textContent=fresh?'02 · On your own':'01 · Give it a try';
   $('answer').value='';$('feedback').textContent='';
+  if(topic==='primary'){
+    const choices=document.createElement('div');choices.className='row';
+    choices.setAttribute('aria-label','Tap an answer');
+    for(const value of (fresh?[13,15,14]:[12,13,14])){
+      const b=document.createElement('button');
+      b.type='button';b.className='btn alt';b.textContent=String(value);b.style.minWidth='68px';b.style.fontSize='1.5rem';
+      b.onclick=()=>{if(passed)return;$('answer').value=String(value);$('response').requestSubmit()};
+      choices.append(b);
+    }
+    $('quick')?.remove();choices.id='quick';$('response').after(choices);
+  }
   $('response').querySelector('button').disabled=false;$('answer').disabled=false;
   $('another').hidden=true;$('help').hidden=fresh;$('watch').hidden=fresh||student;
-  $('read').onclick=()=>speak((fresh?'':l.context+' ')+q.prompt);
+  $('read').onclick=()=>{video.pause();normal();speak(fresh?l.transfer.read||q.prompt:l.read||l.context+' '+q.prompt)};
   if(fresh){
-   $('model').innerHTML='<p class="kicker">Your turn</p><h3>Can you explain how you got it?</h3><p>Draw it on paper or tell someone your idea.</p>';
+   $('model').innerHTML=topic==='primary'
+     ? '<p class="kicker">Your turn</p><h3>Can you show your thinking?</h3><p>Draw the stickers or tell a friend how you counted.</p>'
+     : '<p class="kicker">Pit crew challenge</p><h3>Defend your reading.</h3><p>What would the average velocity from the start tell you? Explain why the display at four seconds should give a different value.</p>';
   }else{$('model').replaceChildren();explore($('model'))}
  }
  function advance(){
@@ -91,6 +123,7 @@ async function run(){
  function reset(){
   video.pause();normal();if(video.readyState)video.currentTime=0;
   document.querySelector('a[href="#watch"]').hidden=false;
+  review.hidden=true;review.querySelector('p').textContent='';
   misses=0;events=[];fresh=passed=played=offered=finished=false;
   $('events').replaceChildren();
   $('signal').textContent='Try '+l.wrong+' on the first question. '+l.why;
@@ -103,18 +136,19 @@ async function run(){
   const v=Number(raw),q=fresh?l.transfer:l,ok=v===q.answer;
   log('answered',(fresh?'New problem':'First problem')+' · '+v+(ok?' correct.':' needs another try.'),{ok,code:ok?'correct':'miss'});
   if(ok){
-   passed=true;$('answer').disabled=true;$('response').querySelector('button').disabled=true;
-   $('feedback').textContent=fresh?'Yes! '+q.answer+' '+q.unit+'. Tell someone how you know.':'Yes! '+l.reason;
+   passed=true;$('quick')?.remove();$('answer').disabled=true;$('response').querySelector('button').disabled=true;
+   $('feedback').textContent=fresh?'Yes! '+q.answer+' '+q.unit+'. '+l.transfer.reason:'Yes! '+l.reason;
    $('signal').textContent=fresh?'Solved the new problem on attempt '+(misses+1)+'. '+(played?'The film was opened.':'Film playback was not recorded.'):'Correct on attempt '+(misses+1)+'. Check whether the idea carries over.';
    $('another').hidden=false;$('another').textContent=fresh?'Play again':'Try a new one →';
    $('another').onclick=fresh?reset:advance;$('another').focus({preventScroll:true});
   }else{
    misses++;
-   $('feedback').textContent=fresh?'Try again. Draw what changed.':v===l.wrong?l.hint:'Try the picture. What do you notice?';
+   $('feedback').textContent=fresh?l.transfer.hint:v===l.wrong?l.hint:l.retry;
    $('signal').textContent=!fresh&&v===l.wrong?l.why:'Ask for a drawing or explanation before inferring a strategy.';
    if(!fresh&&needsHelp(events,topic,+$('limit').value))showHelp();
    else $('answer').select();
   }
+  if(topic==='primary'&&video.paused&&!reading)speak($('feedback').textContent);
  };
  $('return').onclick=()=>{video.pause();normal();jump($('response'));if(!passed)$('answer').focus({preventScroll:true})};
  $('fresh').onclick=advance;$('help').onclick=showHelp;$('reset').onclick=reset;
