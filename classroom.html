@@ -1,55 +1,56 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two $60 answers · More Ways In</title><meta name="theme-color" content="#0c0d22"></head>
+<title>Teacher lab | More Ways In</title>
+<meta name="description" content="Compare two students who both answered $60, choose what to ask, and check who can do it again.">
+<!--head--></head>
 <body>
-<nav><b>More Ways In</b><a href="./">Lessons</a><a href="./classroom" aria-current="page">Teacher lab</a><a href="./plan">Product plan</a></nav>
-<main id="lab"></main>
-<template id="teacher">
-<header><p class="tag">Grades 7–9 &nbsp; / &nbsp; Teacher rehearsal &nbsp; / &nbsp; Fictional work</p>
-<h1>Two <em>$60</em> answers.<br>Who needs which hint?</h1>
-<p class="lede">Gym A charges $20 to join and $15 per visit. Gym B charges $50 to join and $10 per visit. Two students priced four visits at Gym A. What would you ask before showing a solution?</p>
-<div class="row"><a href="#coach">Compare explanations ↓</a><a href="#tickets">Run an exit ticket ↓</a><a href="#pilot">Weigh a rollout ↓</a></div></header>
-<section class="split" aria-label="Compare models">
+<!--nav-->
+<main id="main"><div id="lab">
+<header><p class="by"><b>Algebra 1</b> A demo with sample students, about 3 minutes</p>
+<h1>Same <em>$60</em>, different thinking. What would you ask?</h1>
+<p class="lede">Leo and Sam both priced four visits to Gym A. It costs $20 to join and $15 a visit. Gym B costs $50 to join and $10 a visit.</p>
+<div class="row"><a class="btn" href="#compare">Compare their work</a><a class="btn alt" href="#coach">Choose a question</a><a class="btn alt" href="#tickets">Try the exit ticket</a><a class="btn alt" href="#pilot">Decide on a pilot</a></div></header>
+<section class="split" id="compare" aria-label="Compare their work">
 <div class="stack">
-<article class="leo"><span class="tag">Leo &nbsp; / &nbsp; Work sample 01</span><strong>$15 × 4 = $60</strong><q>I multiplied $15 by 4.</q></article>
-<article class="sam"><span class="tag">Sam &nbsp; / &nbsp; Work sample 02</span><strong>$20 + $10 × 4 = $60</strong><q>I started at $20 and added $10 four times.</q></article>
-<div><b>Which visit count separates their rules?</b><div id="jumps" class="row"><button data-n="0">Zero</button><button data-n="4">Four</button><button data-n="5">Five</button></div></div>
+<article class="leo"><h2 class="tag">Leo</h2><strong>$15 × 4 = $60</strong><q>I multiplied $15 by 4.</q></article>
+<article class="sam"><h2 class="tag">Sam</h2><strong>$20 + $10 × 4 = $60</strong><q>I started at $20 and added $10 four times.</q></article>
+<div><b>At which number of visits can you tell them apart?</b><div id="jumps" class="row"><button type="button" class="btn alt" data-n="0">0 visits</button><button type="button" class="btn alt" data-n="4">4 visits</button><button type="button" class="btn alt" data-n="8">8 visits</button></div></div>
 </div>
 <article id="chart">
 <div class="row between"><label for="visits">Visits</label><output id="num" for="visits">4</output></div>
 <svg id="plot" viewBox="0 0 490 237" role="img" aria-label="Leo and Sam’s costs intersect at four visits, sixty dollars. Exact values below."></svg>
 <input type="range" id="visits" min="0" max="8" value="4">
-<div id="values"></div><label class="toggle"><input type="checkbox" id="truth"> Overlay Gym A’s actual price</label>
+<div id="values"></div><label class="toggle"><input type="checkbox" id="truth"> Show what Gym A really costs</label>
 <p role="status" id="insight"></p></article></section>
-<section id="coach"><p class="tag">01 &nbsp; / &nbsp; Teacher judgement</p><h2>Choose the next question.</h2>
-<p>The local model sees only the words in the explanation. You can use the math on the page, disagree with the suggestion or ask for more evidence.</p>
-<div class="split"><article><div class="row" id="cases"><button data-case="0">Leo</button><button data-case="1">Sam</button><button data-case="2">Challenge case</button></div>
-<blockquote id="quote"></blockquote><p class="tag">Language match</p><h3 id="label"></h3><p id="why"></p><p id="suggest"></p>
-<details><summary>How this works</summary><p>A local TF-IDF classifier compares words with <span id="sampleCount"></span> written examples across three topics. It can miss valid reasoning. Try the challenge case to see why a single matched phrase can mislead. No learner is scored by this model.</p></details></article>
-<article><h3>Ask the learner</h3><div id="probes" class="stack">
-<button data-probe="0">What do you owe before visit one?</button>
-<button data-probe="1">Which gym supplied each price?</button>
+<section id="coach"><h2>Choose your next question</h2>
+<p>A small word-matching tool suggests a reason and a question. It sees only the student’s words, so you decide.</p>
+<div class="split"><article><div class="pick" id="cases" role="group" aria-label="Choose a student"><button type="button" data-case="0">Leo</button><button type="button" data-case="1">Sam</button><button type="button" data-case="2">A correct answer</button></div>
+<blockquote id="quote"></blockquote><p class="by">Possible reason</p><h3 id="label"></h3><p id="why"></p><p id="suggest"></p>
+<details><summary>How this works</summary><p>It compares words (TF-IDF) with <span id="sampleCount"></span> sample phrases across three topics. It can miss good reasoning, and it never scores a student. “A correct answer” shows why one matched phrase isn’t enough.</p></details></article>
+<article><h3>Ask the student</h3><div id="probes" class="stack">
+<button data-probe="0">What do you owe before your first visit?</button>
+<button data-probe="1">Which gym is each price from?</button>
 <button data-probe="2">Can you show every step?</button></div>
-<div id="reply" role="status">Select a question to hear a scripted reply.</div></article></div></section>
-<section id="tickets"><p class="tag">02 &nbsp; / &nbsp; Independent practice</p><h2>Did the idea travel?</h2>
-<p>Try a new problem in this page or open a learner tab in this browser. Each seat submits once. Only attempts made here appear on this board. Reloading clears the session.</p>
-<div class="split"><article><div class="row between"><label for="seat">Practice seat</label><select id="seat"></select></div>
-<p><button id="open">Open learner tab ↗</button></p><div id="inline"></div></article>
-<article><span class="tag">This browser &nbsp; / &nbsp; First responses</span><div id="board" role="status"></div>
-<button id="reset">Clear session</button></article></div>
-<div class="row"><button id="print">Print tomorrow’s exit slip</button><details><summary>Teacher key</summary><p>$9 + 8 × $4 = $41. An extra hour adds $4. Ask why the $9 appears once. Score the model, computation and explanation separately.</p></details></div></section>
-<section id="pilot"><p class="tag">03 &nbsp; / &nbsp; Product decision &nbsp; / &nbsp; Simulated data</p><h2>Would you expand the pilot?</h2>
-<p>Two hypothetical groups of 100 eligible learners each. Without the film, 50 solved a fresh item within two tries. The example starts with 58 film-group successes and 10 missing outcomes. Change the assumptions to test the proposal.</p>
+<div id="reply" role="status">Choose a question to read a sample reply.</div></article></div></section>
+<section id="tickets"><h2>Can they do it with a new problem?</h2>
+<p>Try the exit ticket as a student, here or in a new tab. This demo works in one browser only. It does not connect to student devices, and reloading clears it.</p>
+<div class="split"><article><div class="row between"><label for="seat">Sample student</label><select id="seat"></select></div>
+<p><button type="button" class="btn alt" id="open">Open in a new tab ↗</button></p><div id="inline"></div></article>
+<article><h3>Responses</h3><div id="board" role="status"></div>
+<button type="button" class="btn alt" id="reset">Clear responses</button></article></div>
+<div class="row"><button type="button" class="btn alt" id="print">Print a paper exit ticket</button><details><summary>Teacher key</summary><p>$9 + 8 × $4 = $41. An extra hour adds $4. Ask why the $9 appears once. Score the model, computation and explanation separately.</p></details></div></section>
+<section id="pilot"><h2>Would you expand the pilot?</h2>
+<p>These numbers are made up. Each group has 100 students. Without the film, 50 of 100 solved a new problem within two tries, with no missing results. Move the sliders to see what changes the decision.</p>
 <div class="split"><article>
-<label for="wins">Film group successes <output id="winsN"></output></label><input type="range" id="wins" min="35" max="75" value="58">
-<label for="missing">Missing results <output id="missingN"></output></label><input type="range" id="missing" min="0" max="25" value="10">
-<label for="quiz">Next quiz difference <output id="quizN"></output></label><input type="range" id="quiz" min="-10" max="10" value="2">
+<label for="wins">Film group: solved it <output id="winsN"></output></label><input type="range" id="wins" min="35" max="75" value="58">
+<label for="missing">Film group: results missing <output id="missingN"></output></label><input type="range" id="missing" min="0" max="25" value="10">
+<label for="quiz">Difference on the next quiz <output id="quizN"></output></label><input type="range" id="quiz" min="-10" max="10" value="2">
 <label for="time">Extra lesson time <output id="timeN"></output></label><input type="range" id="time" min="0" max="8" value="2">
-<button id="baseline">Restore example</button></article>
+<button type="button" class="btn alt" id="baseline">Reset the numbers</button></article>
 <article id="decision" role="status"></article></div>
-<p>Proposed screen for further testing. Require a 10 percentage point recovery gain even in the worst missing-data case, higher quiz scores and at most three extra minutes. Before rollout, check classroom variation, accessibility, teacher adoption and uncertainty with a research partner.</p>
-<a href="./plan">Read the full pilot plan →</a></section>
-<footer>Independent teaching prototype by Sheila Tran · <a href="./how">How it was made</a></footer>
+<p>My proposed rule: expand only if the gain is at least 10 points even when every missing student is counted as a miss, the next quiz improves, and lessons run no more than 3 minutes longer. A research partner should also check for chance and for differences between classes.</p>
+<a class="go" href="./plan">Read the pilot plan</a></section>
 <div id="slip"><h1>One more hour</h1><p>A bike rental costs $9 to start and $4 an hour. You ride for eight hours.</p><h3>Write an expression and find the total.</h3><hr><hr><h3>What would one more hour add? Explain.</h3><hr><hr></div>
-</template>
+</div></main>
+<!--footer-->
 <script type="module" src="/src/classroom.js"></script></body></html>

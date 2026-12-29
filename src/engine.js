@@ -11,10 +11,10 @@ const pair = (name, aj, ap, bj, bp, visits) => ({
 // Each question has two versions. After help, the student gets the second one,
 // so a right answer shows understanding and not a number copied from the film.
 const bank = [
-  { id: 'cost-a', idea: 'start', gym: 'a', sets: [pair('Gym', 20, 15, 50, 10, 4), pair('Gym', 30, 12, 60, 8, 5)] },
+  { id: 'cost-a', idea: 'start', gym: 'a', sets: [pair('Gym', 20, 15, 50, 10, 4), pair('Gym', 30, 12, 60, 8, 6)] },
   { id: 'cost-b', idea: 'start', gym: 'b', sets: [pair('Gym', 20, 15, 50, 10, 4), pair('Gym', 25, 20, 40, 15, 4)] },
   { id: 'tie', idea: 'cross', sets: [pair('Gym', 20, 15, 50, 10), pair('Gym', 15, 10, 35, 5)] },
-  { id: 'cheaper', idea: 'cross', sets: [pair('Gym', 20, 15, 50, 10), pair('Gym', 10, 12, 40, 6)] },
+  { id: 'cheaper', idea: 'cross', sets: [pair('Gym', 20, 15, 50, 10), pair('Gym', 15, 9, 33, 7)] },
   { id: 'transfer', idea: 'cross', sets: [pair('Park', 10, 8, 33, 5), pair('Park', 12, 9, 30, 5)] },
 ];
 export const count = bank.length;
@@ -24,7 +24,7 @@ const ask = {
   'cost-b': q => `Check the other climbing gym. How much should you budget for ${q.visits} visits at ${q.b.name}, including sign-up?`,
   tie: () => 'Your group is split between gyms. At how many visits would you pay the same at either one?',
   cheaper: q => `${q.b.name} costs more at first. What is the first number of visits where ${q.b.name} costs less?`,
-  transfer: q => `Switch to skate parks for summer. How many sessions until ${q.b.name} first costs less than ${q.a.name}?`,
+  transfer: q => `Switch to skate parks for summer. What is the first number of visits where ${q.b.name} costs less than ${q.a.name}?`,
 };
 
 export function question(index, version = 0) {
@@ -51,10 +51,11 @@ export function diagnose(q, value) {
     const g = q[q.gym];
     const other = q[q.gym === 'a' ? 'b' : 'a'];
     if (value === g.per*q.visits && value === g.join+other.per*q.visits)
-      return miss('multiple-paths','Two calculations give this number. Choose your approach above or try again.');
+      return miss('multiple-paths','Not yet. Which one looks like what you did?');
     if (value === g.per * q.visits) return miss('forgot-join', `$${value} pays for the ${visitsWord(q.visits)}. Now add the cost to join.`);
     if (value === g.join) return miss('join-only', `Yes, it costs $${value} to join. Now add the ${visitsWord(q.visits)}.`);
     if (value === cost(other, q.visits)) return miss('wrong-gym', `That is the cost for ${other.name}. The question asks about ${g.name}.`);
+    if (value === cost({ join: g.join, per: other.per }, q.visits)) return miss('wrong-rate', `The $${g.join} fee is right. Check the visit price for ${g.name}.`);
     if (value === (g.join + g.per) * q.visits) return miss('join-every-visit', 'That pays the join fee on every visit. How many times do you pay it?');
     if (value === g.per + g.join * q.visits) return miss('swapped', 'Which price do you pay once? Which do you pay every visit?');
     if (value === g.join + g.per) return miss('one-visit', `That is the cost after 1 visit. We need ${q.visits}.`);
@@ -67,8 +68,9 @@ export function diagnose(q, value) {
   if (!Number.isInteger(value)) return miss('not-whole', Math.abs(value - tie) < .1 ? 'That is where the costs meet. Can you make part of a visit?' : 'Visits are whole numbers.');
   const a = cost(q.a, value), b = cost(q.b, value);
   const compare = `At ${visitsWord(value)}, ${q.a.name} costs $${a} and ${q.b.name} costs $${b}.`;
-  if (q.id !== 'tie' && a === b) return miss('tie-is-not-cheaper', `${compare} Same price. Try one more visit.`);
+  if (q.id !== 'tie' && a === b) return miss('tie-is-not-cheaper', `${compare} Same price. The question asks when ${q.b.name} costs less.`);
   if (q.id !== 'tie' && b < a) return miss('not-first', `${compare} That is cheaper, but is it the first time?`);
+  if (q.id !== 'tie' && value === Math.floor(tie)) return miss('rounded-down', `Close. Work out both costs at ${visitsWord(value)}. Which one costs less?`);
   if (q.id === 'transfer') return miss('compare', `Not yet. Write a cost for each park. When are they equal?`);
   return miss('compare', `${compare} ${b > a ? 'Try more visits.' : 'Try fewer visits.'}`);
 }

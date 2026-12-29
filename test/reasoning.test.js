@@ -5,7 +5,7 @@ import { classify, examples, corpusSize } from '../src/reasoning.js';
 test('teacher examples distinguish three hypotheses per topic and one abstention',()=>{
   const labels={
     primary:['Counting the starting number','Losing track of the group','Regrouping at ten'],
-    algebra:['Recurring charges only','Fee charged repeatedly','Interchanging rate and fee'],
+    algebra:['Left out the join fee','Paid the join fee every visit','Swapped the two prices'],
     calculus:['Interval average','Position and velocity','Power rule step']
   };
   for(const [topic,expected] of Object.entries(labels)){
@@ -21,7 +21,7 @@ test('teacher examples distinguish three hypotheses per topic and one abstention
 
 test('operator variants and word numbers support the same suggestion',()=>{
   for(const text of ['4 × 15','15x4','I multiplied four by fifteen','15 * 4'])
-    assert.equal(classify('algebra',text).label,'Recurring charges only');
+    assert.equal(classify('algebra',text).label,'Left out the join fee');
   for(const text of ['9 / 3','9 ÷ 3','I divided nine by three'])
     assert.equal(classify('calculus',text).label,'Interval average');
 });

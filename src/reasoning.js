@@ -13,13 +13,13 @@ const corpus = {
     ]]
   ],
   algebra: [
-    ['Recurring charges only', 'Ask what the student would pay to join before the first visit.', [
+    ['Left out the join fee', 'Ask what the student would pay to join before the first visit.', [
       'I multiplied fifteen by four', 'I added fifteen four times for the visits', 'I used the cost per visit only', 'I forgot the joining fee', 'I left out the membership fee', 'I did 15 times 4 for four visits'
     ]],
-    ['Fee charged repeatedly', 'Ask the student to mark which payments happen once and which repeat.', [
+    ['Paid the join fee every visit', 'Ask the student to mark which payments happen once and which repeat.', [
       'I added the joining fee every visit', 'I paid the membership fee each time', 'I multiplied both prices by four', 'I charged twenty on every visit'
     ]],
-    ['Interchanging rate and fee', 'Ask which dollar amount belongs at zero visits and which changes with each visit.', [
+    ['Swapped the two prices', 'Ask which dollar amount belongs at zero visits and which changes with each visit.', [
       'I used twenty per visit and fifteen to join', 'The rate is twenty and the starting fee is fifteen', 'I swapped the rate and the fee', 'I reversed the two prices'
     ]]
   ],
@@ -85,7 +85,7 @@ export function classify(topic,text) {
   const best=scores[0],next=scores.find(d=>d.label!==best.label);
   if (best.hits.length<2 || !best.hits.some(w=>/[a-z]/.test(w)) || best.similarity<.54) return ask('Too little overlap with the example explanations.');
   if (best.similarity-next.similarity<.14 || next.similarity>.55) return ask('Several strategies could fit this explanation.');
-  return {label:best.label,prompt:best.prompt,matched:true,evidence:'Shared terms with an authored example: '+best.hits.join(', ')+'.'};
+  return {label:best.label,prompt:best.prompt,matched:true,evidence:'Matched these words in a sample phrase: '+best.hits.join(', ')+'.'};
 }
 
 export const corpusSize=[...models.values()].reduce((n,model)=>n+model.documents.length,0);

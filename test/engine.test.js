@@ -9,7 +9,7 @@ const all = [0, 1].flatMap(v => Array.from({ length: count }, (_, i) => question
 const find = (id, v = 0) => all.find(q => q.id === id && q.version === v);
 
 test('every answer is correct in both versions', () => {
-  assert.deepEqual(all.map(answer), [80, 90, 6, 7, 8, 90, 100, 4, 6, 5]);
+  assert.deepEqual(all.map(answer), [80, 90, 6, 7, 8, 102, 100, 4, 10, 5]);
   for (const q of all.filter(q => ['tie', 'cheaper'].includes(q.id))) assert.ok(Number.isInteger(tieAt(q.a, q.b)));
   for (const q of all.filter(q => ['cheaper', 'transfer'].includes(q.id))) {
     const n = answer(q);

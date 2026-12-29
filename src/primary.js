@@ -1,4 +1,4 @@
-// Positions stay fixed between frames. No external fonts, images or SVG filters.
+// Positions stay fixed between frames. No external images or SVG filters.
 const x = i => 116 + 92 * (i % 5);
 const y = i => 82 + 83 * Math.floor(i / 5);
 const starPath = 'M-5-28Q0-39 5-28L12-15 27-12Q39-10 30 0L20 11 22 26Q24 37 13 32L0 25-13 32Q-24 37-22 26L-20 11-30 0Q-39-10-27-12L-12-15Z';
@@ -14,7 +14,7 @@ function star(i,a,b,mint) {
     <g fill="#ec7379"><ellipse cx="-14" cy="9" rx="4" ry="2.3"/><ellipse cx="14" cy="9" rx="4" ry="2.3"/></g>
     </g></g>`;
 }
-const label = (a,b,t,c='#ffffff') => `<text x="${a}" y="${b}" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="${c}" text-anchor="middle">${t}</text>`;
+const label = (a,b,t,c='#ffffff') => `<text x="${a}" y="${b}" font-family="Lexend Variable,sans-serif" font-size="23" font-weight="bold" fill="${c}" text-anchor="middle">${t}</text>`;
 function board(svg,moved,stage,progress=1) {
   const full=moved.length===2;
   const t=Math.max(0,Math.min(progress,1));
@@ -55,8 +55,8 @@ export const lesson={
   prompt:'How many stars are in the sky?',
   unit:'stars', answer:13, wrong:12,
   retry:'Tap the green stars. Count the full box, then count on.',
-  hint:'Look at the empty spots. Can you fill the box with green stars?',
-  why:'You may have counted 8 as your first step. Start at 8. The first new star makes 9.',
+  hint:'Start at 8. Touch a green star and say 9. Keep going!',
+  why:'The child may have said 8 for the first green star. Ask them to start at 8 and say 9 for it.',
   transfer:{prompt:'You put 9 star stickers on a card. A friend adds 5 more. How many stickers are on the card?',answer:14,unit:'stickers',hint:'Start with nine. Use one sticker to make ten. How many are left to count?',reason:'One sticker makes ten. Four more make fourteen!'},
   reason:'Move 2 of the 5 stars to make 10. There are still 3 more. That makes 13 stars.',
   scenes:[
@@ -88,8 +88,8 @@ export function explore(container) {
   const moved=[];
   function render() {
     board(svg,moved,-1);
-    status.textContent=['Tap two green stars to fill the box.','One more! Tap a green star.','You made ten! Three more make thirteen.'][moved.length];
-    container.querySelector('.foot b').textContent=['8 + 5 = ?','9 + 4 = ?','10 + 3 = 13'][moved.length];
+    status.textContent=['Tap two green stars to fill the box.','One more! Tap a green star.','You made ten! How many are still below?'][moved.length];
+    container.querySelector('.foot b').textContent=['8 + 5 = ?','9 + 4 = ?','10 + ? = ?'][moved.length];
     sky.querySelectorAll('button').forEach(b=>b.remove());
     if(moved.length===2)return;
     for(let i=0;i<5;i++){

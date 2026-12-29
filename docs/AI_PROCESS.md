@@ -27,7 +27,7 @@ Each reviewer was a separate AI agent with its own role. None had helped build t
 | Reviewer | Asked to find | Most useful finding |
 | --- | --- | --- |
 | Math and curriculum teacher | Math errors, weak teaching, misdiagnosed answers | One question accepted the wrong gym's cost |
-| Hiring product leader | Overclaims and weak product thinking | The main measure had no fair comparison |
+| Product leader | Overclaims and weak product thinking | The main measure had no fair comparison |
 | Struggling student and busy teacher (simulated) | Where each would give up | The setting had to be made on 32 devices, so it moved into the link |
 | Frontend and accessibility tester | Bugs with keyboard, zoom, no 3D and failed films | Ten confirmed bugs, listed below |
 
@@ -44,6 +44,21 @@ Each reviewer was a separate AI agent with its own role. None had helped build t
 10. The process page was still a placeholder
 
 Not covered: a real screen reader, Safari, Firefox or school Chromebooks.
+
+## Third review, December 29
+
+After the Codex additions, four reviewers read the whole site again: a tester, a math teacher, a design director, and a product leader who also acted as a student and a teacher.
+
+| Found | Changed |
+| --- | --- |
+| The film's follow-up question gave away the live answer | It now appears only after the film ends, when new numbers are due |
+| Two "new number" answers matched an earlier answer | New prices, and tests for all ten answers |
+| The film said $60 always means a missing fee | Recorded again to name both causes |
+| The right fee with the wrong price got a vague hint | It has its own hint |
+| One hint and one helper showed the answer | Both now stop one step short |
+| The home page repeated tools from other pages | It is one path: lesson, teacher view, why |
+| Simulated pilot numbers read like results | Labeled as made up everywhere |
+| A button was unreadable, and focus was lost after submitting | Fixed, with the other confirmed defects |
 
 ## Human direction that changed the product
 1. "The on-ramps don't make sense." The idea became help matched to a mistake.

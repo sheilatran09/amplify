@@ -5,7 +5,7 @@ export const webgl = (() => { try { return Boolean(document.createElement('canva
 export function reveal() {
   if (calm) return;
   const items = document.querySelectorAll('.rise');
-  const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   items.forEach((el, i) => { if (el.getBoundingClientRect().top > innerHeight * .92) { el.classList.add('wait'); el.style.setProperty('--d', `${(i % 4) * 70}ms`); io.observe(el); } });
   addEventListener('pointermove', e => {
     const card = e.target.closest?.('.glow'); if (!card) return;
@@ -14,3 +14,6 @@ export function reveal() {
     if (card.classList.contains('tilt')) { card.style.setProperty('--rx', `${(.5 - y) * 7}deg`); card.style.setProperty('--ry', `${(x - .5) * 7}deg`); }
   }, { passive: true });
 }
+
+// Give the browser's own page transition a stable menu, and close the phone menu after a jump within the page.
+document.getElementById('menu')?.addEventListener('click', e => { if (e.target.closest('a')) e.currentTarget.matches(':popover-open') && e.currentTarget.hidePopover(); });

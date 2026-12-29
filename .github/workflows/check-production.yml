@@ -11,6 +11,8 @@ on:
       - src/app.js
       - src/classroom.*
       - src/evidence.js
+      - '*.html'
+      - src/**
       - .github/workflows/check-production.yml
   workflow_dispatch:
 permissions:
@@ -29,15 +31,15 @@ jobs:
           base='https://more-ways-in-sheila-tran.vercel.app'
           verify() {
             curl -fsSL --max-time 15 "$base/" -o "$RUNNER_TEMP/home" || return 1
-            if ! grep -q 'href="./story"' "$RUNNER_TEMP/home"; then
-              echo "The homepage has not picked up the case study. Check which main commit Vercel deployed."
+            if ! grep -q 'id="toyGo"' "$RUNNER_TEMP/home"; then
+              echo "The homepage has not picked up this release. Check which main commit Vercel deployed."
               return 1
             fi
             for page in 'course?topic=primary' 'course?topic=calculus' plan how classroom story; do
               curl -fsSL --max-time 15 "$base/$page" -o "$RUNNER_TEMP/page" || return 1
               case "$page" in
                 course*) grep -q 'id="answer"' "$RUNNER_TEMP/page" || return 1 ;;
-                story) grep -q 'id="investigate"' "$RUNNER_TEMP/page" || return 1 ;;
+                story) grep -q 'id="membership"' "$RUNNER_TEMP/page" || return 1 ;;
                 classroom) grep -q 'id="pilot"' "$RUNNER_TEMP/page" || return 1 ;;
                 plan) grep -q 'id="rice"' "$RUNNER_TEMP/page" || return 1 ;;
                 how) grep -q 'id="boardFrame"' "$RUNNER_TEMP/page" || return 1 ;;
@@ -54,7 +56,7 @@ jobs:
           for i in $(seq 1 18); do
             echo "Checking production release, attempt $i"
             if verify; then
-              echo "Verified $base/#cinema, all lesson pages, six films, captions and poster"
+              echo "Verified every page, six films, captions and posters"
               exit 0
             fi
             sleep 15

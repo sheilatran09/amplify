@@ -1,23 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One answer, two strategies | More Ways In · Sheila Tran</title>
-<meta name="description" content="A math teacher’s interactive product case study. Trace a $60 answer through a lesson, question a language model and make a pilot decision.">
-<meta property="og:title" content="More Ways In · A math product case study by Sheila Tran">
-<meta property="og:image" content="https://more-ways-in-sheila-tran.vercel.app/video/membership.jpg">
-</head><body><nav><b>More Ways In</b><a href="./">Lessons</a><a href="./classroom">Teacher lab</a><a href="./plan">Product plan</a><a href="./how">Making of</a></nav>
-<main id="story">
-<header><div><p class="eyebrow">Sheila Tran &nbsp; / &nbsp; Product case study</p><h1>What can <em>$60</em><br>tell a teacher?</h1>
-<p>Two students give the same wrong answer. One leaves out a fee. The other borrows a price from a different gym. A useful hint starts with one more question.</p>
-<div class="row"><a class="btn" href="#investigate">Try the decision ↓</a><button id="share" class="btn alt">Copy case study link</button></div><span role="status" id="copied"></span></div>
-<figure><img width="1280" height="720" alt="Animated climbing club chat about budgeting $60 for four Fridays" src="./video/membership.jpg"><figcaption><a href="./#cinema">Watch the 24-second climbing challenge ↗</a></figcaption></figure></header>
-<section id="investigate"><div><p class="eyebrow">01 &nbsp; / &nbsp; Learning design</p><h2>Ask how they got there.</h2><p>Gym A charges $20 to join and $15 per visit. Gym B charges $50 to join and $10 per visit. We want the cost of four visits to A.</p><p>The first version treated $60 as a missing fee. Now the student can choose a calculation, give another explanation verbally or retry directly.</p><a href="./#try">Try entering 60 in the lesson →</a></div>
-<article><div class="row" id="work"><button aria-pressed="true">Leo</button><button aria-pressed="false">Sam</button></div><div id="equation" aria-live="polite"></div><p class="small">Both responses trigger the same numeric rule. The learner’s selection changes the hint.</p></article></section>
-<section><div><p class="eyebrow">02 &nbsp; / &nbsp; Responsible AI</p><h2>Test the suggestion.</h2><p>Teachers can compare an explanation with <span id="sampleCount"></span> authored examples across three subjects. The browser matches weighted words locally. The math engine scores answers independently.</p><p>Try adding the last step. The original matcher overlooked it. A guard now asks the teacher for context when an Algebra explanation includes multiplication and addition.</p><a href="./classroom#coach">Ask a follow-up in the teacher lab →</a></div>
-<article><p class="eyebrow">Live language check</p><blockquote id="phrase"></blockquote><button id="change">Add the last step</button><div id="finding" aria-live="polite"></div></article></section>
-<section><div><p class="eyebrow">03 &nbsp; / &nbsp; Evidence</p><h2>Can they use it again?</h2><p>In the original sequence, a learner could repeat the film’s answer of seven visits and pass the skate park question. We changed one fee so the answer now requires crossing between visits and checking a whole number.</p><a href="./classroom#tickets">Run the two-part exit ticket →</a></div>
-<article><p class="eyebrow">New setting &nbsp; / &nbsp; Skate parks</p><h3>When does Park B first cost less?</h3><div id="comparison"></div><p id="proof"></p></article></section>
-<section><div><p class="eyebrow">04 &nbsp; / &nbsp; Launch decision</p><h2>What would change the decision?</h2><p>For a proposed pilot, I’d compare performance on fresh problems, check the next quiz and track added lesson time. A student leaving before a retry still belongs in the eligible group.</p><a href="./classroom#pilot">Change the assumptions →</a></div>
-<article><p class="eyebrow">Simulated &nbsp; / &nbsp; 100 eligible per group</p><h3 id="observed"></h3><p>58 of 90 observed learners recovered with the film, versus 50 of 100 without. Ten film outcomes are missing.</p><div id="range"></div><p>At a +10 point target, the decision depends on those missing results. Follow up before expanding. This range describes missing data alone.</p></article></section>
-<footer><h2>Behind the prototype</h2><p>Independent concept by Sheila Tran. AI-assisted development with Claude and ChatGPT/Codex. Classroom impact has yet to be measured.</p>
-<div class="row"><a href="https://github.com/sheilatran09/amplify">GitHub repository ↗</a><a href="https://github.com/sheilatran09/amplify/blob/main/docs/INTERVIEW.md">Demo notes ↗</a><a href="./how">Film studio →</a><button id="print">Print case study</button></div></footer>
-</main><script type="module" src="/src/story.js"></script></body></html>
+<title>Case study | More Ways In</title>
+<meta name="description" content="A product case study by math teacher Sheila Tran: one wrong answer, two causes, the design decision that followed and how I would test it.">
+<meta property="og:title" content="What can $60 tell a teacher?"><meta property="og:description" content="A math product case study by Sheila Tran.">
+<!--head-->
+</head><body>
+<!--nav-->
+<main id="main"><div id="story">
+<header><div><p class="by"><b>Sheila Tran</b> Product case study</p><h1>What can <em>$60</em> tell a teacher?</h1>
+<p>Two students give the same wrong answer. One left out a fee. The other used a price from a different gym. The same hint can't help them both.</p>
+<div class="row"><a class="btn" href="./#try">Try the lesson</a><button type="button" id="share" class="btn alt">Copy link</button></div><span role="status" id="copied"></span></div>
+<div class="cinema" id="cinema"><video controls playsinline preload="none" id="membership" width="1280" height="720" poster="./video/membership.jpg" aria-label="Will $60 get you in? A 24-second film">
+<source src="./video/membership.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="./video/membership.vtt">
+</video>
+<div class="chapters" role="group" aria-label="Membership film chapters">
+<button type="button" data-scene="0">Group chat</button>
+<button type="button" data-scene="4">Budget</button>
+<button type="button" data-scene="8">Visits</button>
+<button type="button" data-scene="12">Subtotal</button>
+<button type="button" data-scene="16">Joining fee</button>
+<button type="button" data-scene="20">Total</button>
+</div>
+<label class="pause-lesson"><input type="checkbox" id="predictPause"> Pause the film so I can guess what is missing</label>
+<p id="pausePrompt" role="status"></p>
+<div id="overtime" hidden>
+<h3>A fifth Friday?</h3><p>You already paid $80. How much more will one more visit cost?</p>
+<div class="row"><button class="btn alt" data-extra="15">$15</button><button class="btn alt" data-extra="35">$35</button><button class="btn alt" data-extra="95">$95</button></div>
+<p id="extraFeedback" role="status"></p></div>
+<details><summary>Describe the film in words</summary><p>Four blue visit cards total $60. A single gold membership card adds $20. The full cost is $20 + 4 × $15 = $80.</p></details>
+</div></header>
+
+<dl class="facts brief rise">
+<div><dt>User</dt><dd>Algebra 1 students who miss the same question twice</dd></div>
+<div><dt>Problem</dt><dd>One wrong answer can come from different thinking</dd></div>
+<div><dt>Decision</dt><dd>Ask how they got there, then teach the whole method</dd></div>
+<div><dt>Measure</dt><dd>Solves it with new numbers in two tries or fewer</dd></div>
+<div><dt>Trade-off</dt><dd>A full solution can be copied, so only new numbers count</dd></div></dl>
+
+<section id="investigate"><div><h2>Ask how they got there</h2><p>Gym A charges $20 to join and $15 a visit. Gym B charges $50 to join and $10 a visit. The question asks for four visits to Gym A.</p><p>My first version treated every $60 as a missing fee. Now the student shows how they got it, and that choice changes the hint.</p><a class="go" href="./#try">Enter 60 in the lesson</a></div>
+<article><div class="pick" id="work" role="group" aria-label="Choose a student"><button type="button" aria-pressed="true">Leo</button><button type="button" aria-pressed="false">Sam</button></div><div id="equation" aria-live="polite"></div></article></section>
+<section><div><h2>Let the teacher overrule the software</h2><p>A small word-matching tool compares a student's explanation with <span id="sampleCount"></span> sample phrases and suggests a question to ask. It runs in the browser and never grades anyone.</p><p>Add the last step to see a mistake that testing caught. The first version matched the opening words and missed that the full method was right. Now it asks for more detail.</p><a class="go" href="./classroom#coach">Question a student in the teacher lab</a></div>
+<article><p class="by">What the student said</p><blockquote id="phrase"></blockquote><button type="button" class="btn alt" id="change">Add the last step</button><div id="finding" aria-live="polite"></div></article></section>
+<section><div><h2>Check that they can do it again</h2><p>In an early version, a student could repeat the film's answer of seven and pass the final question. One fee went up, so the answer moved from seven visits to eight.</p><p>The costs now meet between two visits. A student has to test a whole number, not copy one.</p><a class="go" href="./classroom#tickets">Try the exit ticket</a></div>
+<article><h3>When does Park B first cost less?</h3><div id="comparison"></div><p id="proof"></p></article></section>
+<section><div><h2>Decide what would stop it</h2><p>In a pilot, I would compare classes with and without the film on the same new-number question, then check the next quiz and the lesson time.</p><p>A student who leaves before the second question still counts. Leaving them out would make the film look better than it is.</p><a class="go" href="./classroom#pilot">Change the numbers yourself</a></div>
+<article><p class="by">Made-up numbers, 100 students in each group</p><h3 id="observed"></h3><p>58 of the 90 film-group students with results solved the new question, versus 50 of 100 without the film. Ten results are missing.</p><div id="range"></div><p>If all ten missing students failed, the gain falls below the 10-point target. So I would find those ten before expanding.</p></article></section>
+<section class="end"><div><h2>What is real and what is not</h2><p>The lesson, films and tests work today. The pilot numbers are invented to show the decision. No students have used this yet, so I can't say that it helps.</p></div><div><p>I chose the problem, set the teaching approach and rejected versions that weren't good enough. Claude and ChatGPT Codex wrote the code and helped produce the films.</p>
+<div class="row"><a class="btn" href="./plan">Read the product plan</a><a class="btn alt" href="./how">How it was made</a><button type="button" class="btn alt" id="print">Print</button></div></div></section>
+</div></main>
+<!--footer-->
+<script type="module" src="/src/story.js"></script></body></html>
