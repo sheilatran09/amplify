@@ -1,6 +1,7 @@
 import '@fontsource-variable/lexend';
 import './style.css';
 import './gallery.js';
+import {celebrate} from './graphics.js';
 import { coach } from './coach.js';
 import { needsHelp } from './engine.js';
 const $=id=>document.getElementById(id);
@@ -26,6 +27,7 @@ async function run(){
  const base=import.meta.env.BASE_URL+'video/'+topic;
  const starts=await fetch(base+'.json').then(r=>r.json()).catch(()=>null);
  $('level').textContent=topic==='primary'?'Ages 5–7 · Make ten':'Ages 16–18 · Calculus';
+ document.body.dataset.lesson=topic;
  document.title=l.title+' | More Ways In';
  $('name').textContent=l.title;$('intro').textContent=l.context;
  $('limit').value=['1','2','3'].includes(params.get('after'))?params.get('after'):'2';
@@ -137,6 +139,7 @@ async function run(){
   const v=Number(raw),q=fresh?l.transfer:l,ok=v===q.answer;
   log('answered',(fresh?'New problem':'First problem')+' · '+v+(ok?' correct.':' needs another try.'),{ok,code:ok?'correct':'miss'});
   if(ok){
+   if(topic==='primary')celebrate($('response'));
    passed=true;$('quick')?.remove();$('answer').disabled=true;$('response').querySelector('button').disabled=true;
    $('feedback').textContent=fresh?'Yes! '+q.answer+' '+q.unit+'. '+l.transfer.reason:'Yes! '+l.reason;
    $('signal').textContent=fresh?'Solved the new problem on attempt '+(misses+1)+'. '+(played?'The film was opened.':'Film playback was not recorded.'):'Correct on attempt '+(misses+1)+'. Check whether the idea carries over.';

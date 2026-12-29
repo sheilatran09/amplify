@@ -7,7 +7,7 @@
 </head><body>
 <nav aria-label="Main"><b>More Ways In</b><a href="./">Lesson</a><a href="./plan">Product plan</a><a href="./how" aria-current="page">How it was made</a></nav>
 <main><div class="in"><a href="./story">Explore the interactive case study →</a></div>
-<header class="band deep"><div class="in two"><div><h1 style="font-size:clamp(34px,4.4vw,60px)">From a student’s answer to a one-minute film</h1></div>
+<header class="band deep"><p class="in kicker">Inside the studio &nbsp; / &nbsp; Design and engineering</p><div class="in two"><div><h1 style="font-size:clamp(34px,4.4vw,60px)">From a student’s answer to a one-minute film</h1></div>
 <div><p style="font-size:18.5px">I used Claude to build the first prototype and ChatGPT to extend the lesson and test how it counts retries. I chose the problem, judged each version and sent it back when it wasn't good enough.</p>
 <p style="font-size:18.5px">AI helped produce the materials. Math rules match numeric responses to examples. A separate teacher tool uses a small text classifier with fictional explanations. Everything runs locally in the browser.</p></div></div></header>
 <section id="films" class="band"><div class="in">
@@ -25,8 +25,10 @@
 </div></section>
 <section class="band deep"><div class="in"><h2>How the animation works</h2>
 <div class="two"><div><h3>Direct the film</h3><p>A script pairs what students read with what the voice should say. Kokoro produces narration. Python uses the timing to render the worked example and align the captions. The original three Algebra films used Whisper to check the voice against the script.</p><a href="https://github.com/sheilatran09/amplify/tree/main/studio">Inspect the film studio →</a></div>
-<div><h3>Let the learner direct the scene</h3><p>Three.js draws the scale as the student changes the visit count. Each block represents a charge. The beam responds to the difference between the two totals. Cannon handles the falling blocks in the opening scene.</p><a href="./#predict">Change the starting fee →</a></div></div></div></section>
+<div><h3>Let the learner direct the scene</h3><p>Three.js draws the scale as the student changes the visit count. Each block represents a charge. The beam responds to the difference between the two totals. The opening balance compares Leo’s and Sam’s calculations. In the sandbox below, Cannon simulates gravity and collisions.</p><a href="./#predict">Change the starting fee →</a></div></div></div></section>
 
+<section class="band sandbox" id="sandbox"><div class="in two"><div><p class="kicker">Motion studio &nbsp; / &nbsp; Rigid bodies</p><h2>Drop the algebra blocks.</h2><p>Move the pointer through the stack and watch collisions ripple through it. These blocks demonstrate physics. In the lesson, the calculation controls the scale so equal costs stay level.</p><button id="drop" class="btn">Run the simulation</button><p class="small" role="status" id="physicsNote"></p></div>
+<div class="rig"><canvas id="blocks" aria-label="Interactive falling math blocks"></canvas><div aria-hidden="true" class="symbols"><b>15n</b><b>+</b><b>20</b><b>=</b><b>80</b></div></div></div></section>
 <section class="band"><div class="in"><p class="kicker">Production studio · One lesson format</p><h2>From four scenes to a playable lesson</h2><div class="cards">
 <div class="glow"><h3>Ages 5–7 · Make ten</h3><p>Move two of five green stars. Keep all thirteen visible while the grouping changes.</p><a href="./course?topic=primary#watch">Watch the grouping →</a></div>
 <div class="glow"><h3>Algebra 1 · Fixed costs</h3><p>Enter 60. Add the missing membership card, then view the same amount as a table and an equation.</p><a href="./#try">Rebuild the total →</a></div>

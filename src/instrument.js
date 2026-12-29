@@ -5,6 +5,7 @@ import {plans,at} from './evidence.js';
 // A single teaching model drives the text, the SVG fallback and this mechanism.
 export function instrument(canvas,motion,ready){
  const {scene,renderer}=makeStage(canvas);
+ scene.traverse(o=>{if(o.material?.isShadowMaterial)o.material.opacity=.09});
  const camera=new T.OrthographicCamera(-5.45,5.45,3.21,-3.21,.1,90);
  const brushed=new T.MeshStandardMaterial({color:0x747abb,metalness:.6,roughness:.32});
  const enamel=new T.MeshPhysicalMaterial({color:0x343872,metalness:.24,roughness:.28,clearcoat:1});

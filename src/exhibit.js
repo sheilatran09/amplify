@@ -8,8 +8,8 @@ export function mountExhibit(webgl){
   const [l,r]=at(n);
   $('leoCost').textContent='$'+l;$('samCost').textContent='$'+r;
   $('leoRule').textContent=n+' × $15';$('samRule').textContent='$20 + '+n+' × $10';
-  $('turns').textContent=n;slider.value=n;
-  slider.setAttribute('aria-valuetext',n+' visits, Leo '+l+' dollars, Sam '+r+' dollars');
+  $('visitWord').textContent=n===1?'visit':'visits';$('turns').textContent=n;slider.value=n;
+  slider.setAttribute('aria-valuetext',n+(n===1?' visit, Leo ':' visits, Leo ')+l+' dollars, Sam '+r+' dollars');
   slider.style.setProperty('--pct',100*n/6+'%');
   $('relation').textContent=l===r?'=':l>r?'>':'<';
   if(update3D){update3D(n);return}

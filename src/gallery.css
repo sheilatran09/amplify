@@ -66,3 +66,57 @@ nav a{font-size:15px}
 }
 @media(max-width:500px){.intro h1 em br{display:block}.intro .btn{width:100%}.intro .shortcuts{justify-content:center}#relation{width:36px;height:36px;font-size:23px}}
 @media print{.launch{break-inside:avoid}}
+
+.navToggle{display:none}
+@media(max-width:850px){
+ nav.adaptive{padding:5px max(5vw,16px);gap:0}
+ nav.adaptive b{width:auto}
+ .adaptive .navToggle{display:block;background:transparent;border:0;color:var(--sun);font-size:15px;padding-inline:8px}
+ nav.adaptive:not(.opened) a{display:none}
+ nav.adaptive.opened a{width:100%;min-height:44px}
+}
+@media(max-width:610px){
+ .launch{padding-top:20px}.launch-inner{gap:10px}
+ .launch .intro{display:contents}
+ .launch .kicker{margin:0}.launch h1{font-size:clamp(34px,9.5vw,48px);margin:0 0 9px}
+ .launch h1 em br{display:none}
+ .intro p:not(.kicker){font-size:16px;margin:0;line-height:1.45}
+ #exhibit{padding:4px 0}.launch .intro .row{order:3;margin:4px 0 0}
+ .launch .intro .shortcuts{order:4}
+ .launch .dial{padding-block:0 6px}
+ .readings b{font-size:30px}
+ .launch-credit{font-size:12px}
+}
+@media(max-width:367px){.launch h1{font-size:9.1vw}}
+.orbit:after{top:8%;left:77%}
+.dome:after{content:"";position:absolute;inset:83% 9% 0;z-index:-1;background:radial-gradient(ellipse,#080929b8,transparent 70%)}
+.moneyStrip{display:flex;gap:4px;margin:16px 0;perspective:500px}
+.moneyStrip span{font:700 clamp(12px,1.4vw,18px)/3 "Lexend Variable",sans-serif;color:#11142d;text-align:center;background:linear-gradient(#88f6d7,#5ad7bf);border-radius:9px;border-bottom:5px solid #288f81}
+.moneyStrip [data-amount="20"]{background:var(--sun);border-color:#c28432}
+.moneyStrip [data-amount="10"]{background:#ff9986;border-color:#cb574f}
+.dotPlot{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:24px 0 12px}
+.dotPlot i,.plotKey span:before{border-radius:3px;background:#737797;aspect-ratio:1}
+.plotKey{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13px}
+.plotKey span:before{content:"";display:inline-block;width:12px;margin-right:6px}
+.dotPlot .pass,.plotKey span:first-child:before{background:#62ebc6;border-radius:50%}
+.dotPlot .absent,.plotKey span:last-child:before{background:repeating-linear-gradient(135deg,#ffdd69 0 2px,#614a22 2px 4px)}
+#response{position:relative}.stardust{position:absolute;inset:50%;pointer-events:none;z-index:3}
+.stardust i{position:absolute;font-style:normal;color:#ffe250}.stardust i:nth-child(even){color:#73ffda}
+body[data-lesson=primary] .course{background:radial-gradient(ellipse at 78% 20%,#422977,transparent 55%),#14143a}
+body[data-lesson=calculus] .modelBox{background:radial-gradient(ellipse at 50% 15%,#182e56,transparent),#091526;border-color:#75fada55}
+body[data-lesson=calculus] .course .kicker{color:#74ffde}
+.confidence{background:#1b1e42;border-radius:20px;border:1px solid var(--line);margin:20px 0;padding:20px}
+#percent,#rank{color:var(--mint)}#percent{font-weight:700}
+#rice .bar i{animation:none;transition:width .36s;border-radius:6px}
+#rice [data-index="0"] i{background:linear-gradient(90deg,#0eb798,#9bffcf)}
+#rice [data-index="0"] b{color:var(--mint)}
+@media(max-width:560px){#rice .bar{grid-template-columns:minmax(0,1fr) 48px;gap:7px}#rice i{grid-row:2;grid-column:1/-1;height:12px}}
+.sandbox{background:radial-gradient(ellipse at 72% 58%,#383688,transparent 52%),var(--bg)}
+.rig{position:relative;aspect-ratio:1.6;border-radius:26px;background:#28264588;border:1px solid #bcaaff44;overflow:hidden}
+#blocks,.symbols{position:absolute;width:100%;height:100%}.symbols{display:flex;gap:1.5%;align-items:center;justify-content:center}
+.symbols b{padding:2%;background:var(--mint);font-size:clamp(16px,2vw,32px);color:#12132b;box-shadow:0 7px #28827a;border-radius:12px;transform:rotate(-8deg)}
+.symbols b:nth-child(even){background:var(--sun);box-shadow:0 7px #cc9033;transform:translateY(-30%) rotate(12deg)}
+.running .symbols{display:none}
+#physicsNote{margin-top:14px}
+@media print{.dotPlot,.plotKey,.moneyStrip{display:none!important}}
+@media(prefers-reduced-motion:reduce){.level:is(:hover,:focus-visible){transform:none}}

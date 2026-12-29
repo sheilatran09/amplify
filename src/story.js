@@ -1,6 +1,7 @@
 import '@fontsource-variable/lexend';
 import './style.css';
 import './gallery.js';
+import {receipt,cohort} from './graphics.js';
 import './story.css';
 import {question,diagnose,answer,cost} from './engine.js';
 import {plans,at,decide} from './evidence.js';
@@ -14,6 +15,7 @@ function select(i){
  $('equation').innerHTML='<strong>'+(p.fee?'$'+p.fee+' + ':'')+'4 × $'+p.rate+' = $'+sum+'</strong>'+
  '<p>'+ (i?'Sam used Gym A’s fee and Gym B’s rate.':'Leo counted four visits at the correct rate.')+'</p><h3>'+
  (i?'Which gym lists $10 per visit?':'What would you owe before visit one?')+'</h3><code>Rule · '+diagnose(first,sum).code+'</code>';
+ receipt($('equation'),p);
 }
 [...$('work').children].forEach((b,i)=>b.onclick=()=>select(i));select(0);
 function check(full){
@@ -32,6 +34,7 @@ $('proof').textContent='A starts at $'+park.a.join+' and adds $'+park.a.per+'. B
 const d=decide({wins:58,missing:10,quiz:2,time:2});
 $('observed').textContent='Observed gain of '+d.observed.toFixed(1)+' percentage points';
 $('range').innerHTML='<strong>+'+d.lower+' to +'+d.upper+' points</strong><b>'+d.action+'</b>';
+cohort($('range'),58,10);
 $('share').onclick=async()=>{
  const url=location.origin+'/story';
  try{await navigator.clipboard.writeText(url);$('copied').textContent='Link copied.'}catch{$('copied').textContent=url}

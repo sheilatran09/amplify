@@ -93,5 +93,39 @@ try {
  await page.emulateMedia({media:'print'});
  assert.ok(await page.isVisible('#slip')&&!await page.isVisible('#board'));
  console.log('Classroom graph, teacher override, cross-tab responses, pilot gates and print verified');
+ await page.emulateMedia({media:'screen',reducedMotion:'no-preference'});
+ const route=slug=>host+'/'+slug+(process.env.SITE?'':'.html');
+ await page.goto(route('plan'));
+ await page.focus('#confidence');await page.keyboard.press('Home');
+ assert.match(await page.textContent('#rank'),/rank 6/);
+ await page.click('#restore');assert.match(await page.textContent('#rank'),/rank 1/);
+ await page.goto(route('how'));
+ await page.waitForSelector('#drop');
+ assert.equal(await page.textContent('#sampleCount'),'41');
+ await page.goto(host+'/');
+ await page.waitForSelector('#exhibit');
+ for(const width of [320,390,768,1024,1440]){
+   await page.setViewportSize({width,height:850});
+   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.intro h1,.launch a,#exhibit,.dial,nav b')].every(el=>{
+     const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>0;
+   })),'hero bounds at '+width);
+ }
+ await page.click('#balanceReplay');
+ await page.waitForFunction(()=>document.querySelector('#turns').textContent==='1');
+ await page.focus('#countVisits');await page.keyboard.press('End');
+ assert.equal(await page.textContent('#leoCost'),'$90');
+ assert.equal(await page.textContent('#samCost'),'$80');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.waitForSelector('#balanceReplay',{state:'hidden'});
+ await page.setViewportSize({width:390,height:844});
+ await page.click('.navToggle');assert.ok(await page.isVisible('nav a[href="./story"]'));
+ await page.keyboard.press('Escape');assert.ok(!await page.isVisible('nav a[href="./story"]'));
+ await page.goto(route('course')+'?topic=calculus');
+ await page.click('#model button');assert.equal(await page.inputValue('#gap'),'0');
+ await page.goto(route('classroom')+'#pilot');
+ await page.waitForSelector('.dotPlot');
+ assert.equal(await page.locator('.dotPlot .pass').count(),58);
+ assert.equal(await page.locator('.dotPlot .absent').count(),10);
+ console.log('Verified responsive balance, replay, reduced motion, confidence ranking and cohort visuals');
  assert.deepEqual(errors,[]);
 } finally {await browser.close()}

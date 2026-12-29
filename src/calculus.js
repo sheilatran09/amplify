@@ -46,5 +46,22 @@ export function explore(container){
  plot(svg,h);
  container.querySelector('p').textContent=h?'At t = '+(3+h).toFixed(2)+' s, the secant slope is '+slope(h).toFixed(2)+' m/s.':'At h = 0 the quotient is undefined. Its limit is the tangent slope, 6 m/s.';
  }
- input.oninput=draw;container.querySelector('button').onclick=()=>{input.value=0;draw()};draw();
+ let raf=0;
+ const show=container.querySelector('button');
+ function stop(){cancelAnimationFrame(raf);show.textContent='Show the limit'}
+ input.oninput=()=>{stop();draw()};
+ show.onclick=()=>{
+  stop();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){input.value=0;draw();return}
+  const start=performance.now(),from=Number(input.value)||2;
+  show.textContent='Approaching the tangent…';
+  function zoom(now){
+   if(!container.contains(input))return;
+   const u=Math.min(1,(now-start)/1550);
+   input.value=u===1?0:Math.sign(from)*Math.max(.05,Math.abs(from)*(1-u)**2);
+   draw();
+   if(u<1)raf=requestAnimationFrame(zoom);else stop();
+  }
+  raf=requestAnimationFrame(zoom);
+ };draw();
 }

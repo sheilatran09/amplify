@@ -1,6 +1,7 @@
 import '@fontsource-variable/lexend';
 import './style.css';
 import './gallery.js';
+import {cohort,motion} from './graphics.js';
 import './classroom.css';
 import {classify,corpusSize} from './reasoning.js';
 import {plans,at,tickets,expressions,record,summary,decide} from './evidence.js';
@@ -48,7 +49,13 @@ function graph(){
   svg+='<circle cx="'+x(n)+'" cy="'+y(values[i])+'" r="'+(10-3*i)+'" fill="'+color+'"/>';
   const box=document.createElement('b');box.style.color=color;box.textContent=p.name+' $'+values[i];$('values').append(box);
  });
- $('plot').innerHTML=svg;$('num').textContent=n;
+ const prior=[...$('plot').querySelectorAll('circle')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]);
+ $('plot').innerHTML=svg;
+ $('plot').querySelectorAll('circle').forEach((c,i)=>{
+  const [u,v]=prior[i]||[x(0),y(plans[i].fee)];
+  motion(c,[{transform:'translate('+(u-x(n))+'px,'+(v-y(values[i]))+'px)'},{transform:'none'}],{duration:prior.length?180:540,easing:'ease-out'});
+ });
+ $('num').textContent=n;
  $('insight').textContent=n===4?'Their totals agree here. Try zero visits to reveal the starting fee.':n===0?'Leo starts at zero. Sam starts at $20. Compare what changes after one visit.':'Each extra visit adds $15 for Leo and $10 for Sam. Their totals are $'+Math.abs(values[0]-values[1])+' apart.';
 }
 function coach(){
@@ -119,7 +126,10 @@ function pilot(){
  const {action,lower,upper,observed}=decide({wins,missing,quiz,time});
  $('winsN').textContent=wins;$('missingN').textContent=missing;$('quizN').textContent=quiz+' pp';$('timeN').textContent=time+' min';
  const signed=x=>(x>0?'+':'')+x;
+ const plot=$('decision').querySelector('.outcomes');
  $('decision').innerHTML='<span class="tag">Recommendation</span><h3>'+action+'</h3><p>Observed recovery is '+wins+'/'+(100-missing)+' versus 50/100. The difference is '+signed(+observed.toFixed(1))+' percentage points.</p><strong>'+signed(lower)+' to '+signed(upper)+' pp</strong><div class="rail"><i style="left:'+((lower+20)/70*100)+'%;width:'+((upper-lower)/70*100)+'%"></i></div><p>Possible difference if all missing results fail or all succeed. The gold line marks the +10 point target. This range only accounts for missing responses.</p>';
+ if(plot)$('decision').append(plot);
+ cohort($('decision'),wins,missing);
 }
 if(session)learner();
 else{
