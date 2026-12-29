@@ -43,7 +43,7 @@ try {
  await page.click('[data-path="rates"]');await page.click('[data-rate="15"]');
  assert.match(await page.textContent('.path-detail'),/four groups/);
  await page.click('[data-path="other"]');assert.match(await page.textContent('.path-detail'),/sketch/);
- assert.match(await page.textContent('#read'),/blue blocks/);
+ assert.match(await page.textContent('#log'),/Showed their method/);
  await page.waitForTimeout(470);
  await page.click('#check');await page.click('#bigplay');
  await page.waitForFunction(()=>!document.getElementById('player').paused);

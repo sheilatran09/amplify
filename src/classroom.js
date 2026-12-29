@@ -1,6 +1,7 @@
 import '@fontsource-variable/lexend';
 import './style.css';
 import './classroom.css';
+import {cohort} from './cohort.js';
 import {calm} from './motion.js';
 import {classify,corpusSize} from './reasoning.js';
 import {plans,at,tickets,expressions,record,summary,decide} from './evidence.js';
@@ -127,7 +128,9 @@ function pilot(){
  const {action,lower,upper,observed}=decide({wins,missing,quiz,time});
  $('winsN').textContent=wins;$('missingN').textContent=missing;$('quizN').textContent=(quiz>0?'+':'')+quiz+' points';$('timeN').textContent=time+' min';
  const signed=x=>(x>0?'+':'')+x;
+ const dots=$('decision').querySelector('.cohort');
  $('decision').innerHTML='<p class="by">Decision</p><h3>'+action+'</h3><p>Of the film students with results, '+wins+' of '+(100-missing)+' solved it, against 50 of 100 without the film. That looks like '+signed(+observed.toFixed(1))+' points.</p><strong>'+signed(lower)+' to '+signed(upper)+' points</strong><div class="rail"><i style="left:'+((lower+20)/70*100)+'%;width:'+((upper-lower)/70*100)+'%"></i></div><p>The range covers every missing student getting it wrong, or every one getting it right. The gold line is the 10-point target. It does not account for chance.</p>';
+ if(dots)$('decision').append(dots);cohort($('decision'),wins,missing);
 }
 if(session)learner();
 else{

@@ -2,6 +2,7 @@ import '@fontsource-variable/lexend';
 import './style.css';
 import './story.css';
 import './cinema.js';
+import { cohort } from './cohort.js';
 import { reveal } from './motion.js';
 import {question,diagnose,answer,cost} from './engine.js';
 import {plans,at,decide} from './evidence.js';
@@ -34,6 +35,7 @@ $('proof').textContent='A starts at $'+park.a.join+' and adds $'+park.a.per+'. B
 const d=decide({wins:58,missing:10,quiz:2,time:2});
 $('observed').textContent='A gain of '+d.observed.toFixed(1)+' points, if we ignore the missing ten';
 $('range').innerHTML='<strong>+'+d.lower+' to +'+d.upper+' points</strong><b>Decision: '+d.action+'</b>';
+cohort($('range'),58,10);
 $('share').onclick=async()=>{
  const url=location.origin+'/story';
  try{await navigator.clipboard.writeText(url);$('copied').textContent='Link copied.'}catch{$('copied').textContent=url}
