@@ -1,0 +1,40 @@
+name: Verify production film
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/video/membership.mp4
+      - .github/workflows/check-production.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify live lesson, captions and complete video
+        run: |
+          set -eu
+          base='https://more-ways-in-sheila-tran.vercel.app'
+          for i in $(seq 1 18); do
+            echo "Checking production release, attempt $i"
+            if curl -fsSL --max-time 12 "$base/" -o "$RUNNER_TEMP/home" &&
+               grep -q 'id="membership"' "$RUNNER_TEMP/home" &&
+               curl -fsSL --max-time 30 "$base/video/membership.mp4" -o "$RUNNER_TEMP/film" &&
+               cmp public/video/membership.mp4 "$RUNNER_TEMP/film" &&
+               curl -fsSL --max-time 12 "$base/video/membership.vtt" -o "$RUNNER_TEMP/track" &&
+               cmp public/video/membership.vtt "$RUNNER_TEMP/track" &&
+               curl -fsSL --max-time 12 "$base/video/membership.jpg" -o "$RUNNER_TEMP/poster" &&
+               cmp public/video/membership.jpg "$RUNNER_TEMP/poster"; then
+              sha256sum "$RUNNER_TEMP/film"
+              echo "Verified $base/#cinema and all three assets"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The Vercel domain did not serve the expected release."
+          exit 1

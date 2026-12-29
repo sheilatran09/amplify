@@ -1,13 +1,21 @@
 # More Ways In
 
-A working concept for Amplify Desmos Math: a high school lesson that notices a mistake, offers a one-minute film that reteaches the idea, then asks for proof with new numbers.
+An independent concept for Amplify Desmos Math. By default, after two misses on the same question, the lesson offers a one-minute worked example and a chance to try new numbers.
 
 By **Sheila Tran**, high school math teacher. Independent work, not affiliated with or endorsed by Amplify.
 
 **Live:** https://more-ways-in-sheila-tran.vercel.app
 
+## Continue the work
+
+Read [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md) for the current branch, demo script, media build instructions and pending checks. The two new short films include on-screen text and an optional browser read-aloud mode. The [16-second Blender short](https://more-ways-in-sheila-tran.vercel.app/#cinema) includes a prediction pause, four chapters and a downloadable MP4.
+
+## Explore the lesson
+
+[Predict the next visit](https://more-ways-in-sheila-tran.vercel.app/#predict) and [watch the films](https://more-ways-in-sheila-tran.vercel.app/#films) in the lesson. The prediction experiment and film previews leave practice metrics unchanged.
+
 ## See it in one minute
-1. Enter `60` twice on the first question. Students get 60 when they forget the join fee.
+1. Enter `60` twice on the first question. This amount covers four visits and could suggest a missed joining fee.
 2. Play the film.
 3. Choose **Try new numbers** and answer `90`.
 4. Scroll down to watch the events and measures change.

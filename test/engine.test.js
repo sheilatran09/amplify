@@ -68,9 +68,29 @@ test('help appears at the limit, for that question only, then resets', () => {
 });
 
 test('recovery counts only a correct answer to the new numbers, within two tries', () => {
-  const log = v => [wrong('cross'), { name: 'help_shown', q: 'cheaper' }, { name: 'film_finished' }, { ...wrong('cross'), version: v }, { name: 'answered', q: 'cheaper', ok: true, code: 'correct', version: v }];
-  assert.deepEqual(metrics(log(1)), { tried: 1, solved: 1, first: 0, helped: 1, recovered: 1, finished: 1 });
+  const log = v => [wrong('cross'), { name: 'help_shown', q: 'cheaper' }, { name: 'film_finished' }, { name: 'retry_started', q: 'cheaper' }, { ...wrong('cross'), version: v }, { name: 'answered', q: 'cheaper', ok: true, code: 'correct', version: v }];
+  assert.deepEqual(metrics(log(1)), { tried: 1, solved: 1, first: 0, offers: 1, helped: 1, recovered: 1, finished: 1 });
   assert.equal(metrics(log(0)).recovered, 0);
+});
+
+test('dismissed help is an offer, while an assisted first submission is never an unaided success', () => {
+  const offer = { name: 'help_shown', q: 'tie' };
+  const log = [offer, { name: 'film_skipped', q: 'tie' }];
+  assert.equal(metrics(log).helped, 0);
+  log.push(offer, { name: 'film_finished', q: 'tie' }, { name: 'retry_started', q: 'tie' });
+  assert.equal(metrics(log).helped, 1);
+  assert.equal(metrics(log).recovered, 0);
+  log.push({ name: 'answered', q: 'tie', ok: true, version: 1 });
+  assert.deepEqual(metrics(log), { tried: 1, solved: 1, first: 0, offers: 2, finished: 1, helped: 1, recovered: 1 });
+});
+
+test('replays cannot reset a retry window or count a successful retry twice', () => {
+  const start = [{ name: 'help_shown', q: 'tie' }, { name: 'retry_started', q: 'tie' }];
+  const miss = { ...wrong('cross', 'tie'), version: 1 };
+  const correct = { ...miss, ok: true, code: 'correct' };
+  const log = [...start, miss, { ...miss, code: 'invalid' }, ...start, { ...correct, q: 'cheaper', version: 0 }];
+  assert.deepEqual(metrics([...log, correct]), { tried: 2, solved: 2, first: 1, offers: 2, finished: 0, helped: 1, recovered: 1 });
+  assert.equal(metrics([...log, miss, ...start, correct]).recovered, 0);
 });
 
 test('the scale rests level only when costs tie, and the heavier side sinks', () => {

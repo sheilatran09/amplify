@@ -1,3 +1,4 @@
+import { mountRebuild } from './rebuild.js';
 import '@fontsource-variable/lexend';
 import './style.css';
 import { count, question, diagnose, needsHelp, filmFor, metrics, cost } from './engine.js';
@@ -41,12 +42,19 @@ const justTapped = () => performance.now() - tapped < 450;
 const q = () => question(at, version);
 function track(name, data = {}) { events.push({ name, t: Math.round((Date.now() - started) / 1000), ...data }); drawData(); }
 
+let clearRebuild;
 function drawQuestion() {
+  if(student){$('membership').pause();$('cinema').hidden=true;}
+  clearRebuild?.(); clearRebuild=null; $('rebuild').replaceChildren();
   const x = q();
   $('dots').innerHTML = Array.from({ length: count }, (_, i) => `<i class="${i < at || (i === at && solved) ? 'done' : i === at ? 'now' : ''}"></i>`).join('');
   $('dots').setAttribute('aria-label', `Question ${at + 1} of ${count}`);
   $('prices').innerHTML = [x.a, x.b].map(g => `<div><b>${g.name}</b><span>$${g.join}</span> to join<br><span>$${g.per}</span> a visit</div>`).join('');
   $('help').hidden = solved; $('done').hidden = !(solved && at === count - 1);
+  if (student) {
+    $('predict').hidden = $('done').hidden;
+    if (!$('predict').hidden) import('./lab.js');
+  }
   $('fresh').hidden = version === 0; $('ask').textContent = x.ask;
   $('next').hidden = !solved || at === count - 1; $('check').disabled = solved;
   drawStage();
@@ -72,7 +80,7 @@ function drawStage() {
 
 function drawData() {
   const m = metrics(events);
-  [[`${m.solved}/${count}`, 'k1'], [`${m.first}/${m.tried}`, 'k2'], [`${m.finished}/${m.helped}`, 'k3'], [`${m.recovered}/${m.helped}`, 'k4']].forEach(([v, id]) => {
+  [[`${m.solved}/${count}`, 'k1'], [`${m.first}/${m.tried}`, 'k2'], [`${m.finished}/${m.offers}`, 'k3'], [`${m.recovered}/${m.helped}`, 'k4']].forEach(([v, id]) => {
     if ($(id).textContent !== v) { $(id).textContent = v; $(id).classList.remove('pop'); void $(id).offsetWidth; $(id).classList.add('pop'); }
   });
   $('log').innerHTML = events.length ? events.slice().reverse().map(e => `<li><span>${e.t}s</span> ${[e.name, e.q, e.code, e.version ? 'new numbers' : ''].filter(Boolean).join(' · ')}</li>`).join('') : '<li>Answer a question to see events arrive.</li>';
@@ -96,7 +104,13 @@ function closeFilm(fresh) {
   if (!finished) track('film_skipped', { q: q().id, idea: q().idea });
   $('player').pause(); film = null; $('film').hidden = true;
   if (fresh && !solved && !played) $('ans').focus();
-  if (fresh && !solved && played) { version = 1; visits = 1; say(''); $('ans').value = ''; drawQuestion(); $('ans').focus(); }
+  if (fresh && !solved && played) {
+    if (version === 0) {
+      version = 1;
+      track('retry_started', { q: q().id, idea: q().idea, version });
+    }
+    visits = 1; say(''); $('ans').value = ''; drawQuestion(); $('ans').focus();
+  }
 }
 $('bigplay').onclick = () => { $('player').play().catch(() => say('The film could not start. Read the transcript, or try again.', 'no')); };
 $('player').addEventListener('play', () => { played = true; if (document.activeElement === $('bigplay')) $('player').focus({ preventScroll: true }); $('bigplay').hidden = true; $('tryit').textContent = 'Try new numbers'; $('tryit').className = 'btn'; });
@@ -113,6 +127,15 @@ $('form').onsubmit = e => {
   e.preventDefault(); if (solved || justTapped()) return; tapped = performance.now();
   if (film && played) { say('Close the film first. Then try the new numbers.', 'no'); return; }
   const x = q(), raw = $('ans').value, r = diagnose(x, raw === '' ? NaN : Number(raw));
+  if (x.id==='cost-a' && version===0 && r.code==='forgot-join' && !$('rebuild').childElementCount) {
+    clearRebuild=mountRebuild($('rebuild'));
+    if(student){
+      $('cinema').hidden=false;
+      const link=document.createElement('a');
+      link.href='#cinema';link.textContent='Watch the 16-second example ↓';
+      $('rebuild').append(link);
+    }
+  }
   track('answered', { q: x.id, idea: x.idea, ok: r.ok, code: r.code, version });
   if (r.ok) {
     solved = true; closeFilm(false); if (!x.gym) visits = Number(raw); else visits = x.visits; drawQuestion();
@@ -133,3 +156,38 @@ $('again').onclick = () => $('reset').click();
 $('reset').onclick = () => { closeFilm(false); at = version = 0; lastCode = ''; solved = false; visits = 1; events = []; started = Date.now(); $('ans').value = ''; say(''); drawQuestion(); drawData(); $('lesson').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); $('ans').focus({ preventScroll: true }); };
 $('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); });
 drawQuestion(); drawData();
+
+if (!student) import('./lab.js');
+
+if (!student) import('./coach.js').then(({coach})=>coach('algebra'));
+
+// A short visual explanation is separate from the narrated intervention.
+const shortFilm=$('membership'), pauseChoice=$('predictPause'), cueText=$('pausePrompt');
+const scenes=[...document.querySelectorAll('#cinema [data-scene]')];
+let waiting=false, pausedOnce=false;
+function chapter(){
+  const t=shortFilm.currentTime;
+  scenes.forEach((b,i)=>b.setAttribute('aria-current',String(t>=i*4 && (i===3||t<(i+1)*4))));
+  if(t<4){pausedOnce=false;cueText.textContent=''}
+  if(pauseChoice.checked && !pausedOnce && t>=6.4 && t<8 && !shortFilm.paused && !shortFilm.seeking){
+    pausedOnce=true;shortFilm.pause();
+    cueText.textContent='What would you still owe with zero visits? Press play to check.';
+  }
+}
+shortFilm.addEventListener('timeupdate',chapter);
+shortFilm.addEventListener('play',()=>{cueText.textContent=''});
+shortFilm.addEventListener('loadedmetadata',()=>{
+  if(waiting!==false){shortFilm.currentTime=waiting;waiting=false}
+});
+for(const b of scenes)b.addEventListener('click',()=>{
+  const t=Number(b.dataset.scene);pausedOnce=t>=8;
+  if(shortFilm.readyState)shortFilm.currentTime=t;
+  else waiting=t;
+  shortFilm.play().catch(()=>{cueText.textContent='Use the video controls or open the MP4 below.'});
+});
+document.addEventListener('play',e=>{
+  if(e.target instanceof HTMLVideoElement){
+    for(const video of document.querySelectorAll('video'))if(video!==e.target)video.pause();
+  }
+},true);
+chapter();

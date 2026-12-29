@@ -7,10 +7,42 @@
 </head><body>
 <nav aria-label="Main"><b>More Ways In</b><a href="./">Lesson</a><a href="./plan">Product plan</a><a href="./how" aria-current="page">How it was made</a></nav>
 <main>
-<header class="band deep"><div class="in two"><div><h1 style="font-size:clamp(34px,4.4vw,60px)">A teacher set the direction. AI did the building. Checks decided what shipped.</h1></div>
-<div><p style="font-size:18.5px">I used Claude, an AI model, to research, code, narrate and review this prototype. I chose the problem, judged each version and sent it back when it wasn't good enough.</p>
-<p style="font-size:18.5px">This page shows the process, including what went wrong.</p></div></div></header>
+<header class="band deep"><div class="in two"><div><h1 style="font-size:clamp(34px,4.4vw,60px)">From a student’s answer to a one-minute film</h1></div>
+<div><p style="font-size:18.5px">I used Claude to build the first prototype and ChatGPT to extend the lesson and test how it counts retries. I chose the problem, judged each version and sent it back when it wasn't good enough.</p>
+<p style="font-size:18.5px">AI helped produce the materials. Math rules match numeric responses to examples. A separate teacher tool uses a small text classifier with fictional explanations. Everything runs locally in the browser.</p></div></div></header>
+<section id="films" class="band"><div class="in">
+<p class="kicker">Film studio · Three worked examples</p>
+<h2>Trace a response through the lesson</h2>
+<p>Choose a response. The same code that runs the lesson will show its interpretation and select a film. A number is a clue about a strategy, never a diagnosis.</p><p id="trace" role="status"></p>
+<div class="labgrid theater">
+<div id="filmMenu" role="group" aria-label="Choose an example"></div>
+<div><video controls playsinline preload="none" id="screening" aria-label="Worked example"></video>
+<div class="chapters" id="markers" aria-label="Jump to a chapter" role="group"></div>
+<p class="small" id="screenStatus" role="status"></p>
+<details id="words"><summary>Read the transcript</summary><div id="captions"></div></details>
+</div></div>
+<div class="row"><a class="btn alt" href="./#predict">Test the 3D scale →</a><a href="./plan">Read the product plan →</a></div>
+</div></section>
+<section class="band deep"><div class="in"><h2>How the animation works</h2>
+<div class="two"><div><h3>Direct the film</h3><p>A script pairs what students read with what the voice should say. Kokoro produces narration. Python uses the timing to render the worked example and align the captions. Whisper checks what the voice actually said.</p><a href="https://github.com/sheilatran09/amplify/tree/main/studio">Inspect the film studio →</a></div>
+<div><h3>Let the learner direct the scene</h3><p>Three.js draws the scale as the student changes the visit count. Each block represents a charge. The beam responds to the difference between the two totals. Cannon handles the falling blocks in the opening scene.</p><a href="./#predict">Change the starting fee →</a></div></div></div></section>
 
+<section class="band"><div class="in"><p class="kicker">Production studio · One lesson format</p><h2>From four scenes to a playable lesson</h2><div class="cards">
+<div class="glow"><h3>Age 6 · Make ten</h3><p>Move two of five green stars. Keep all thirteen visible while the grouping changes.</p><a href="./course?topic=primary#watch">Watch the grouping →</a></div>
+<div class="glow"><h3>Algebra 1 · Fixed costs</h3><p>Enter 60. Add the missing membership card, then view the same amount as a table and an equation.</p><a href="./#try">Rebuild the total →</a></div>
+<div class="glow"><h3>Calculus · A limit</h3><p>Change the time gap. The same formula drives the secant in the film and the graph in practice.</p><a href="./course?topic=calculus#watch">Follow the slope →</a></div></div>
+<section id="board" class="questionBox" style="margin-top:24px">
+<div class="row"><h3>Scrub the storyboard</h3><select aria-label="Storyboard lesson" id="boardTopic"><option value="primary">Make ten</option><option value="calculus">Calculus</option></select></div>
+<div class="two" style="align-items:center"><div><svg id="boardFrame" style="width:100%" role="img" viewBox="0 0 600 350"></svg>
+<input id="boardScrub" aria-label="Scene progress" type="range" min="0" max="400" value="240" style="width:100%;accent-color:var(--sun)"></div>
+<div><p id="boardPhase" class="kicker"></p><h3 id="boardMath"></h3><p id="boardCap"></p><small>Read-aloud script</small><p id="boardLine"></p>
+<div class="row"><button class="btn alt" id="boardNext">Next scene</button><a id="boardResult" href="./course?topic=primary#watch">See the film →</a></div></div></div>
+<details><summary>Estimate review and production labor</summary><p>Illustrative assumptions only. Include writing, math review and accessibility checks in hours per film. Excludes compute, licensing and overhead.</p><div class="row">
+<label>Hours per film <input type="number" id="hours" value="6" min="0" max="1000"></label>
+<label>Hourly cost ($) <input type="number" id="hourly" value="75" min="0" max="10000"></label>
+<label>Films <input type="number" id="quantity" min="1" max="500" value="10"></label>
+<output id="estimate"></output></div></details></section>
+<p style="margin-top:24px">The new films use SVG drawings, browser rendering and FFmpeg. The device can read the steps aloud. For the <a href="./#cinema">16-second gym film</a>, Blender renders 384 frames. Four blue cards make the recurring cost visible. The camera pulls back to reveal one gold membership card. A learner can pause to predict the missing charge.</p><p>The teacher lab compares short explanations against 39 authored examples using a local text classifier. Teachers can reject the suggestion. No classroom accuracy has been established.</p><a href="./#reasoning">Test the model →</a></div></section>
 <section class="band"><div class="in"><h2>Seven steps, each with a check</h2><ol class="flow">
 <li class="rise"><h3>Frame the problem</h3><p>I described what I saw as a teacher: students with gaps can't name what they are missing. <b>Check:</b> claims about my experience match what I actually did.</p></li>
 <li class="rise"><h3>Research</h3><p>AI read public pages from Amplify and its competitors. <b>Check:</b> every claim links to its source, and gaps are worded as "I did not see".</p></li>
@@ -35,4 +67,4 @@
 <section class="band deep"><div class="in"><h2>How this would scale to a course</h2><p>A new film starts as a script of about 12 lines. The same tools then produce narration, animation timing, captions and chapters. Expert time goes where it matters: choosing the mistake, writing the explanation and approving the math.</p><p><a href="https://github.com/sheilatran09/amplify">See the code, tests and documents on GitHub</a>.</p></div></section>
 </main>
 <footer><div class="in small">More Ways In is a concept by Sheila Tran, high school math teacher. Independent work, not affiliated with or endorsed by Amplify.</div></footer>
-<script type="module" src="/src/page.js"></script></body></html>
+<script type="module" src="/src/page.js"></script><script type="module" src="/src/studio.js"></script></body></html>

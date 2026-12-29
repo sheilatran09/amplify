@@ -88,21 +88,23 @@ export function needsHelp(events, q, limit) {
   return misses >= limit;
 }
 
-// The numbers a product team would watch, worked out from the event log.
-// Recovery only counts answers to the new numbers, so copying the film's answer cannot score.
+// Each film offer is a completion opportunity. Each question can start a fresh item only once.
 export function metrics(events) {
-  const answered = events.filter(e => e.name === 'answered' && e.code !== 'invalid');
-  const seen = new Set();
-  let first = 0, helped = 0, recovered = 0;
-  for (const e of answered) if (!seen.has(e.q)) { seen.add(e.q); if (e.ok) first += 1; }
-  events.forEach((e, i) => {
-    if (e.name !== 'help_shown') return;
-    helped += 1;
-    const next = events.slice(i + 1).filter(x => x.name === 'answered' && x.code !== 'invalid' && x.q === e.q && x.version === 1).slice(0, 2);
-    if (next.some(x => x.ok)) recovered += 1;
-  });
-  return {
-    tried: seen.size, solved: new Set(answered.filter(e => e.ok).map(e => e.q)).size,
-    first, helped, recovered, finished: events.filter(e => e.name === 'film_finished').length,
-  };
+  const seen = new Set(), solved = new Set(), fresh = new Map(), recovered = new Set();
+  let first = 0, offers = 0, finished = 0;
+  for (const e of events) {
+    if (e.name === 'help_shown') offers++;
+    if (e.name === 'film_finished') finished++;
+    if (e.name === 'retry_started' && !fresh.has(e.q)) fresh.set(e.q, 0);
+    if (e.name !== 'answered' || e.code === 'invalid') continue;
+    if (!seen.has(e.q) && e.ok && e.version === 0) first++;
+    seen.add(e.q);
+    if (e.ok) solved.add(e.q);
+    if (e.version !== 1 || !fresh.has(e.q)) continue;
+    const attempt = fresh.get(e.q) + 1;
+    fresh.set(e.q, attempt);
+    if (e.ok && attempt <= 2) recovered.add(e.q);
+  }
+  return { tried: seen.size, solved: solved.size, first, offers, finished,
+    helped: fresh.size, recovered: recovered.size };
 }
