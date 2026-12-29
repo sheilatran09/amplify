@@ -5,6 +5,6 @@ export default defineConfig({
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 700,
-    rollupOptions: { input: ['index.html', 'course.html', 'plan.html', 'how.html'] },
+    rollupOptions: { input: ['index.html', 'course.html', 'plan.html', 'how.html', 'classroom.html'] },
   },
 });

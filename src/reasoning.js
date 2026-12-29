@@ -71,6 +71,8 @@ export function classify(topic,text) {
   if (!model || typeof text!=='string' || text.length>500) return ask('Use a short explanation from one lesson.');
   const normalized=text.toLowerCase().replace(/’/g,"'");
   if (/\b(no|not|never|neither|nor|without|cannot|instead|unsure|guess\w*|maybe|or|but|rather|except|wrong|actually|dont|didnt|isnt|wasnt|cant|wont|wouldnt|couldnt|shouldnt|doesnt|arent|werent|havent|hasnt|hadnt)\b|n't\b/.test(normalized)) return ask('The wording may express uncertainty, a correction or a contrast.');
+  if(topic==='algebra' && /multipl|times|\d\s*[×*x]/.test(normalized) && /add|plus|\+|includ|also paid/.test(normalized))
+    return ask('The explanation combines operations. Check the full expression before interpreting one step.');
   const words=tokens(normalized);
   if (words.length<2 || !words.some(w=>/[a-z]/.test(w))) return ask('A number alone does not explain a strategy.');
   const {documents,weight,norm}=model;
