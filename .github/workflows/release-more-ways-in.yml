@@ -1,0 +1,65 @@
+name: Release More Ways In
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-more-ways-in.yml]
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sheilatran09/amplify'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Package tested site
+        run: |
+          npm ci
+          npm test
+          npm run build
+          cmp public/video/membership.mp4 dist/video/membership.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: more-ways-in-dist
+          path: dist/
+          if-no-files-found: error
+      - name: Check existing deployment
+        id: live
+        run: |
+          url=https://more-ways-in-sheila-tran.vercel.app
+          curl -sSL -w 'Homepage HTTP %{http_code}\n' --max-time 15 "$url/" -o "$RUNNER_TEMP/live.html"
+          grep -Eo '<title>[^<]{1,150}</title>' "$RUNNER_TEMP/live.html" || true
+          curl -sSL -w 'Movie HTTP %{http_code}\n' --max-time 30 "$url/video/membership.mp4" -o "$RUNNER_TEMP/live.mp4"
+          if grep -q 'id="membership"' "$RUNNER_TEMP/live.html" && cmp -s public/video/membership.mp4 "$RUNNER_TEMP/live.mp4"; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy the linked project when Git integration has not published the release
+        if: steps.live.outputs.current != 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID || vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID || vars.VERCEL_PROJECT_ID }}
+        run: |
+          set -eu
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Vercel deployment credentials are not configured for this repository. Use the Vercel project's Deployments page to build main."
+            exit 1
+          fi
+          curl -fsS --max-time 20 -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID?teamId=$VERCEL_ORG_ID" |
+            jq -e '.targets.production.alias | index("more-ways-in-sheila-tran.vercel.app") != null' >/dev/null
+          npx --yes vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+      - name: Confirm movie and homepage
+        run: |
+          url=https://more-ways-in-sheila-tran.vercel.app
+          curl -fsSL "$url/" -o "$RUNNER_TEMP/home"
+          grep -q 'id="membership"' "$RUNNER_TEMP/home"
+          for ext in mp4 vtt jpg; do
+            curl -fsSL "$url/video/membership.$ext" -o "$RUNNER_TEMP/download"
+            cmp "public/video/membership.$ext" "$RUNNER_TEMP/download"
+          done
