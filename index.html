@@ -6,17 +6,27 @@
 <meta name="theme-color" content="#0c0d22">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffd338'/><path d='M8 21h16M8 12h16' stroke='%2312132b' stroke-width='4' stroke-linecap='round'/></svg>">
 </head><body>
-<nav aria-label="Main"><b>More Ways In</b><a href="./" aria-current="page">Lesson</a><a href="./classroom">Teacher lab</a><a href="./plan">Product plan</a><a href="./how">How it was made</a></nav>
+<nav aria-label="Main"><b>More Ways In</b><a href="./" aria-current="page">Lesson</a><a href="./classroom">Teacher lab</a><a href="./story">Case study</a><a href="./plan">Product plan</a><a href="./how">How it was made</a></nav>
 <main>
-<header class="hero"><canvas id="hero3d" aria-hidden="true"></canvas><div class="copy">
-<h1><span style="--i:0">A</span> <span style="--i:1">math</span> <span style="--i:2">lesson</span> <span style="--i:3">that</span> <span style="--i:4">notices</span> <span style="--i:5">where</span> <span style="--i:6">you</span> <span style="--i:7">got</span> <span style="--i:8">stuck</span></h1>
-<p>From making ten to finding a derivative, students can rebuild a mistake, watch a worked example and try the idea again with fresh numbers.</p>
-<div class="row"><a class="btn" href="./classroom">Investigate two $60 answers →</a><a class="btn alt" href="#lessons">Explore three lessons</a></div>
-<div class="row"><a href="#cinema">▶ Watch the 24s film</a><a href="./story">Case study →</a><a href="./plan">Product plan →</a><a href="./how">How it was made →</a></div><p class="small" style="font-size:14.5px">A concept for Amplify Desmos Math by Sheila Tran, high school math teacher. Independent work, not affiliated with or endorsed by Amplify.</p></div></header>
+<header class="launch">
+<div class="launch-inner"><div class="intro">
+<p class="kicker">Sheila Tran &nbsp; / &nbsp; Interactive math lab</p>
+<h1>Same answer.<br><em>Different<br> thinking.<svg viewBox="0 0 330 24" aria-hidden="true"><path d="M5 19Q119 0 322 8Q200 8 104 19" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></em></h1>
+<p>Leo and Sam both got $60. Only one included the joining fee. Change the number of visits to see where their thinking splits.</p>
+<div class="row"><a class="btn" href="./classroom">Investigate two $60 answers →</a><a class="btn alt" href="#lessons">Explore lessons</a></div>
+<div class="row shortcuts"><a href="#cinema">▶ Watch the 24s film</a><a href="./story">Case study →</a></div>
+</div>
+<div id="exhibit" aria-label="Compare two students’ calculations" role="group">
+<div class="readings" aria-live="polite" aria-atomic="true"><div>Leo <b id="leoCost">$60</b><small id="leoRule">4 × $15</small></div><span id="relation">=</span><div>Sam <b id="samCost">$60</b><small id="samRule">$20 + 4 × $10</small></div></div>
+<div class="dome" aria-hidden="true"><div class="orbit"></div><svg id="lineScale" viewBox="0 0 620 350"></svg><canvas id="instrument"></canvas></div>
+<div class="dial"><div class="row"><label for="countVisits"><output id="turns">4</output> visits</label><button id="balanceReplay" type="button">↻ Replay</button></div><input type="range" min="0" max="6" value="4" id="countVisits"><div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>
+</div></div>
+<div class="launch-credit">An independent concept for Amplify Desmos Math by Sheila Tran, high school math teacher. No affiliation or endorsement.</div>
+</header>
 <section class="band levels" id="lessons"><div class="in"><p class="kicker">Lesson library · Three levels</p><h2>Where would you like to start?</h2>
 <div class="cards">
 <a href="./course?topic=primary" class="level"><img width="640" height="360" src="./video/primary.jpg" alt="A ten-frame with gold and green stars"><small>Ages 5–7 · Addition</small><h3>Light up Pip’s sky →</h3><p>Help Pip make ten. Tap the stars to move them.</p></a>
-<a href="#try" class="level"><img width="640" height="360" src="./video/start.jpg" alt="Gym membership worked example"><small>Ages 14–16 · Algebra 1</small><h3>Which gym costs less? →</h3><p>Plan gym visits with friends. Will $60 cover you?</p></a>
+<a href="#try" class="level"><img width="640" height="360" src="./video/membership.jpg" alt="The climbing club makes plans for four Fridays"><small>Ages 14–16 · Algebra 1</small><h3>Which gym costs less? →</h3><p>Plan gym visits with friends. Will $60 cover you?</p></a>
 <a href="./course?topic=calculus" class="level"><img width="640" height="360" src="./video/calculus.jpg" alt="Race car with its speed display missing"><small>Ages 16–18 · Calculus</small><h3>Race day →</h3><p>Your speed display died. Can you recover the reading from track footage?</p></a>
 </div></div></section>
 

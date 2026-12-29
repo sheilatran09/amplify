@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 import './style.css';
+import './gallery.js';
 import { coach } from './coach.js';
 import { needsHelp } from './engine.js';
 const $=id=>document.getElementById(id);

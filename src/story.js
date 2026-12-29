@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 import './style.css';
+import './gallery.js';
 import './story.css';
 import {question,diagnose,answer,cost} from './engine.js';
 import {plans,at,decide} from './evidence.js';

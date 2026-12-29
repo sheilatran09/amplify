@@ -91,7 +91,7 @@ export class Scale3D {
     this.bar.rotation.z = angle;
     this.pans.forEach((pan, s) => { const d = s ? 1 : -1; pan.position.set(d * ARM * Math.cos(angle), PIVOT + d * ARM * Math.sin(angle), 0); });
     this.sides.forEach((side, s) => side.forEach(b => {
-      b.grow = b.grow ? b.grow + (1 - b.grow) * Math.min(1, dt * 9) : 1;
+      b.grow = this.calm ? 1 : b.grow ? b.grow + (1 - b.grow) * Math.min(1, dt * 9) : 1;
       b.mesh.scale.y = b.grow; b.mesh.position.set((b.leaving ? b.leaving * b.leaving * 9 : 0) * (s ? 1 : -1), .36 + b.y + b.h * b.grow / 2, 0);
       if (b.leaving) b.mesh.scale.setScalar(Math.max(.01, 1 - b.leaving * 2));
     }));

@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 import './style.css';
+import './gallery.js';
 import { reveal } from './motion.js';
 reveal();
 const rice = document.getElementById('rice');

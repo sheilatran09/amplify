@@ -1,5 +1,6 @@
 import '@fontsource-variable/lexend';
 import './style.css';
+import './gallery.js';
 import './classroom.css';
 import {classify,corpusSize} from './reasoning.js';
 import {plans,at,tickets,expressions,record,summary,decide} from './evidence.js';
