@@ -129,9 +129,9 @@ def count(t,i,p):
             u=ease((p-.09-j*.37)/.32) if i==4 and j<2 else int(i>4 and j<2)
             if j<2:
                 x=lerp(x,833+148*j,u);y=lerp(y,370,u)-105*sin(pi*u)
-            bounce=1+.2*sin(pi*cap((p-.13-(j-2)*.27)/.24)) if i==6 and j>=2 else 1
+            bounce=1+.2*sin(pi*cap((p-.38-(j-2)*.15)/.24)) if i==6 and j>=2 else 1
             if k:star(x,y+195*(1-k),46*k*bounce,True,t,j+8)
-            if i==6 and j>1 and p>.13+(j-2)*.27:txt(x,588,str(9+j),27,gold)
+            if i==6 and j>1 and p>.38+(j-2)*.15:txt(x,588,str(9+j),27,gold)
     if i>=7:
         for j in range(22):
             a=j*2.4;u=(t*.41+j*.44)%1
@@ -202,25 +202,64 @@ def race(t,i,p):
     c.restore()
     dot(X(3),Y(9),11,'ffffff');txt(457,337,'(3, 9)',23)
     glass(754,215,462,333)
-    txt(985,269,['RUN AVERAGE','RUN AVERAGE','2 → 3 seconds','3 → 4 seconds','TWO SECANTS',' ',' ','TANGENT'][i-2],27,pale)
+    txt(985,269,['RUN AVERAGE','RUN AVERAGE',f'{3+h:.2f} → 3 seconds','3 → 4 seconds','TWO SECANTS',' ',' ','TANGENT'][i-2],27,pale)
     if i==6:
         txt(985,348,f'{6+h:.2f} m/s',43,gold);txt(985,419,f'{6-h:.2f} m/s',43,coral)
         txt(985,504,f'gap: {abs(h):.2f} seconds',25)
     else:
         txt(985,356,f'{6+h:.1f} m/s'+(' ?' if i==2 else ''),50,gold)
-        txt(985,461,{2:'9 ÷ 3',3:'(9 − 0) / (3 − 0)',4:'(9 − 4) / (3 − 2)',5:'(16 − 9) / (4 − 3)',9:'s′(3) = 6'}[i],32,a=ease(p*3) if i==4 else 1)
+        txt(985,461,{2:'9 ÷ 3',3:'(9 − 0) / (3 − 0)',4:'(9 − 4) / (3 − 2)',5:'(16 − 9) / (4 − 3)',9:'s′(3) = 6'}[i],32,a=ease((p-.63)*6) if i==4 else 1)
     txt(640,638,'As h → 0,  6 + h → 6' if i==9 else 'Slope = change in position ÷ change in time',28,mint)
 
 if key=='membership':
-    lines=['Four visits. Fifteen dollars each.',"Sixty dollars. What’s missing?",'Add one twenty dollar joining fee.','Eighty dollars. What would visit five cost?']
-    a=np.zeros(16*SR)
+    # An eight-second group chat frames the original Blender receipt.
+    surf=cairo.ImageSurface(cairo.FORMAT_RGB24,1280,720);c=cairo.Context(surf)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    proc=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr0','-s','1280x720','-r','24','-i','-','-i',str(source/'membership.mp4'),'-filter_complex','[0:v]format=yuv420p,setsar=1[a];[1:v]trim=duration=16,setpts=PTS-STARTPTS,setsar=1[b];[a][b]concat=n=2:v=1:a=0[out]','-map','[out]','-c:v','libx264','-preset','veryfast','-crf','16','cut/wall.mp4'],stdin=sp.PIPE)
+    for frame in range(192):
+        t=frame/24
+        bg('111331','312553');glow(400,430,650,'585cff',.4)
+        c.save();c.translate(0,35*t)
+        for j in range(10):
+            for k in range(5):
+                x=55+k*100+23*sin(5*j+k);y=620-j*106+17*cos(8*k+j)
+                dot(x,y,6,'0d1234')
+                if (j+k)%3==1:continue
+                c.save();c.translate(x,y);c.rotate(.85*sin(j+k*3))
+                rect(-30,-11,72,35,15,'14112b');rect(-34,-19,72,33,15,[mint,coral,gold,'9485fb'][(j+k)%4]);dot(0,-3,4,navy);c.restore()
+        c.restore()
+        x=265+48*sin(2.6*t);y=410-21*t+11*sin(4*t)
+        for d in [-1,1]:
+            for arm in [True,False]:
+                k=(1 if arm else -1);f=sin(t*3+d*k*pi/2)
+                u=x+d*(107+19*f);v=y-k*(102+49*f)+(0 if arm else 46)
+                mid=x+d*91
+                tone='ff805d' if arm else '8386ff'
+                line(x,y+(0 if arm else 66),mid,y-k*33+40,tone,32)
+                line(mid,y-k*33+40,u,v,tone,25);dot(u,v,17,'ffd6ae' if arm else navy)
+        rect(x-43,y-20,86,104,30,'ff805d');rect(x-42,y+53,84,12,5,navy)
+        dot(x,y-43,34,'ffd6ae');rect(x-40,y-88,80,46,21,'11132b')
+        glass(534,55,685,610,'10182f');txt(592,113,'FRIDAY CLIMB CLUB',27,mint,-1)
+        for j,(start,msg) in enumerate([(0,'Climbing every Friday?'),(1.6,'4 Fridays. Count me in.'),(3.9,'$15 each time + $20 to join'),(5.4,'I have $60. Enough?')]):
+            p=ease((t-start)/.34)
+            if p:
+                u=571+64*(j%2);v=168+j*112+45*(1-p)
+                rect(u,v,550,88,27,mint if j%2 else '35456d',p)
+                txt(u+275,v+44,msg,34,navy if j%2 else 'ffffff',maxw=512,a=p)
+        surf.flush();proc.stdin.write(surf.get_data())
+    proc.stdin.close();assert proc.wait()==0
+    lines=['Your crew wants to climb four Fridays in a row.', 'You’ve got sixty dollars. Will that cover it?', 'Four visits. Fifteen dollars each.',"Sixty dollars. What’s missing?",'Add one twenty dollar joining fee.','Eighty dollars. What would visit five cost?']
+    a=np.zeros(24*SR)
     for j,s in enumerate(lines):
-        v=say(s);n=min(len(v),int((2.16 if j==1 else 3.64)*SR))
+        v=say(s);n=min(len(v),int((2.16 if j==3 else 3.64)*SR))
         k=SR*4*j+3600;a[k:k+n]=np.interp(np.linspace(0,len(v)-1,n),np.arange(len(v)),v)
-    for j in range(4):cue(a,.5+.79*j,255+40*j)
-    cue(a,7.9,0,.88,.29,'rush');cue(a,9,541,.61,.15,'bell');cue(a,12,695,.7,.13,'bell')
+    for j in range(4):cue(a,8.5+.79*j,255+40*j)
+    for t in [.1,1.6,3.9,5.4]:cue(a,t,596,.22,.12)
+    cue(a,15.9,0,.88,.29,'rush');cue(a,17,541,.61,.15,'bell');cue(a,20,695,.7,.13,'bell')
     write_track([(4*j,4*j+4,s) for j,s in enumerate(lines)])
-    mix(a);encode(source/'membership.mp4',tmp/'membership.mp4',True);sys.exit()
+    mix(a);encode('cut/wall.mp4',tmp/'membership.mp4',True)
+    run('ffmpeg','-y','-loglevel','error','-ss','6','-i','cut/wall.mp4','-frames:v','1','-q:v','2',tmp/'membership.jpg')
+    sys.exit()
 if key=='primary':
     lines=[
     ('Pip needs your help! Can we light up the sky?',.7),
@@ -251,7 +290,7 @@ starts=[0];clips=[];subs=[]
 for s,pause in lines:
     v=say(s);t=starts[-1]+.22;clips.append((int(t*SR),v))
     end=t+len(v)/SR
-    parts=re.split(r'(?<=[.!?]) +',s);den=sum(map(len,parts))
+    parts=[s] if key=='primary' and len(s)<52 else re.split(r'(?<=[.!?]) +',s);den=sum(map(len,parts))
     for part in parts:
         u=t+(end-starts[-1]-.22)*len(part)/den
         subs.append((t,u,part));t=u
@@ -261,7 +300,7 @@ for j,v in clips:a[j:j+len(v)]=v
 for j in chapters:cue(a,starts[j],0,.45,.15,'rush')
 if key=='primary':
     for j in range(8):cue(a,.69+.21*j,320+30*j)
-    for i,n,b,d in [(2,5,.29,.11),(4,2,.4,.37),(6,3,.22,.27)]:
+    for i,n,b,d in [(2,5,.29,.11),(4,2,.4,.37),(6,3,.46,.15)]:
         for j in range(n):cue(a,starts[i]+(starts[i+1]-starts[i])*(b+j*d),488+70*j,.34,.12)
     for j in range(5):cue(a,starts[7]+.11*j,750+118*j,.84,.08,'bell')
 else:
