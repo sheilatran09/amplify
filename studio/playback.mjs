@@ -37,7 +37,14 @@ try {
    assert.match(await page.textContent('#feedback'),/Yes!/);
  }
  await page.setViewportSize({width:1366,height:920});
- await page.goto(host+'/#cinema');
+ await page.goto(host+'/#try');
+ await page.fill('#ans','60');await page.click('#check');
+ await page.click('[data-path="visits"]');await page.waitForSelector('.mw-rebuild');
+ await page.click('[data-path="rates"]');await page.click('[data-rate="15"]');
+ assert.match(await page.textContent('.path-detail'),/four groups/);
+ await page.click('[data-path="other"]');assert.match(await page.textContent('.path-detail'),/sketch/);
+ assert.equal(await page.locator('#log li').count(),4);
+ await page.reload();await page.goto(host+'/#cinema');
  await play('#membership','[data-scene="0"]',24);
  await page.click('[data-extra="15"]');
  assert.match(await page.textContent('#extraFeedback'),/95/);
@@ -45,6 +52,15 @@ try {
  await page.click('#bets button:nth-child(2)');
  assert.match(await page.textContent('#betResult'),/called it/);
  await page.setViewportSize({width:390,height:844});
+ await page.goto(host+(process.env.SITE?'/story':'/story.html'));
+ await page.click('#work button:last-child');
+ assert.match(await page.textContent('#equation'),/multiple-paths/);
+ assert.match(await page.textContent('#finding'),/Recurring charges/);
+ await page.click('#change');
+ assert.match(await page.textContent('#finding'),/more detail/);
+ assert.match(await page.textContent('#proof'),/Visit 8/);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('Verified three learner paths and interactive case study');
  await page.goto(host+(process.env.SITE?'/classroom':'/classroom.html'));
  await page.click('[data-n="0"]');
  await page.check('#truth');

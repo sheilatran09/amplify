@@ -146,3 +146,8 @@ footer{padding:44px max(5vw,18px);border-top:1px solid var(--line)}
 #pausePrompt{color:var(--sun);margin:12px 0}
 .cinema .chapters button{flex:1 1 auto;padding:0 12px}
 @media(max-width:860px){.cinema{grid-template-columns:1fr}.cinema .chapters button{font-size:14px}}
+
+.path-picker{border:1px solid var(--blue);border-radius:16px;background:#171a3c;padding:18px;margin:16px 0}
+.path-picker .row{gap:8px;margin:12px 0}.path-picker .btn{font-size:15px;padding:9px 12px}
+.path-picker [aria-pressed=true].btn{background:var(--mint);color:#10132c}
+.path-detail p{color:#e1e6ff}

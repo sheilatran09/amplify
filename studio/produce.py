@@ -1,4 +1,4 @@
-"""Render from a clean checkout of 14fca64 or pass its public/video as SOURCE.
+"""For membership set SOURCE to a folder with the original 16-second clip (14fca64).
 Audio follows the studio's Kokoro and NumPy workflow. One clock drives all cues."""
 import os, sys, math, random, json, re, subprocess as sp
 from pathlib import Path
@@ -13,6 +13,13 @@ source=Path(os.getenv('SOURCE',str(root)))
 tmp=Path('cut');tmp.mkdir(exist_ok=True)
 SR=24000; FPS=24
 key=sys.argv[1]
+if key=='membership':
+    if not os.getenv('SOURCE'):
+        sys.exit('Set SOURCE to the 16-second Blender source folder. See studio/README.md.')
+    duration=float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration',
+        '-of','default=noprint_wrappers=1:nokey=1',str(source/'membership.mp4')]))
+    if not 15.95 <= duration <= 16.05:
+        sys.exit('Expected 16 seconds. The finished 24-second film already contains the intro.')
 K=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
 voice,speed={'primary':('af_heart',.86),'calculus':('am_michael',.98)}.get(key,('af_heart',.99))
 def say(line):

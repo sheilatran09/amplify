@@ -9,7 +9,7 @@ const all = [0, 1].flatMap(v => Array.from({ length: count }, (_, i) => question
 const find = (id, v = 0) => all.find(q => q.id === id && q.version === v);
 
 test('every answer is correct in both versions', () => {
-  assert.deepEqual(all.map(answer), [80, 90, 6, 7, 7, 90, 100, 4, 6, 5]);
+  assert.deepEqual(all.map(answer), [80, 90, 6, 7, 8, 90, 100, 4, 6, 5]);
   for (const q of all.filter(q => ['tie', 'cheaper'].includes(q.id))) assert.ok(Number.isInteger(tieAt(q.a, q.b)));
   for (const q of all.filter(q => ['cheaper', 'transfer'].includes(q.id))) {
     const n = answer(q);
@@ -24,7 +24,7 @@ test('the second version always has a different answer or different prices', () 
 test('common mistakes get their own reason in every version', () => {
   for (const q of all.filter(q => q.gym)) {
     const g = q[q.gym];
-    assert.equal(diagnose(q, g.per * q.visits).code, 'forgot-join');
+    assert.equal(diagnose(q, g.per * q.visits).code, q.id==='cost-a' && !q.version ? 'multiple-paths':'forgot-join');
     assert.equal(diagnose(q, (g.join + g.per) * q.visits).code, 'join-every-visit');
     assert.equal(diagnose(q, g.per + g.join * q.visits).code, 'swapped');
   }
@@ -34,7 +34,7 @@ test('common mistakes get their own reason in every version', () => {
   }
   assert.equal(diagnose(find('tie'), 110).code, 'dollars');
   assert.equal(diagnose(find('tie'), 30).code, 'join-gap');
-  assert.equal(diagnose(find('transfer'), 6.67).say, 'That is where the costs meet. Can you make part of a visit?');
+  assert.equal(diagnose(find('transfer'), 7.67).say, 'That is where the costs meet. Can you make part of a visit?');
   for (const q of all.filter(q => q.id === 'transfer')) assert.ok(!Number.isInteger(tieAt(q.a, q.b)));
   for (const q of all.filter(q => q.id === 'cheaper')) {
     assert.equal(diagnose(q, tieAt(q.a, q.b)).code, 'tie-is-not-cheaper');
@@ -114,4 +114,14 @@ test('every film has a file, four chapters and captions that match its script', 
     const words = vtt.split('\n').filter(l => l && l !== 'WEBVTT' && !l.includes('-->')).join(' ');
     assert.equal(words, film.lines.join(' '));
   }
+});
+
+test('a shared answer invites a strategy and a copied film answer fails transfer',()=>{
+ const q=question(0);
+ assert.equal(q.a.per*q.visits,q.a.join+q.visits*q.b.per);
+ assert.equal(diagnose(q,60).code,'multiple-paths');
+ for(const version of [0,1]){
+  assert.equal(diagnose(question(4,version),answer(question(3,version))).ok,false);
+ }
+ assert.equal(metrics([{name:'strategy_selected',code:'rates'}]).tried,0);
 });

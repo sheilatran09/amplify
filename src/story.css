@@ -1,0 +1,19 @@
+#story{margin:auto;width:min(1120px,91vw)}
+#story header,#story section{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:clamp(44px,6vw,88px) 0;border-bottom:1px solid var(--line)}
+#story header{background:radial-gradient(closest-side at 75% 50%,#363462,transparent);min-height:55vh}
+#story em,#story strong{font-style:normal;color:var(--sun)}
+#story h1{font-size:clamp(36px,5vw,66px)}#story h2{font-size:clamp(30px,3vw,43px)}
+#story p{color:#d4d7f2}#story .eyebrow{color:var(--mint);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+#story figure{margin:0}#story img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 80px #0004}
+#story figcaption{margin-top:15px}
+#story article{background:linear-gradient(130deg,#202450,#141630);border:1px solid #ffffff28;border-radius:24px;padding:clamp(20px,3vw,38px)}
+#story strong{display:block;margin:20px 0 12px;font-size:clamp(22px,2.4vw,34px);line-height:1.24}
+#story button:not(.btn){border:1px solid #ffffff44;background:#11132a;border-radius:12px;padding:9px 20px}
+#story button[aria-pressed=true],#story button:not(.btn):hover{background:var(--mint);color:#11132a}
+#story code{display:inline-block;margin-top:18px;color:var(--mint)}
+#story blockquote{margin:16px 0;font-size:22px;line-height:1.45}#finding{margin-top:24px}
+#story table{width:100%;min-width:0;margin:16px 0;display:table}#story th,#story td{display:table-cell;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+#story tr{display:table-row}#story thead{display:table-header-group}#story tbody{display:table-row-group}#story tbody tr:last-child{color:var(--mint)}
+#story footer{text-align:left;padding:48px 0}
+@media(max-width:800px){#story section,#story header{grid-template-columns:1fr}#story td:before{display:none}}
+@media print{nav,#story a,#story button,#story figure,#copied{display:none!important}html,body,#story *{color:black!important;background:white!important;box-shadow:none!important;color-scheme:light}#story{width:100%;font-size:10pt;line-height:1.35}#story header,#story section,#story footer{min-height:0;padding:12pt 0;gap:15pt;break-inside:avoid;border-bottom:1px solid #aaa}#story header{display:block}#story h1,#story h2,#story strong{font-size:16pt;margin:0}#story h3,#story blockquote{font-size:12pt}#story article,#story td,#story th{padding:4pt}#story p,#story blockquote{margin:5pt 0}}

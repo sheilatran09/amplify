@@ -15,7 +15,7 @@ const bank = [
   { id: 'cost-b', idea: 'start', gym: 'b', sets: [pair('Gym', 20, 15, 50, 10, 4), pair('Gym', 25, 20, 40, 15, 4)] },
   { id: 'tie', idea: 'cross', sets: [pair('Gym', 20, 15, 50, 10), pair('Gym', 15, 10, 35, 5)] },
   { id: 'cheaper', idea: 'cross', sets: [pair('Gym', 20, 15, 50, 10), pair('Gym', 10, 12, 40, 6)] },
-  { id: 'transfer', idea: 'cross', sets: [pair('Park', 10, 8, 30, 5), pair('Park', 12, 9, 30, 5)] },
+  { id: 'transfer', idea: 'cross', sets: [pair('Park', 10, 8, 33, 5), pair('Park', 12, 9, 30, 5)] },
 ];
 export const count = bank.length;
 
@@ -50,6 +50,8 @@ export function diagnose(q, value) {
   if (q.gym) {
     const g = q[q.gym];
     const other = q[q.gym === 'a' ? 'b' : 'a'];
+    if (value === g.per*q.visits && value === g.join+other.per*q.visits)
+      return miss('multiple-paths','Two calculations give this number. Choose your approach above or try again.');
     if (value === g.per * q.visits) return miss('forgot-join', `$${value} pays for the ${visitsWord(q.visits)}. Now add the cost to join.`);
     if (value === g.join) return miss('join-only', `Yes, it costs $${value} to join. Now add the ${visitsWord(q.visits)}.`);
     if (value === cost(other, q.visits)) return miss('wrong-gym', `That is the cost for ${other.name}. The question asks about ${g.name}.`);
