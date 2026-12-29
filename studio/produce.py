@@ -66,8 +66,10 @@ def dot(x,y,r,h,a=1):
     c.arc(x,y,r,0,2*pi);col(h,a);c.fill()
 def line(x,y,u,v,h,w=3,a=1):
     c.move_to(x,y);c.line_to(u,v);c.set_line_width(w);col(h,a);c.stroke()
-def txt(x,y,s,sz,h='ffffff',align=0,maxw=1180,a=1,font='DejaVu Sans'):
-    c.select_font_face(font,cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD)
+def txt(x,y,s,sz,h='ffffff',align=0,maxw=1180,a=1,font=None):
+    # Lexend has no arrows, prime or not-equal sign, so those lines keep DejaVu.
+    font=font or ('DejaVu Sans' if any(ch in '→≠′' for ch in str(s)) else 'Lexend800')
+    c.select_font_face(font,cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD if font[0]=='D' else cairo.FONT_WEIGHT_NORMAL)
     c.set_font_size(sz)
     l,t,w,k,_,_=c.text_extents(str(s))
     if w>maxw:
@@ -163,7 +165,7 @@ def race(t,i,p):
     bg('081631','171334');glow(340,360,560,'1b69cc',.26)
     txt(62,54,'TRACK  03    /    VELOCITY LAB',21,mint,-1)
     txt(1210,54,'s(t) = t²',30,'ffffff',1)
-    heads=['Your speed display just died.','Freeze at 3 seconds.','Is 3 m/s the right call?','Average over the whole run','Zoom in on the final second.','What about the next second?','Shrink the gap from both sides.','Where does 6 come from?','Cancel h before taking the limit.','Speed recovered.','New run. Your call.']
+    heads=['Your speed display just died.','Freeze at 3 seconds.','Is 3 m/s the right call?','Average over the first 3 seconds','Zoom in on the final second.','What about the next second?','Shrink the gap from both sides.','Where does 6 come from?','Cancel h before taking the limit.','Speed recovered.','New run. Your call.']
     txt(640,126,heads[i],46)
     if i<2:
         u=3*cap(p*1.16) if i==0 else 3
@@ -197,7 +199,7 @@ def race(t,i,p):
     for j in range(5):
         y=Y(4*j);line(100,y,712,y,pale,2,.18);txt(65,y,str(4*j),21,pale)
         x=X(j);line(x,210,x,562,pale,2,.18);txt(x,590,str(j),21,pale)
-    txt(133,188,'meters',21,pale);txt(655,590,'seconds',21,pale)
+    txt(133,188,'meters',21,pale);txt(708,590,'seconds',21,pale)
     c.save();c.rectangle(98,200,615,366);c.clip()
     for j in range(87):
         u=j/20;line(X(u),Y(u*u),X(u+.05),Y((u+.05)**2),mint,6)
@@ -209,7 +211,7 @@ def race(t,i,p):
     c.restore()
     dot(X(3),Y(9),11,'ffffff');txt(457,337,'(3, 9)',23)
     glass(754,215,462,333)
-    txt(985,269,['RUN AVERAGE','RUN AVERAGE',f'{3+h:.2f} → 3 seconds','3 → 4 seconds','TWO SECANTS',' ',' ','TANGENT'][i-2],27,pale)
+    txt(985,269,['0 → 3 seconds','0 → 3 seconds',f'{3+h:.2f} → 3 seconds','3 → 4 seconds','TWO SECANTS',' ',' ','TANGENT'][i-2],27,pale)
     if i==6:
         txt(985,348,f'{6+h:.2f} m/s',43,gold);txt(985,419,f'{6-h:.2f} m/s',43,coral)
         txt(985,504,f'gap: {abs(h):.2f} seconds',25)
@@ -284,7 +286,7 @@ else:
     ('Your race car loses its speed display. The camera still tracks position.',.4),
     ('Freeze at three seconds. Position is time squared. So you’re nine meters down the track.',.5),
     ('Your teammate says nine divided by three. Is that your speed right now?',2.7),
-    ('Three meters per second is the average for the whole run. Watch the slope change.',.4),
+    ('Three meters per second is the average over the first three seconds. Watch the slope change.',.4),
     ('From second two to second three, you move from four to nine meters. That’s five meters per second.',.4),
     ('From second three to four, you gain seven meters. Where would you put the instant speed?',1.9),
     ('Shrink both time gaps. The slopes close in on six from opposite sides.',.6),

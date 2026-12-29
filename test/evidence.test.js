@@ -23,9 +23,9 @@ test('seat results distinguish procedural and conceptual work and retain the fir
 test('missingness and secondary measures can reverse a pilot decision',()=>{
  const d=(wins,missing=10,quiz=1,time=3)=>decide({wins,missing,quiz,time});
  assert.ok(d(58).observed>10);assert.equal(d(58).lower,8);assert.equal(d(58).upper,18);
- assert.equal(d(58).action,'Collect missing attempts');
- assert.equal(d(60,0,0).action,'Review the next-day task');
- assert.equal(d(60,0,2,4).action,'Shorten the interruption');
- assert.equal(d(60).action,'Review for a larger pilot');
- assert.equal(d(49).action,'Revise the intervention');
+ assert.equal(d(58).action,'Find the missing results first');
+ assert.equal(d(60,0,0).action,'Rework it before expanding');
+ assert.equal(d(60,0,2,4).action,'Make the film shorter');
+ assert.equal(d(60).action,'Plan a larger pilot');
+ assert.equal(d(49).action,'Stop or change the film');
 });

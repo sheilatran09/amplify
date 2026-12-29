@@ -11,7 +11,7 @@ test('Blender short ships with a complete, fast-start H.264 file and accessible 
   assert.equal(asset('jpg').readUInt16BE(0),0xffd8);
   const track=asset('vtt').toString();
   assert.match(track,/^WEBVTT/);
-  const page=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const page=readFileSync(new URL('../story.html',import.meta.url),'utf8');
   for(const ext of ['mp4','vtt','jpg'])assert.ok(page.includes('video/membership.'+ext));
   for(const second of [0,4,8,12,16,20]){
     const stamp=n=>'00:00:'+String(n).padStart(2,'0')+'.000';

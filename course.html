@@ -1,26 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>More Ways In · Practice</title><meta name="theme-color" content="#0c0d22"></head>
-<body><nav aria-label="Main"><b>More Ways In</b><a href="./#lessons">Lessons</a><a href="./plan">Product plan</a><a href="./how">How it was made</a></nav><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson | More Ways In</title><meta name="description" content="An early experiment: the same lesson format for a different age.">
+<!--head--></head>
+<body>
+<!--nav-->
+<main id="main">
 <section class="band course" id="try"><div class="in">
-<div class="row"><p class="kicker" id="level"></p><a class="adult" href="#watch">▶ Watch the example</a><a class="adult" href="#coach">Teacher view</a></div>
+<div class="row"><p class="by" id="level"></p><a class="adult go" href="#watch">Watch the example</a><a class="adult go" href="#coach">Teacher view</a></div>
 <h1 id="name"></h1><p id="intro"></p>
 <div class="courseGrid"><div class="questionBox">
-<p class="kicker" id="step"></p>
+<p class="by" id="step"></p>
 <form id="response"><h2><label id="ask" for="answer"></label></h2>
 <div class="row"><input id="answer" type="text" inputmode="decimal" maxlength="16" autocomplete="off" aria-describedby="units"><span id="units"></span><button class="btn">Check</button></div></form>
 <p role="status" id="feedback"></p>
-<div class="row"><button class="btn alt" id="read">Read aloud</button><button class="btn alt" id="help">Help me</button><button class="btn" id="another" hidden>Try a new one →</button></div>
+<div class="row"><button class="btn alt" id="read">Read aloud</button><button class="btn alt" id="help">Help me</button><button class="btn" id="another" hidden>Try a new one</button></div>
 </div><div class="modelBox" id="model"></div></div>
-<section id="watch" hidden><p class="kicker">Worked example</p><div class="two">
-<div><video playsinline controls preload="none" id="filmPlayer"></video><p class="small" id="fallback"></p></div>
-<div><h2 id="filmTitle"></h2><div class="chapters" id="jump"></div><button class="btn alt" id="listen">Read the steps aloud</button>
+<section id="watch" hidden><div class="two">
+<div><video playsinline controls preload="none" id="filmPlayer" aria-label="Worked example film"></video><p class="small" id="fallback"></p></div>
+<div><h2 id="filmTitle"></h2><div class="chapters" id="jump" role="group" aria-label="Film chapters"></div><button class="btn alt" id="listen">Read the steps aloud</button>
 <details><summary>Read all four steps</summary><ol id="script"></ol></details>
-<div class="row"><button class="btn" id="fresh">Try a new one →</button><button class="btn alt" id="return">Back to the question</button></div></div>
+<div class="row"><button class="btn" id="fresh">Try a new one</button><button class="btn alt" id="return">Back to the question</button></div></div>
 </div></section></div></section>
-<section class="band deep adult" id="coach"><div class="in"><p class="kicker">Teacher view · Current run only</p><h2>What changed after help?</h2>
+<section class="band deep adult" id="coach"><div class="in"><h2>What the teacher sees</h2>
 <div class="two"><div><p id="signal" aria-live="polite"></p><ol id="events"></ol></div>
 <div><label>Offer a film <select id="limit"><option value="1">after one miss</option><option value="2">after two misses</option><option value="3">after three misses</option></select></label>
 <div class="row"><button class="btn" id="share">Copy student link</button><button class="btn alt" id="reset">Restart</button></div><p id="shared" class="small" role="status"></p>
-<p class="small">The student link carries the lesson and help setting. Answers stay in this page until restart or reload. Test a new item tomorrow before drawing conclusions about retention.</p></div></div>
+<p class="small">The link carries the lesson and your setting. Answers stay on this page until you restart or reload. To see if it lasted, ask a new question tomorrow.</p></div></div>
 <div id="reasoning"></div></div></section>
-</main><footer><a href="./#lessons">Explore all lessons</a> · Independent prototype by Sheila Tran</footer>
+</main><!--footer-->
 <script type="module" src="/src/course.js"></script></body></html>

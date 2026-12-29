@@ -2,24 +2,24 @@
 
 **What should a teacher do when two students give the same wrong answer for different reasons?**
 
-An independent math product prototype by **Sheila Tran**, high school math teacher. Designed for a 6–12 core math discussion, with an early addition lesson to test how the approach changes for emerging readers. No affiliation with or endorsement by Amplify.
+An independent math product prototype by **Sheila Tran**, high school math teacher. The proposed pilot is one Algebra 1 unit. Calculus and early addition lessons are experiments that test whether the format stretches. No affiliation with or endorsement by Amplify.
 
-[Interactive case study](https://more-ways-in-sheila-tran.vercel.app/story) · [Student lesson](https://more-ways-in-sheila-tran.vercel.app/#try) · [Teacher lab](https://more-ways-in-sheila-tran.vercel.app/classroom) · [Product plan](https://more-ways-in-sheila-tran.vercel.app/plan) · [Interview walkthrough](docs/INTERVIEW.md)
+[Interactive case study](https://more-ways-in-sheila-tran.vercel.app/story) · [Student lesson](https://more-ways-in-sheila-tran.vercel.app/#try) · [Teacher lab](https://more-ways-in-sheila-tran.vercel.app/classroom) · [Product plan](https://more-ways-in-sheila-tran.vercel.app/plan)
 
-[![Illustrated climbing club group chat asking whether $60 covers four visits](public/video/membership.jpg)](https://more-ways-in-sheila-tran.vercel.app/#cinema)
+[![Illustrated climbing club group chat asking whether $60 covers four visits](public/video/membership.jpg)](https://more-ways-in-sheila-tran.vercel.app/story#cinema)
 
 ## Try the product in 90 seconds
 
-1. **Surface the ambiguity.** In the [first question](https://more-ways-in-sheila-tran.vercel.app/#try), enter `60`. Choose `4 × $15`, then `$20 + 4 × $10`. The first path lets you rebuild the receipt. The second asks which gym supplied the rate. Students can choose another approach or retry immediately.
-2. **Challenge a suggestion.** Open [the case study](https://more-ways-in-sheila-tran.vercel.app/story#investigate). Switch to Sam. Under “Test the suggestion,” add the final step. The language matcher backs off when it detects two operations.
-3. **Make a decision.** In the [simulated pilot](https://more-ways-in-sheila-tran.vercel.app/classroom#pilot), the observed gain of 14.4 percentage points could fall to 8 if every missing response failed. Move film successes from 58 to 60. Explain why the recommendation changes.
+1. **Surface the ambiguity.** In the [first question](https://more-ways-in-sheila-tran.vercel.app/#try), enter `60`. The scale weighs your $60 against what Gym A charges. Choose `4 × $15`, then `$20 + 4 × $10`, and the blocks change to match. Enter `60` again for the film, then solve a version with new numbers.
+2. **Challenge a suggestion.** Open [the case study](https://more-ways-in-sheila-tran.vercel.app/story#investigate). Switch to Sam. Under “Let the teacher overrule the software,” add the final step. The word matcher backs off when it finds two operations.
+3. **Make a decision.** In the [simulated pilot](https://more-ways-in-sheila-tran.vercel.app/classroom#pilot), the made-up gain of 14.4 points could fall to 8 if every missing student got it wrong. Move the film group from 58 to 60 and see why the decision changes.
 
 ## What ships
 
 | Experience | What to try | Implementation |
 | --- | --- | --- |
 | [Ages 5–7](https://more-ways-in-sheila-tran.vercel.app/course?topic=primary#watch) | Count with Pip, then fill a ten-frame | [SVG manipulatives](src/primary.js) |
-| [Algebra 1](https://more-ways-in-sheila-tran.vercel.app/#cinema) | Pause a 24-second film before the joining fee appears. Compare costs with the 3D balance | [Blender scene](studio/BLENDER.md), [Three.js](src/scale3d.js) |
+| [Algebra 1](https://more-ways-in-sheila-tran.vercel.app/story#cinema) | Pause a 24-second film before the joining fee appears. Compare costs with the 3D balance | [Blender scene](studio/BLENDER.md), [Three.js](src/scale3d.js) |
 | [Calculus](https://more-ways-in-sheila-tran.vercel.app/course?topic=calculus#watch) | Recover a speed reading and move a secant toward the tangent | [Graph and slope](src/calculus.js) |
 | [Teacher lab](https://more-ways-in-sheila-tran.vercel.app/classroom#tickets) | Submit a total and an expression in a second tab, then print a next-day slip | [Session logic](src/classroom.js), [scoring](src/evidence.js) |
 

@@ -16,7 +16,7 @@ export function record(book,r){
     !Number.isInteger(r.total)||r.total<0||r.total>9999||![0,1,2,3].includes(r.model))return false;
  const {fee,rate,n}=tickets[r.seat%2];
  const number=r.total===fee+rate*n,structure=r.model===1;
- const next=number&&structure?'Explain why the fee stays fixed':structure?'Check the arithmetic':number?'Reconcile the total and expression':['Test zero rounds or hours','','Circle the one-time charge','Compare units for each price'][r.model];
+ const next=number&&structure?'Explain why the fee stays fixed':structure?'Check the arithmetic':number?'Ask how the expression gives that total':['Ask what they pay before the first round or hour','','Ask which price is paid only once','Ask what each price is for'][r.model];
  book.set(r.seat,{total:r.total,model:r.model,number,structure,next});
  return true;
 }
@@ -29,6 +29,6 @@ export function summary(book,assigned){
 export function decide({wins,missing,quiz,time}){
  const lower=wins-50,upper=lower+missing;
  const observed=100*wins/(100-missing)-50;
- const action=upper<10?'Revise the intervention':lower<10?'Collect missing attempts':quiz<=0?'Review the next-day task':time>3?'Shorten the interruption':'Review for a larger pilot';
+ const action=upper<10?'Stop or change the film':lower<10?'Find the missing results first':quiz<=0?'Rework it before expanding':time>3?'Make the film shorter':'Plan a larger pilot';
  return {lower,upper,observed,action};
 }

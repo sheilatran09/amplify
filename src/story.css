@@ -1,19 +1,11 @@
-#story{margin:auto;width:min(1120px,91vw)}
-#story header,#story section{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:clamp(44px,6vw,88px) 0;border-bottom:1px solid var(--line)}
-#story header{background:radial-gradient(closest-side at 75% 50%,#363462,transparent);min-height:55vh}
-#story em,#story strong{font-style:normal;color:var(--sun)}
-#story h1{font-size:clamp(36px,5vw,66px)}#story h2{font-size:clamp(30px,3vw,43px)}
-#story p{color:#d4d7f2}#story .eyebrow{color:var(--mint);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
-#story figure{margin:0}#story img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 80px #0004}
-#story figcaption{margin-top:15px}
-#story article{background:linear-gradient(130deg,#202450,#141630);border:1px solid #ffffff28;border-radius:24px;padding:clamp(20px,3vw,38px)}
-#story strong{display:block;margin:20px 0 12px;font-size:clamp(22px,2.4vw,34px);line-height:1.24}
-#story button:not(.btn){border:1px solid #ffffff44;background:#11132a;border-radius:12px;padding:9px 20px}
-#story button[aria-pressed=true],#story button:not(.btn):hover{background:var(--mint);color:#11132a}
-#story code{display:inline-block;margin-top:18px;color:var(--mint)}
-#story blockquote{margin:16px 0;font-size:22px;line-height:1.45}#finding{margin-top:24px}
-#story table{width:100%;min-width:0;margin:16px 0;display:table}#story th,#story td{display:table-cell;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
-#story tr{display:table-row}#story thead{display:table-header-group}#story tbody{display:table-row-group}#story tbody tr:last-child{color:var(--mint)}
-#story footer{text-align:left;padding:48px 0}
-@media(max-width:800px){#story section,#story header{grid-template-columns:1fr}#story td:before{display:none}}
-@media print{nav,#story a,#story button,#story figure,#copied{display:none!important}html,body,#story *{color:black!important;background:white!important;box-shadow:none!important;color-scheme:light}#story{width:100%;font-size:10pt;line-height:1.35}#story header,#story section,#story footer{min-height:0;padding:12pt 0;gap:15pt;break-inside:avoid;border-bottom:1px solid #aaa}#story header{display:block}#story h1,#story h2,#story strong{font-size:16pt;margin:0}#story h3,#story blockquote{font-size:12pt}#story article,#story td,#story th{padding:4pt}#story p,#story blockquote{margin:5pt 0}}
+#story{margin:auto;width:min(1240px,100% - 2*max(5vw,20px))}
+#story header,#story section{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(40px,5.5vw,80px) 0;border-bottom:1px solid var(--line)}
+#story header{border:0;align-items:start}#story header h1{font-size:clamp(36px,4.6vw,64px)}#story header .row{margin-top:24px}#story header h1+p{font-size:19px}
+#story strong{display:block;margin:20px 0 10px;font-size:clamp(23px,2.4vw,34px);line-height:1.24;font-weight:700}
+#story article{background:radial-gradient(90% 120% at 100% 0,#2b338a,var(--card) 62%);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,34px)}
+#story blockquote{margin:10px 0 18px;font-size:23px;line-height:1.4;font-weight:550}#finding{margin-top:22px}#finding p,#story article p:last-child{margin-bottom:0}#range strong{margin-bottom:4px}#range b{display:block;margin-bottom:14px}
+#story tbody tr:last-child{color:var(--mint);font-weight:650}#story table{margin:10px 0 16px}
+.brief{margin-bottom:clamp(20px,3vw,44px)}#story .end{border:0;align-items:start}
+.pause-lesson{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}#pausePrompt{color:var(--sun);font-weight:600}#pausePrompt:empty,#extraFeedback:empty{display:none}#overtime{border-top:1px solid var(--line);padding-top:16px;margin-top:8px}#extraFeedback{margin-top:12px}.cinema .chapters button{flex:1 1 auto;padding:0 10px}
+@media(max-width:860px){#story section,#story header{grid-template-columns:minmax(0,1fr)}}
+@media print{.cinema,#story a.go,#story button,#story .row,#copied{display:none!important}html,body,#story *{color:#000!important;background:#fff!important;box-shadow:none!important;color-scheme:light}#story{width:100%;font-size:10pt;line-height:1.35}#story header,#story section{display:block;padding:10pt 0;break-inside:avoid;border-bottom:1px solid #aaa}#story h1,#story h2,#story strong{font-size:15pt;margin:0 0 4pt}#story h3,#story blockquote{font-size:12pt}#story article{border:0;padding:4pt 0}#story p{margin:4pt 0}}

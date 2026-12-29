@@ -4,10 +4,10 @@ Vite builds six entry points. The application has no backend or database. Vercel
 
 | URL | Responsibility |
 | --- | --- |
-| / | Algebra, film selection and session counters |
+| / | The Algebra 1 lesson, its teacher view and the 3D scale |
 | /course | Addition and calculus, selected by topic |
 | /classroom | Teacher rehearsal, first-response board, printable slip and simulated pilot |
-| /story | Interactive walkthrough using the same lesson rules and language model |
+| /story | Case study, with the 24-second film, using the same rules as the lesson |
 | /how | Film studio, storyboard and production choices |
 | /plan | Proposed scope, roadmap, experiment and prioritization |
 
@@ -25,13 +25,15 @@ Vite builds six entry points. The application has no backend or database. Vercel
 | `src/physics.js` | Beam and falling-block motion. No page code |
 | `src/app.js` | The lesson page |
 | `src/scale3d.js` | The 3D balance scale (three.js) |
-| `src/hero3d.js` | Falling blocks at the top of the page (three.js and cannon-es) |
+| `src/hero3d.js` | The two $60 towers at the top of the home page (three.js and cannon-es) |
 | `src/blocks.js` | Shared block, light and stage setup |
 | `src/films.json` | Film titles, chapters and transcript, made by the studio |
 | `studio/` | Script, narration, 3D animation and listen check |
 
 ## Choices that matter
-- **The scale cannot lie.** Its angle is a damped spring pushed by the cost difference. Zero difference means level. A test proves it.
+- **One shell.** `vite.config.js` writes the same head, menu and footer into all six pages.
+- **Color has one meaning.** Yellow is a fee, blue is a visit, green is right, coral is wrong. The two gyms, and the two students, have their own colors and line styles.
+- **The scale cannot lie.** Its angle is a damped spring pushed by the cost difference. Zero difference means level. A test checks it.
 - **3D is optional.** Text loads first. Without WebGL, the lesson uses the table and graph.
 - **3D sleeps off screen.** Each scene stops drawing when it is out of view or the tab is hidden.
 - **Reduced motion is respected.** Scenes settle at once and nothing animates in.

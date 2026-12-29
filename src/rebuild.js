@@ -41,8 +41,8 @@ export function mountRebuild(host) {
     @keyframes rb-deal{from{opacity:0;transform:translateY(-12px) rotateX(22deg)}}
     @media(prefers-reduced-motion:reduce){.mw-rebuild *{animation:none!important;transition:none!important}}
   </style>
-  <section class="mw-rebuild" aria-label="Rebuild the Gym A cost">
-    <strong class="rb-heading">Rebuild your $60</strong>
+  <section class="mw-rebuild" aria-label="Find the missing cost">
+    <strong class="rb-heading">What is missing from $60?</strong>
     <p class="rb-note">Four visits at $15 each. What did you pay before the first visit?</p>
     <div class="rb-panel rb-space">
       <div class="rb-invite"></div>
@@ -72,14 +72,13 @@ export function mountRebuild(host) {
     const action=joined?'Remove the $20 fee':'Add the $20 joining fee';
     toggle.textContent=action;
     pass.setAttribute('aria-label',action);
-    pass.setAttribute('aria-pressed',String(joined));
     panels[0].classList.toggle('rb-complete',joined);
-    get('.rb-invite').innerHTML=joined?'<b>One fee. Four visits.</b>Only visits repeat.':'<b>Pay once</b>Tap or drag the pass down.';
-    get('.rb-sum').innerHTML='<span>'+(joined?'Gym A total':'Visits only')+'</span><b>$'+(60+fee)+'</b>';
+    get('.rb-invite').innerHTML=joined?'<b>One fee. Four visits.</b>Work out the total and enter it above.':'<b>Pay once</b>Tap or drag the pass down.';
+    get('.rb-sum').innerHTML=joined?'<span>Fee and visits</span><b>$20 + $60 = ?</b>':'<span>Visits only</span><b>$60</b>';
     panels[1].innerHTML='<table aria-label="Cost as visits increase"><thead><tr><th>Visits</th><th>Visit cost</th><th>'+(joined?'Total':'Subtotal')+'</th></tr></thead><tbody>'+
-      [0,1,2,3,4].map(n=>'<tr><td>'+n+'</td><td>$'+15*n+'</td><td>$'+(fee+15*n)+'</td></tr>').join('')+'</tbody></table>';
+      [0,1,2,3,4].map(n=>'<tr><td>'+n+'</td><td>$'+15*n+'</td><td>'+(joined&&n===4?'?':'$'+(fee+15*n))+'</td></tr>').join('')+'</tbody></table>';
     panels[2].innerHTML=joined?
-      '<small>One fee plus the visits</small><p><span class="rb-fee">$20</span> + <span class="rb-visit">4 × $15</span></p><p>= $20 + $60</p><p>= $80</p>':
+      '<small>One fee plus the visits</small><p><span class="rb-fee">$20</span> + <span class="rb-visit">4 × $15</span></p><p>= $20 + $60</p><p>= ?</p>':
       '<small>Visits only</small><p class="rb-visit">4 × $15 = $60</p><small>Which charge stays the same even at zero visits?</small>';
   }
   function flip(){joined=!joined;refresh();}
@@ -113,7 +112,7 @@ export function mountRebuild(host) {
 }
 
 export function mountPaths(host,report){
-  host.innerHTML='<section class="path-picker"><h3>How did you get $60?</h3><p>Choose what looks like your work. You can change your mind.</p><div class="row"><button type="button" class="btn alt" data-path="visits">4 × $15</button><button type="button" class="btn alt" data-path="rates">$20 + 4 × $10</button><button type="button" class="btn alt" data-path="other">Another way</button></div><div class="path-detail"></div></section>';
+  host.innerHTML='<section class="path-picker" aria-label="How did you get $60?"><div class="row"><button type="button" class="btn alt" data-path="visits">4 × $15</button><button type="button" class="btn alt" data-path="rates">$20 + 4 × $10</button><button type="button" class="btn alt" data-path="other">Another way</button></div><div class="path-detail"></div></section>';
   const detail=host.querySelector('.path-detail'),buttons=host.querySelectorAll('[data-path]');
   let cleanup;
   for(const b of buttons)b.onclick=()=>{
@@ -129,7 +128,7 @@ export function mountPaths(host,report){
       for(const rate of detail.querySelectorAll('button'))rate.onclick=()=>{
         detail.querySelector('p[role]').textContent=rate.dataset.rate==='10'
           ? 'That price belongs to Gym B. Look at the two prices in Gym A’s column.'
-          : 'Yes. Keep $20, then add four groups of $15. Try the total below.';
+          : 'Yes. Keep $20, then add four groups of $15. Work out the total and enter it above.';
       };
     }
   };

@@ -54,8 +54,8 @@
    ],
    [
     "check",
-    "If you got 60, you left out the join fee. If you got 140, you paid it 4 times.",
-    "If you got sixty, you left out the join fee. If you got one hundred forty, you paid it four times."
+    "If you got 60, check two things: the join fee, and Gym A's visit price. If you got 140, you paid the fee 4 times.",
+    "If you got sixty, check two things. The join fee, and Gym eigh's visit price. If you got one hundred forty, you paid the fee four times."
    ],
    [
     "check",
