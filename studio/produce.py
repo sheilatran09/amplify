@@ -257,7 +257,7 @@ if key=='membership':
                 txt(u+275,v+44,msg,34,navy if j%2 else 'ffffff',maxw=512,a=p)
         surf.flush();proc.stdin.write(surf.get_data())
     proc.stdin.close();assert proc.wait()==0
-    lines=['Your crew wants to climb four Fridays in a row.', 'You’ve got sixty dollars. Will that cover it?', 'Four visits. Fifteen dollars each.',"Sixty dollars. What’s missing?",'Add one twenty dollar joining fee.','Eighty dollars. What would visit five cost?']
+    lines=['Your crew wants to climb four Fridays in a row.', 'You’ve got sixty dollars. Will that cover it?', 'Four visits. Fifteen dollars each.',"Sixty dollars. What’s missing?",'Add the joining fee, once. Twenty dollars.','Eighty dollars. What would visit five cost?']
     a=np.zeros(24*SR)
     for j,s in enumerate(lines):
         v=say(s);n=min(len(v),int((2.16 if j==3 else 3.64)*SR))
