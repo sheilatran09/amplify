@@ -1,7 +1,7 @@
 {
  "start": {
   "title": "Join once, pay every visit",
-  "length": 54.627,
+  "length": 57.292,
   "chapters": [
    {
     "id": "know",
@@ -87,15 +87,15 @@
    },
    {
     "chapter": "check",
-    "text": "If you got 60, you left out the join fee. If you got 140, you paid it 4 times.",
+    "text": "If you got 60, check two things: the join fee, and Gym A's visit price. If you got 140, you paid the fee 4 times.",
     "start": 44.81,
-    "end": 50.734
+    "end": 53.399
    },
    {
     "chapter": "check",
     "text": "Now try one with new numbers.",
-    "start": 51.234,
-    "end": 52.927
+    "start": 53.899,
+    "end": 55.592
    }
   ]
  },
