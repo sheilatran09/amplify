@@ -20,11 +20,11 @@ const bank = [
 export const count = bank.length;
 
 const ask = {
-  'cost-a': q => `What does ${q.a.name} cost in total after ${q.visits} visits?`,
-  'cost-b': q => `What does ${q.b.name} cost in total after ${q.visits} visits?`,
-  tie: () => 'After how many visits do the two gyms cost the same?',
+  'cost-a': q => `Your friends climb once a week. What will you pay at ${q.a.name} for ${q.visits} visits, including sign-up?`,
+  'cost-b': q => `Check the other climbing gym. How much should you budget for ${q.visits} visits at ${q.b.name}, including sign-up?`,
+  tie: () => 'Your group is split between gyms. At how many visits would you pay the same at either one?',
   cheaper: q => `${q.b.name} costs more at first. What is the first number of visits where ${q.b.name} costs less?`,
-  transfer: q => `Two skate parks. What is the first number of visits where ${q.b.name} costs less?`,
+  transfer: q => `Switch to skate parks for summer. How many sessions until ${q.b.name} first costs less than ${q.a.name}?`,
 };
 
 export function question(index, version = 0) {

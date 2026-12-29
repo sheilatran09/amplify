@@ -22,8 +22,8 @@ jobs:
           base='https://more-ways-in-sheila-tran.vercel.app'
           verify() {
             curl -fsSL --max-time 15 "$base/" -o "$RUNNER_TEMP/home" || return 1
-            if ! grep -q 'id="membership"' "$RUNNER_TEMP/home"; then
-              echo "The homepage has not picked up the Blender player. Check which main commit Vercel deployed."
+            if ! grep -q 'id="overtime"' "$RUNNER_TEMP/home"; then
+              echo "The homepage has not picked up the climbing challenge. Check which main commit Vercel deployed."
               return 1
             fi
             for page in 'course?topic=primary' 'course?topic=calculus' plan how; do
@@ -35,7 +35,7 @@ jobs:
               esac
               echo "Verified $page"
             done
-            for file in public/video/{membership.mp4,membership.vtt,membership.jpg,primary.webm,calculus.webm,start.mp4,tie.mp4,cheaper.mp4}; do
+            for file in public/video/{membership.mp4,membership.vtt,membership.jpg,primary.mp4,primary.json,primary.vtt,primary.jpg,calculus.mp4,calculus.json,calculus.vtt,calculus.jpg,start.mp4,tie.mp4,cheaper.mp4}; do
               echo "Checking $file"
               curl -fsSL --max-time 45 "$base/${file#public/}" -o "$RUNNER_TEMP/live" || return 1
               cmp "$file" "$RUNNER_TEMP/live" || return 1
@@ -52,3 +52,12 @@ jobs:
           done
           echo "::error::The Vercel domain did not serve the expected release."
           exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test public playback and practice
+        env:
+          SITE: https://more-ways-in-sheila-tran.vercel.app
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.56.1
+          node studio/playback.mjs

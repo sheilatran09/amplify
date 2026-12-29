@@ -17,3 +17,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Play all three narrated lessons in Chrome
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.56.1
+          npm run preview -- --host 127.0.0.1 &
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/ >/dev/null
+          node studio/playback.mjs

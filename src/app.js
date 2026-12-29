@@ -89,6 +89,19 @@ const say = (text, kind = '') => { $('say').textContent = text; $('say').classNa
 
 /* ---------- films: the browser's own player, so sound, captions, speed and full screen all work ---------- */
 function openFilm(key, reason) {
+  // The prediction refers to the film's numbers. It never scores the live item.
+  const [challenge,answers,correct,why]={
+    start:['A friend signs up but misses practice. How much do they still owe Gym A?', ['Zero','$20','$35'],1,'Signing up costs $20 even with zero visits.'],
+    tie:['The gap starts at $30 and shrinks by $5 per visit. When does it close?', ['Visit 5','Visit 6','Visit 7'],1,'Six $5 differences erase the $30 gap.'],
+    cheaper:['The teams tie at six visits. Who saves money on the seventh?', ['Gym A','Gym B','Still tied'],1,'Gym B adds $10 while Gym A adds $15. That puts B ahead by $5.']
+  }[key];
+  $('callIt').textContent='Call it before the reveal. '+challenge;
+  $('betResult').textContent='';
+  $('bets').replaceChildren(...answers.map((s,i)=>{
+    const btn=document.createElement('button');btn.className='btn alt';btn.textContent=s;
+    btn.onclick=()=>{$('betResult').textContent=(i===correct?'You called it! ':'Check the replay. ')+why};
+    return btn;
+  }));
   film = key; played = finished = false; const f = films[key], v = $('player'), base = `${import.meta.env.BASE_URL}video/${key}`;
   $('ft').textContent = f.title; $('fq').textContent = `Your question: ${q().ask}`; $('film').hidden = false; $('bigplay').hidden = false; $('tryit').textContent = 'Keep trying without it'; $('tryit').className = 'btn alt';
   v.innerHTML = `<source src="${base}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="${base}.vtt" default><track kind="captions" srclang="es" label="Español (draft)" src="${base}.es.vtt">`;
@@ -132,7 +145,7 @@ $('form').onsubmit = e => {
     if(student){
       $('cinema').hidden=false;
       const link=document.createElement('a');
-      link.href='#cinema';link.textContent='Watch the 16-second example ↓';
+      link.href='#cinema';link.textContent='Watch the 24-second example ↓';
       $('rebuild').append(link);
     }
   }
@@ -167,20 +180,33 @@ const scenes=[...document.querySelectorAll('#cinema [data-scene]')];
 let waiting=false, pausedOnce=false;
 function chapter(){
   const t=shortFilm.currentTime;
-  scenes.forEach((b,i)=>b.setAttribute('aria-current',String(t>=i*4 && (i===3||t<(i+1)*4))));
-  if(t<4){pausedOnce=false;cueText.textContent=''}
-  if(pauseChoice.checked && !pausedOnce && t>=6.4 && t<8 && !shortFilm.paused && !shortFilm.seeking){
+  scenes.forEach((b,i)=>b.setAttribute('aria-current',String(t>=i*4 && (i===scenes.length-1||t<(i+1)*4))));
+  if(t<12){$('overtime').hidden=true;$('extraFeedback').textContent='';pausedOnce=false;cueText.textContent=''}
+  if(pauseChoice.checked && !pausedOnce && t>=14.4 && t<16 && !shortFilm.paused && !shortFilm.seeking){
     pausedOnce=true;shortFilm.pause();
     cueText.textContent='What would you still owe with zero visits? Press play to check.';
   }
 }
 shortFilm.addEventListener('timeupdate',chapter);
+shortFilm.addEventListener('ended',()=>{
+  $('overtime').hidden=false;
+  cueText.textContent='Try the fifth Friday challenge.';
+});
+for(const button of document.querySelectorAll('[data-extra]')){
+  button.onclick=()=>{
+    $('extraFeedback').textContent={
+      15:'Yes. One more visit adds $15. Your total goes from $80 to $95.',
+      35:'The $20 joining fee is already on your receipt. Which charge repeats?',
+      95:'That’s the five-visit total. How much of that is new since Friday four?'
+    }[button.dataset.extra];
+  };
+}
 shortFilm.addEventListener('play',()=>{cueText.textContent=''});
 shortFilm.addEventListener('loadedmetadata',()=>{
   if(waiting!==false){shortFilm.currentTime=waiting;waiting=false}
 });
 for(const b of scenes)b.addEventListener('click',()=>{
-  const t=Number(b.dataset.scene);pausedOnce=t>=8;
+  const t=Number(b.dataset.scene);pausedOnce=t>=16;
   if(shortFilm.readyState)shortFilm.currentTime=t;
   else waiting=t;
   shortFilm.play().catch(()=>{cueText.textContent='Use the video controls or open the MP4 below.'});

@@ -21,16 +21,18 @@ function plot(svg,h,phase){
  label(85,119,m.toFixed(2)+' m/s',h?a:b,25)+label(85,149,'s(t) = t²','#91aaff',19);
 }
 export const lesson={
- title:'Speed at an instant',subtitle:'From average to instantaneous velocity',
- context:'A cart moves along a straight track. Its position in meters is s(t) = t², where t is time in seconds.',
+ title:'Race day: the broken speed display',subtitle:'Recover the missing speed',
+ context:'Your race car’s speed display goes dark on a straightaway. The track camera records position in meters as s(t) = t², with t in seconds.',
  prompt:'What is the instantaneous velocity at t = 3 seconds?',unit:'m/s',answer:6,wrong:3,
+ read:'Your race car loses its speed display. Position in meters is time squared. What is the instantaneous velocity at three seconds?',
+ retry:'Find the slopes one second before and after the freeze frame. Narrow both gaps and compare.',
  hint:'Three is the average velocity from 0 to 3. Move the second point closer to t = 3. What happens to the slope?',
  why:'The answer 3 may come from averaging over three seconds. Ask which interval the student used.',
  reason:'The secant slope is 6 + h for nonzero h. As h approaches zero, the slope approaches 6 m/s.',
- transfer:{prompt:'A lift rises y(t) = 2t² meters in t seconds. Find its instantaneous velocity at t = 4 seconds.',answer:16,unit:'m/s'},
+ transfer:{prompt:'A second car follows s(t) = 2t² meters. What velocity should its display show at t = 4 seconds?',answer:16,unit:'m/s',read:'A second car has position two times t squared in meters. Find its velocity at four seconds.',hint:'Use the change in position from 4 to 4 + h. Divide by h before taking the limit.',reason:'The average over the first four seconds is 8 m/s. The slope over the short interval is 16 + 2h, which approaches 16.'},
  scenes:[
- {caption:'At 3 seconds the cart has traveled 9 meters.',spoken:'The graph shows position. At three seconds the cart is nine meters along the track. That is distance, not speed.',formula:'s(3) = 3² = 9 m'},
- {caption:'The line through two points measures an average.',spoken:'From zero to three seconds the cart traveled nine meters. Three meters per second is its average velocity over that interval.',formula:'(9 − 0) / (3 − 0) = 3 m/s'},
+ {caption:'At 3 seconds the car has traveled 9 meters.',spoken:'The graph shows position. At three seconds the car is nine meters along the track. That is distance, not speed.',formula:'s(3) = 3² = 9 m'},
+ {caption:'The line through two points measures an average.',spoken:'From zero to three seconds the car traveled nine meters. Three meters per second is its average velocity over that interval.',formula:'(9 − 0) / (3 − 0) = 3 m/s'},
  {caption:'Slide the gold point toward t = 3 from the left.',spoken:'Move the second point closer. The slope is six plus h. As the time gap shrinks, the average velocity gets closer to six.',formula:'[(3 + h)² − 9] / h = 6 + h,  h ≠ 0'},
  {caption:'Approach from the right. Both slopes tend to 6.',spoken:'The same limit appears from the right. The tangent slope gives the velocity at that instant. Six meters per second.',formula:'s′(3) = lim as h → 0 of (6 + h) = 6 m/s'}
  ],
