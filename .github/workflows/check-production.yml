@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - public/video/**
+      - classroom.html
+      - src/classroom.*
+      - src/evidence.js
       - .github/workflows/check-production.yml
   workflow_dispatch:
 permissions:
@@ -22,14 +25,15 @@ jobs:
           base='https://more-ways-in-sheila-tran.vercel.app'
           verify() {
             curl -fsSL --max-time 15 "$base/" -o "$RUNNER_TEMP/home" || return 1
-            if ! grep -q 'id="overtime"' "$RUNNER_TEMP/home"; then
+            if ! grep -q 'Investigate two' "$RUNNER_TEMP/home"; then
               echo "The homepage has not picked up the climbing challenge. Check which main commit Vercel deployed."
               return 1
             fi
-            for page in 'course?topic=primary' 'course?topic=calculus' plan how; do
+            for page in 'course?topic=primary' 'course?topic=calculus' plan how classroom; do
               curl -fsSL --max-time 15 "$base/$page" -o "$RUNNER_TEMP/page" || return 1
               case "$page" in
                 course*) grep -q 'id="answer"' "$RUNNER_TEMP/page" || return 1 ;;
+                classroom) grep -q 'id="pilot"' "$RUNNER_TEMP/page" || return 1 ;;
                 plan) grep -q 'id="rice"' "$RUNNER_TEMP/page" || return 1 ;;
                 how) grep -q 'id="boardFrame"' "$RUNNER_TEMP/page" || return 1 ;;
               esac
