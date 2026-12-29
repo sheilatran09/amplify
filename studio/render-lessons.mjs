@@ -52,7 +52,8 @@ for(const key of (process.argv.length>2?process.argv.slice(2):['primary','calcul
  starts.push(n/fps);return {frames,starts,poster,fps,w,h,lines:l.scenes.map(s=>s.spoken)};
  },key);
  const {frames,starts,poster,fps,w,h,lines}=result;
- const base='public/video/'+key;
+ fs.mkdirSync('cut/proofs',{recursive:true});
+ const base='cut/proofs/'+key;
  const r=spawnSync(process.env.FFMPEG||'ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-c:v','libvpx','-pix_fmt','yuv420p','-b:v','1050k','-crf','12','-deadline','realtime','-cpu-used','5','-threads','3',base+'.webm'],{input:Buffer.concat(frames.map(f=>Buffer.from(f,'base64')))});
  if(r.status!==0) throw Error(r.error||String(r.stderr));fs.writeFileSync(base+'.jpg',Buffer.from(poster,'base64'));
  const stamp=t=>new Date(t*1000).toISOString().slice(11,23);

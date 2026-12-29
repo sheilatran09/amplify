@@ -1,4 +1,4 @@
-import { mountRebuild } from './rebuild.js';
+import { mountPaths } from './rebuild.js';
 import '@fontsource-variable/lexend';
 import './style.css';
 import { count, question, diagnose, needsHelp, filmFor, metrics, cost } from './engine.js';
@@ -140,14 +140,15 @@ $('form').onsubmit = e => {
   e.preventDefault(); if (solved || justTapped()) return; tapped = performance.now();
   if (film && played) { say('Close the film first. Then try the new numbers.', 'no'); return; }
   const x = q(), raw = $('ans').value, r = diagnose(x, raw === '' ? NaN : Number(raw));
-  if (x.id==='cost-a' && version===0 && r.code==='forgot-join' && !$('rebuild').childElementCount) {
-    clearRebuild=mountRebuild($('rebuild'));
+  if (r.code==='multiple-paths' && !$('rebuild').childElementCount) {
+    clearRebuild=mountPaths($('rebuild'),code=>track('strategy_selected',{q:x.id,code,version}));
     if(student){
       $('cinema').hidden=false;
       const link=document.createElement('a');
       link.href='#cinema';link.textContent='Watch the 24-second example ↓';
       $('rebuild').append(link);
     }
+    $('rebuild').querySelector('button').focus();
   }
   track('answered', { q: x.id, idea: x.idea, ok: r.ok, code: r.code, version });
   if (r.ok) {

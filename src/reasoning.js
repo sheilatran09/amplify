@@ -87,3 +87,5 @@ export function classify(topic,text) {
   if (best.similarity-next.similarity<.14 || next.similarity>.55) return ask('Several strategies could fit this explanation.');
   return {label:best.label,prompt:best.prompt,matched:true,evidence:'Shared terms with an authored example: '+best.hits.join(', ')+'.'};
 }
+
+export const corpusSize=[...models.values()].reduce((n,model)=>n+model.documents.length,0);

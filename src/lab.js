@@ -79,7 +79,7 @@ function experiment() {
 // Film previews are independent of recorded lesson attempts.
 export function screeningRoom() {
   const video=el('screening');
-  const choices = [[0,60,'Four visits','The visit total may be missing the one-time fee.'],
+  const choices = [[0,60,'Four visits','Compare a missing fee with a rate from the other gym.'],
     [2,30,'When do they tie?','The gap between joining fees is $30. How does each visit change it?'],
     [3,6,'When is B cheaper?','Matching prices and paying less are two different conditions.']];
   const buttons = choices.map(([index,value,label,why],i)=>{

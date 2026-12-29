@@ -1,44 +1,53 @@
 # More Ways In
 
-An independent concept for Amplify Desmos Math. By default, after two misses on the same question, the lesson offers a one-minute worked example and a chance to try new numbers.
+**What should a teacher do when two students give the same wrong answer for different reasons?**
 
-By **Sheila Tran**, high school math teacher. Independent work, not affiliated with or endorsed by Amplify.
+An independent math product prototype by **Sheila Tran**, high school math teacher. Designed for a 6–12 core math discussion, with an early addition lesson to test how the approach changes for emerging readers. No affiliation with or endorsement by Amplify.
 
-**Live:** https://more-ways-in-sheila-tran.vercel.app
+[Interactive case study](https://more-ways-in-sheila-tran.vercel.app/story) · [Student lesson](https://more-ways-in-sheila-tran.vercel.app/#try) · [Teacher lab](https://more-ways-in-sheila-tran.vercel.app/classroom) · [Product plan](https://more-ways-in-sheila-tran.vercel.app/plan) · [Interview walkthrough](docs/INTERVIEW.md)
 
-## Continue the work
+[![Illustrated climbing club group chat asking whether $60 covers four visits](public/video/membership.jpg)](https://more-ways-in-sheila-tran.vercel.app/#cinema)
 
-Read [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md) for the current branch, demo script, media build instructions and pending checks. The two new short films include on-screen text and an optional browser read-aloud mode. The [16-second Blender short](https://more-ways-in-sheila-tran.vercel.app/#cinema) includes a prediction pause, four chapters and a downloadable MP4.
+## Try the product in 90 seconds
 
-## Explore the lesson
+1. **Surface the ambiguity.** In the [first question](https://more-ways-in-sheila-tran.vercel.app/#try), enter `60`. Choose `4 × $15`, then `$20 + 4 × $10`. The first path lets you rebuild the receipt. The second asks which gym supplied the rate. Students can choose another approach or retry immediately.
+2. **Challenge a suggestion.** Open [the case study](https://more-ways-in-sheila-tran.vercel.app/story#investigate). Switch to Sam. Under “Test the suggestion,” add the final step. The language matcher backs off when it detects two operations.
+3. **Make a decision.** In the [simulated pilot](https://more-ways-in-sheila-tran.vercel.app/classroom#pilot), the observed gain of 14.4 percentage points could fall to 8 if every missing response failed. Move film successes from 58 to 60. Explain why the recommendation changes.
 
-[Predict the next visit](https://more-ways-in-sheila-tran.vercel.app/#predict) and [watch the films](https://more-ways-in-sheila-tran.vercel.app/#films) in the lesson. The prediction experiment and film previews leave practice metrics unchanged.
+## What ships
 
-## See it in one minute
-1. Enter `60` twice on the first question. This amount covers four visits and could suggest a missed joining fee.
-2. Play the film.
-3. Choose **Try new numbers** and answer `90`.
-4. Scroll down to watch the events and measures change.
+| Experience | What to try | Implementation |
+| --- | --- | --- |
+| [Ages 5–7](https://more-ways-in-sheila-tran.vercel.app/course?topic=primary#watch) | Count with Pip, then fill a ten-frame | [SVG manipulatives](src/primary.js) |
+| [Algebra 1](https://more-ways-in-sheila-tran.vercel.app/#cinema) | Pause a 24-second film before the joining fee appears. Compare costs with the 3D balance | [Blender scene](studio/BLENDER.md), [Three.js](src/scale3d.js) |
+| [Calculus](https://more-ways-in-sheila-tran.vercel.app/course?topic=calculus#watch) | Recover a speed reading and move a secant toward the tangent | [Graph and slope](src/calculus.js) |
+| [Teacher lab](https://more-ways-in-sheila-tran.vercel.app/classroom#tickets) | Submit a total and an expression in a second tab, then print a next-day slip | [Session logic](src/classroom.js), [scoring](src/evidence.js) |
 
-## Documents
-| Document | Question it answers |
-| --- | --- |
-| [Requirements](docs/REQUIREMENTS.md) | What are we building, for whom, and what is out of scope? |
-| [Telemetry](docs/TELEMETRY.md) | How will we know it works? |
-| [Decisions](docs/DECISIONS.md) | What did we choose, and why? |
-| [Architecture](docs/ARCHITECTURE.md) | How does the code fit together? |
-| [AI process](docs/AI_PROCESS.md) | How was AI directed, checked and corrected? |
-| [Film studio](studio/README.md) | How is a film made from a script? |
-| [Release checklist](docs/RELEASE.md) | What must be true before students use it? |
-| [Product plan](https://more-ways-in-sheila-tran.vercel.app/plan) | Strategy, competitors, roadmap and ranked backlog |
+## How the work fits together
 
-## Run it
-```
-npm install
-npm run dev
+- [Requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md) and [architecture](docs/ARCHITECTURE.md) connect learning goals to code.
+- [AI process](docs/AI_PROCESS.md) explains authoring and the limits of local language matching. [Film studio](studio/README.md) covers all six narrated films.
+- [Measurement](docs/TELEMETRY.md) separates practice counters from proposed research. [Release checks](docs/RELEASE.md) identify remaining human review.
+- [Development handoff](CLAUDE_HANDOFF.md) and [GitHub Actions](https://github.com/sheilatran09/amplify/actions) provide maintenance and verification details.
+
+## Run locally
+
+Use Node 22 and npm. Pre-rendered films ship with the repository.
+
+```sh
+npm ci
 npm test
+npm run build
+npm run preview -- --host 127.0.0.1
 ```
-Tests also run on every push and before every deployment.
 
-## Status
-Prototype. It has not been tested with students. The lesson sends no data. Narration uses a computer-generated voice, and the Spanish captions are an unreviewed draft.
+Visit [the local case study](http://127.0.0.1:4173/story.html). For development use `npm run dev`. With the preview running and Google Chrome installed, use a second terminal for the browser checks.
+
+```sh
+npm install --no-save --package-lock=false playwright-core@1.56.1
+node studio/playback.mjs
+```
+
+## Evidence boundary
+
+The examples and pilot counts are fictional. The prototype has no accounts or application database. Exit tickets use same-origin tabs in a single browser profile. Lesson attempts and teacher suggestions stay local. The teacher tool proposes questions from authored phrases. It cannot grade explanations. Classroom impact, accessibility and Spanish draft captions require human review.

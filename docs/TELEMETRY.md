@@ -1,6 +1,6 @@
 # Telemetry and success measures
 
-In the prototype, events stay in the browser tab and are never sent.
+Algebra events stay in the practice tab. The separate Teacher Lab passes seat, expression choice and numeric total between tabs in one browser profile. There is no application endpoint for student responses. Resetting the board closes the current channel. The pilot sliders use simulated inputs independent of both streams.
 
 | Event | Logged when | Fields |
 | --- | --- | --- |
@@ -10,11 +10,12 @@ In the prototype, events stay in the browser tab and are never sent.
 | `retry_started` | A question first advances to new numbers after playback or the transcript fallback | question, idea, version |
 | `film_finished` | It plays to the end | question, idea |
 | `film_skipped` | It closes early | question, idea |
+| `strategy_selected` | The learner chooses or changes an explanation for $60 | question, visits/rates/other, version. Excluded from scored attempts |
 | `way_chosen` | A student picks a tool | tool |
 
 A pilot would also need lesson start and end, quiz scores and teacher settings.
 
-## Measures
+## Proposed pilot measures
 - **Recovery rate (main):** include every student at their first eligible question, in the class originally assigned. Count a success if they solve its fresh item within two valid attempts. Declining help or leaving before a correct retry stays in the denominator. Report missing responses separately.
 - **Learning:** next quiz score on the same idea.
 - **Finish rate:** `film_finished` divided by `help_shown`.

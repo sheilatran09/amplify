@@ -111,3 +111,27 @@ export function mountRebuild(host) {
   display(0);refresh();
   return ()=>root.parentNode===host&&host.replaceChildren();
 }
+
+export function mountPaths(host,report){
+  host.innerHTML='<section class="path-picker"><h3>How did you get $60?</h3><p>Choose what looks like your work. You can change your mind.</p><div class="row"><button type="button" class="btn alt" data-path="visits">4 × $15</button><button type="button" class="btn alt" data-path="rates">$20 + 4 × $10</button><button type="button" class="btn alt" data-path="other">Another way</button></div><div class="path-detail"></div></section>';
+  const detail=host.querySelector('.path-detail'),buttons=host.querySelectorAll('[data-path]');
+  let cleanup;
+  for(const b of buttons)b.onclick=()=>{
+    if(b.getAttribute('aria-pressed')==='true')return;
+    for(const el of buttons)el.setAttribute('aria-pressed',String(el===b));
+    cleanup?.();cleanup=null;detail.replaceChildren();
+    const path=b.dataset.path;
+    report(path);
+    if(path==='visits')cleanup=mountRebuild(detail);
+    else if(path==='other')detail.innerHTML='<p>Try a sketch. Draw one box for each visit. Where does the cost to join go? Check that each price comes from Gym A.</p>';
+    else{
+      detail.innerHTML='<p>The $20 joining fee belongs to Gym A. Which price belongs with it?</p><div class="row"><button type="button" class="btn alt" data-rate="10">$10 a visit</button><button type="button" class="btn alt" data-rate="15">$15 a visit</button></div><p role="status"></p>';
+      for(const rate of detail.querySelectorAll('button'))rate.onclick=()=>{
+        detail.querySelector('p[role]').textContent=rate.dataset.rate==='10'
+          ? 'That price belongs to Gym B. Look at the two prices in Gym A’s column.'
+          : 'Yes. Keep $20, then add four groups of $15. Try the total below.';
+      };
+    }
+  };
+  return ()=>{cleanup?.();host.replaceChildren()};
+}

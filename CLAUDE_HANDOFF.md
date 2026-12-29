@@ -1,28 +1,19 @@
-# More Ways In | Sheila Tran
+# More Ways In · developer handoff
 
-## Resume here
+Start from the latest main commit of sheilatran09/amplify. Keep work and caches on D: or remote runners. Check for new commits and active PRs before editing. Preserve current media, intervention paths, product plan and the links in the [interview guide](docs/INTERVIEW.md).
 
-After PR #7 merges, work from current `main` in `sheilatran09/amplify`. Check for newer changes before editing. Preserve the original 3D Algebra 1 home, narrated films, responsive teacher controls, Product plan and How it was made. The earlier standalone review page was intentionally retired. The user wants a high-end math teaching product and an honest account of AI-assisted production for an Amplify grades 6–12 PM application. Three demonstrations show range. They do not constitute a full curriculum.
+- [README](README.md) has the build, browser checks and live links.
+- [Architecture](docs/ARCHITECTURE.md) maps all six pages. [Measurement](docs/TELEMETRY.md) separates the three data streams.
+- [Studio](studio/README.md) explains how to assemble the finished 24-second movie from a 16-second source and the new intro.
+- [Release checklist](docs/RELEASE.md) distinguishes prototype checks from work still required before a student pilot.
 
-## Walkthrough
+## Regression checks
 
-1. Start at /#lessons. Algebra 1 is the main demonstration. At /#try enter 60 on the initial Gym A problem. Move the membership pass, switch among cards, table and equation. Submit 60 again to see the existing film offer. Play it, then choose new numbers and enter 90. Check that replaying help cannot multiply recovery. At /#predict the correct predictions in order are A drops, Level, B drops.
-2. At /course?topic=primary move two mint stars to make ten. Try 12 twice, play the Pip film, then solve 9 + 5 = 14 in the independent question. The original answer is 13. Read-aloud depends on the device.
-3. At /course?topic=calculus compare an average of 3 with an instantaneous velocity of 6. Slide h through zero and discuss why the quotient is undefined there. Watch the race film. The new problem y = 2t² at 4 seconds gives 16 m/s.
-4. Visit each teacher view. The attempt record is local and clears on restart/reload. The eight-learner grouping panel is explicitly simulated. No real classroom analytics or efficacy claims. Use the fictional examples in the local teacher classifier. Select the ambiguous example to see abstention. The teacher can override. The student link hides the teacher tools. It is a demo view, not an access-control boundary.
-5. On /how try the storyboard scrubber, production labor calculator, three original films and answer-to-film trace. On /plan compare the separate motion and film pilots.
+1. Enter 60 at Gym A, switch among the three strategies, submit 60 again, play the film and try 90 on the fresh item. Verify one recovery opportunity. The original skate park item now answers 8.
+2. Switch the case study from Leo to Sam. Add the final operation and check that the model asks for detail. Review changes to authored phrases alongside the public count.
+3. Test learner tabs and reset. Keep the simulated pilot separate. Verify the print view hides teacher-only material on the exit slip.
+4. Check both course deep links, all six films and English captions. Verify production serves the merged code before calling a release live.
 
-## Architecture and media
+## Next research
 
-- Vite multi-page site. Run `npm ci`, `npm test`, `npm run build`, then `npm run preview`. Local Vite may need /course.html, /how.html and /plan.html where Vercel uses clean URLs.
-- src/app.js, engine.js, lab.js, rebuild.js and scale3d.js drive Algebra 1. src/course.js shares the help threshold logic and hosts primary.js and calculus.js. Primary and calculus have draw(svg,step,progress), four scenes, an exploratory interaction, a numeric item and a new context.
-- src/reasoning.js uses topic-specific TF-IDF nearest neighbors on 39 authored examples with abstention. It is a teaching sandbox, not a validated diagnostic model. It never controls scoring. src/coach.js handles teacher choices. src/studio.js reuses scene code.
-- The two new MP4s have embedded narration, sound effects, English VTT, JPEG posters and four chapter markers plus an end time in JSON. The SVGs remain a separate read-aloud mode.
-- Regenerate on a remote runner with FFmpeg, Cairo, DejaVu Sans, espeak-ng, Python 3.11, pip packages kokoro-onnx soundfile numpy pycairo and Kokoro v1.0 ONNX and voices in the repo root. For membership set SOURCE to a folder containing the original 16-second membership.mp4 from commit 14fca64. Run python studio/produce.py with primary, calculus or membership. Copy the matching files from cut/ to public/video after review. The old render-lessons.mjs only makes silent storyboard proofs.
-- Run `python3 studio/blender_lesson.py --check`. See studio/BLENDER.md. The installed workflow .github/workflows/blender.yml runs proofs on this PR for scene or workflow edits and allows manual full rendering on the default branch. Blender is now installed at D:\Blender\blender.exe on the user's PC. Keep work, caches and renders on D: or a remote runner. GitHub Actions installed Blender 4.0.2 and produced join.blend, join.vtt and four proof frames (91, 145, 241, 337). [Download the source artifact](https://github.com/sheilatran09/amplify/actions/runs/52410404445/artifacts/18098830496) or see [the run](https://github.com/sheilatran09/amplify/actions/runs/52410404445). These are temporary GitHub artifacts. [Full Blender render](https://github.com/sheilatran09/amplify/actions/runs/52412400400) generated 384 frames at 24 fps. The H.264 clip with added voice and sound cues, WebVTT and poster are served under public/video/membership.* and linked from /#cinema. Keep the three narrated films.
-
-## Verification and outstanding tasks
-
-Local Chromium opened both new films, verified duration and chapter seeking, tried wrong answers and fresh problems, student mode, teacher abstention, Algebra 1 reconstruction and reset, storyboard, and 320/390/768/1280 layouts. The browser harness served source modules with Vite imports adapted and WebGL off. 18 non-legacy-media Node tests passed. Legacy MP4 metadata and captions were checked separately in an earlier session. Blender arithmetic and timing passed. GitHub CI passed npm ci, npm test and npm run build on the three-lesson commit. Check the Verify production film action for the release status. No school pilot.
-
-Next, review the actual Vercel preview and CI on the latest commit. Run the full suite with all original media, WebGL enabled, browser audio, keyboard, touch, screen readers, and iOS Safari. Verify /course?topic=primary and calculus deep links, playback, read-aloud availability, clean URLs and no console errors. Review the draft Spanish tracks with a fluent math teacher. Check the pause at 6.4 seconds, the 8-second joining fee reveal and caption placement on small screens. The next high-value product test is whether students can transfer the concept after a delay without the model. Have Sheila verify the first-person narrative and all professional claims before submitting. Do not publish, merge, collect student records or claim outcomes without authorization.
+Review with math teachers, test on school hardware and assistive technology, evaluate language coverage and get the required approvals before any real student pilot. No learning impact has been established.

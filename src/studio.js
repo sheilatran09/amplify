@@ -1,3 +1,5 @@
+import {corpusSize} from './reasoning.js';
+document.getElementById('sampleCount').textContent=corpusSize;
 import { lesson as stars } from './primary.js';
 import { lesson as rate } from './calculus.js';
 const $=id=>document.getElementById(id);
