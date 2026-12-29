@@ -55,7 +55,7 @@ export function instrument(canvas,motion,ready){
   });
   return {pan,tokens};
  });
- let n=4,angle=0,target=0,yaw=-.18,goal=-.12,tilt=.25,pitch=.25;
+ let n=4,angle=0,target=0,yaw=-.18,goal=0,tilt=.25,pitch=.25;
  let raf=0,active=false,started=false,start=0,from=0;
  function tick(now){
   raf=0;
@@ -74,6 +74,7 @@ export function instrument(canvas,motion,ready){
     mesh.rotation.y=s*(1-f)*.42;
    }
   });
+  if(motion.matches){goal=0;pitch=.25}
   yaw+=(goal-yaw)*(motion.matches?1:.12);tilt+=(pitch-tilt)*(motion.matches?1:.12);
   camera.position.set(Math.sin(yaw)*20,2.63+20*tilt,20*Math.cos(yaw));camera.lookAt(0,2.63,0);
   renderer.render(scene,camera);
@@ -91,7 +92,7 @@ export function instrument(canvas,motion,ready){
   if(motion.matches||e.pointerType!=='mouse')return;
   goal=(e.offsetX/canvas.clientWidth-.5)*.63;pitch=.14+e.offsetY/canvas.clientHeight*.24;request();
  });
- canvas.addEventListener('pointerleave',()=>{goal=-.12;pitch=.25;request()});
+ canvas.addEventListener('pointerleave',()=>{goal=0;pitch=.25;request()});
  return count=>{
   for(const {tokens} of stacks)for(const {mesh,rank} of tokens)mesh.userData.land=!started||rank>=n;
   n=count;const [l,r]=at(n);from=angle;target=(l-r)*.011;

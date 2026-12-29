@@ -27,12 +27,12 @@ export function hero(canvas) {
 
   const hand = new CANNON.Body({ mass: 0, type: CANNON.Body.KINEMATIC, shape: new CANNON.Sphere(.75) }); hand.position.set(0, -20, 0); world.addBody(hand);
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), aim = new THREE.Vector3(0, -20, 0), pointer = new THREE.Vector2();
-  let active=false,dirty=true,until=0;
+  let active=false,dirty=true,remaining=0;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   canvas.addEventListener('pointerleave',()=>{active=false;hand.position.set(0,-20,0);hand.velocity.setZero()});
   canvas.addEventListener('pointermove', e => {
     if(reduce.matches||e.pointerType!=='mouse')return;
-    active=true;until=performance.now()+4000;
+    active=true;remaining=4.4;
     const r = canvas.getBoundingClientRect(); pointer.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera); ray.ray.intersectPlane(plane, aim); for (const i of items) i.body.wakeUp();
   });
@@ -48,13 +48,14 @@ export function hero(canvas) {
       i.body.velocity.setZero();i.body.angularVelocity.setZero();i.body.wakeUp();
     }
     hand.velocity.setZero();hand.position.set(0,-20,0);active=false;dirty=true;
-    until=performance.now()+4400;
-    if(reduce.matches){for(let i=0;i<360;i++)world.step(1/60);until=0}
+    remaining=4.4;
+    if(reduce.matches){for(let i=0;i<360;i++)world.step(1/60);remaining=0}
   }
   reduce.addEventListener('change',replay);
   replay();
   loop(canvas, dt=>{
-    if(!dirty && performance.now()>until)return;
+    if(!dirty && remaining<=0)return;
+    remaining-=dt;
     dirty=false;
     if(!reduce.matches){
       if(active)hand.velocity.set((aim.x-hand.position.x)*10,(Math.max(.65,aim.y)-hand.position.y)*10,0);

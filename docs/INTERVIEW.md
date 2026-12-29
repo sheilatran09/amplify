@@ -6,6 +6,12 @@
 
 > Imagine two students both write $60. One knows the rate but forgot the joining fee. The other included the fee but pulled the wrong rate from the table. As a teacher I want to ask one more question before I intervene. As a product manager I want to know whether that intervention helps on a new problem. More Ways In makes both decisions visible.
 
+## A visual opening for a screen share
+
+Start on the [homepage](https://more-ways-in-sheila-tran.vercel.app/). Ask, “If the two calculations agree today, will they still agree after one more visit?” Press the right arrow on the slider. At five visits, Leo’s rule produces $75 and Sam’s produces $70. Both are still wrong for Gym A. Its actual total would be $95. The demonstration is about comparing strategies. Move back to zero, then replay to see where the rules meet.
+
+For an engineering conversation, open the [physics sandbox](https://more-ways-in-sheila-tran.vercel.app/how#sandbox). Contrast freely bouncing blocks with the lesson’s mathematically controlled scale. For a PM conversation, lower confidence in the film estimate on the [product plan](https://more-ways-in-sheila-tran.vercel.app/plan#priorities). Explain why reducing confidence changes the numerical ranking while dependencies still constrain the delivery sequence.
+
 ## Five-minute walkthrough
 
 | Time | Show | Point to make |

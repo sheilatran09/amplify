@@ -6,6 +6,13 @@ on:
       - public/video/**
       - classroom.html
       - story.html
+      - index.html
+      - how.html
+      - plan.html
+      - src/gallery.*
+      - src/instrument.js
+      - src/exhibit.js
+      - src/graphics.js
       - src/story.*
       - src/engine.js
       - src/app.js
@@ -29,8 +36,8 @@ jobs:
           base='https://more-ways-in-sheila-tran.vercel.app'
           verify() {
             curl -fsSL --max-time 15 "$base/" -o "$RUNNER_TEMP/home" || return 1
-            if ! grep -q 'href="./story"' "$RUNNER_TEMP/home"; then
-              echo "The homepage has not picked up the case study. Check which main commit Vercel deployed."
+            if ! grep -q 'id="countVisits"' "$RUNNER_TEMP/home"; then
+              echo "The homepage has not picked up the new balance. Check which main commit Vercel deployed."
               return 1
             fi
             for page in 'course?topic=primary' 'course?topic=calculus' plan how classroom story; do

@@ -6,7 +6,11 @@ An independent math product prototype by **Sheila Tran**, high school math teach
 
 [Interactive case study](https://more-ways-in-sheila-tran.vercel.app/story) · [Student lesson](https://more-ways-in-sheila-tran.vercel.app/#try) · [Teacher lab](https://more-ways-in-sheila-tran.vercel.app/classroom) · [Product plan](https://more-ways-in-sheila-tran.vercel.app/plan) · [Interview walkthrough](docs/INTERVIEW.md)
 
-[![Illustrated climbing club group chat asking whether $60 covers four visits](public/video/membership.jpg)](https://more-ways-in-sheila-tran.vercel.app/#cinema)
+[![Two student calculations balance at four visits](docs/screens/desktop.jpg)](https://more-ways-in-sheila-tran.vercel.app/)
+
+Move the visit slider from four to five. The left side becomes $75 and the right becomes $70. The display compares student calculations. The [teacher lab](https://more-ways-in-sheila-tran.vercel.app/classroom) overlays the actual price.
+
+[Mobile preview](docs/screens/mobile.jpg) · [Physics sandbox](https://more-ways-in-sheila-tran.vercel.app/how#sandbox) · [Change a prioritization assumption](https://more-ways-in-sheila-tran.vercel.app/plan#priorities)
 
 ## Try the product in 90 seconds
 

@@ -127,5 +127,18 @@ try {
  assert.equal(await page.locator('.dotPlot .pass').count(),58);
  assert.equal(await page.locator('.dotPlot .absent').count(),10);
  console.log('Verified responsive balance, replay, reduced motion, confidence ranking and cohort visuals');
+ const plain=await browser.newPage({viewport:{width:375,height:800},reducedMotion:'reduce'});
+ await plain.addInitScript(()=>{
+   const get=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(type,...opts){return type==='webgl2'?null:get.call(this,type,...opts)};
+ });
+ await plain.goto(host+'/');
+ await plain.waitForSelector('#lineScale rect');
+ await plain.focus('#countVisits');await plain.keyboard.press('Home');
+ assert.equal(await plain.textContent('#leoCost'),'$0');
+ assert.equal(await plain.textContent('#samCost'),'$20');
+ assert.equal(await plain.locator('#lineScale text').count(),1);
+ await plain.close();
+ console.log('Verified SVG fallback at zero visits with WebGL disabled');
  assert.deepEqual(errors,[]);
 } finally {await browser.close()}
