@@ -39,6 +39,11 @@ export function hero(canvas, calm) {
   };
   columns.slice(0, 2).forEach((c, i) => fill(c, towers[i].blocks));
 
+  // The learner towers are already present when switching from the scale.
+  for(const c of columns.slice(0,2)){
+    c.start=-2;
+    for(const b of c.blocks){b.y=b.floor;b.speed=0;b.landed=true}
+  }
   const kinds = [['+', 'coral'], ['n', 'visit'], ['=', 'mint'], ['20', 'join'], ['×', 'coral'], ['4', 'visit'], ['?', 'pale'], ['15', 'visit'], ['60', 'mint']];
   const loose = Array.from({ length: innerWidth < 860 ? 7 : 12 }, (_, i) => {
     const [text, kind] = kinds[i % kinds.length], w = text.length > 1 ? .82 : .62, h = .6;
@@ -50,8 +55,8 @@ export function hero(canvas, calm) {
 
   const hand = new CANNON.Body({ mass: 0, type: CANNON.Body.KINEMATIC, shape: new CANNON.Sphere(.6) }); hand.position.set(0, -20, 0); world.addBody(hand);
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -1), aim = new THREE.Vector3(0, -20, 0), pointer = new THREE.Vector2(); let sway = 0;
-  if (!calm) canvas.closest('.hero').addEventListener('pointermove', e => {
-    const r = canvas.getBoundingClientRect(); pointer.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  if (!calm) canvas.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect(); if(!r.width||!r.height)return; pointer.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera); ray.ray.intersectPlane(plane, aim); for (const i of loose) i.body.wakeUp();
   }, { passive: true });
 
@@ -87,10 +92,11 @@ export function hero(canvas, calm) {
     for (const { mesh, body } of loose) { mesh.position.copy(body.position); mesh.quaternion.copy(body.quaternion); }
     camera.position.set(Math.sin(sway - .06) * far, 3.5, Math.cos(sway - .06) * far); camera.lookAt(0, 2.45, 0);
     renderer.render(scene, camera);
+    if(third && columns[2].blocks.every(b=>b.landed))canvas.dataset.settled='true';
   });
 
   return function compare() {
-    third = !third; const c = columns[2];
+    delete canvas.dataset.settled;third = !third; const c = columns[2];
     [columns[0].x, columns[1].x, c.x] = third ? [-2.35, 0, 2.35] : [-1.35, 1.35, 9];
     for (const b of c.blocks) { c.group.remove(b.mesh); dispose(b.mesh); }
     c.blocks = []; if (c.sign) { c.group.remove(c.sign); dispose(c.sign); c.sign = null; } c.shown = -1; c.high = undefined;

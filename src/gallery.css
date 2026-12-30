@@ -26,7 +26,19 @@
 .orbit:before,.orbit:after{content:"";position:absolute;inset:-10%;border:1px dashed #bcceff30;border-radius:50%;transform:rotate(24deg)}
 .orbit:after{background:var(--sun);inset:auto;top:7%;left:22%;width:9px;height:9px;box-shadow:0 0 18px var(--sun)}
 .dial{position:relative;margin:0 auto;width:85%;border:1px solid #ffffff36;box-shadow:0 12px 38px #08082047;background:linear-gradient(145deg,#292b57e8,#10112bea);border-radius:21px;padding:5px 24px 13px;font-size:16px}
-.dial .row{justify-content:space-between}
+.hero .dial .row{justify-content:space-between;margin:0}
+@media(max-width:640px){
+ .hero .copy{display:contents}
+ .hero .copy .by{margin:0}
+ .hero .copy .small,.hero .copy .row{order:2;margin:6px 0}
+ .hero .copy h1{margin:0}
+ .hero .copy h1+p{margin:5px 0}
+ .duet{margin-top:6px}
+ #exhibit{padding-block:6px}
+ .duet .toy{min-height:0}
+ .duet .toy canvas{height:280px}
+ .duet .toyline p{font-size:14px}
+}
 .dial button{border:0;background:none;color:var(--sun);padding:0 4px;font-size:14px}
 .dial label{font-weight:600}.dial output{color:white}
 #countVisits{display:block;appearance:none;background:transparent;height:30px;margin:0;cursor:pointer}
