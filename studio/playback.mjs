@@ -116,6 +116,8 @@ try {
  await page.waitForSelector('#balanceReplay',{state:'hidden'});
  await page.setViewportSize({width:390,height:844});
  await page.click('#towers');assert.ok(await page.isVisible('.toy'));
+ await page.waitForFunction(()=>document.documentElement.classList.contains('flat')||document.getElementById('hero3d').dataset.settled==='true');
+ if(await page.isVisible('#hero3d'))assert.match(await page.textContent('#toySay'),/80/);
  await page.click('#weigh');assert.ok(await page.isVisible('#exhibit'));
  await page.goto(route('course')+'?topic=calculus');
  await page.click('#model button');assert.equal(await page.inputValue('#gap'),'0');

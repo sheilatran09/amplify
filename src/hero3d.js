@@ -100,7 +100,7 @@ export function hero(canvas, calm) {
     [columns[0].x, columns[1].x, c.x] = third ? [-2.35, 0, 2.35] : [-1.35, 1.35, 9];
     for (const b of c.blocks) { c.group.remove(b.mesh); dispose(b.mesh); }
     c.blocks = []; if (c.sign) { c.group.remove(c.sign); dispose(c.sign); c.sign = null; } c.shown = -1; c.high = undefined;
-    c.body.position.y = third ? 2.2 : -20; for (const i of loose) i.body.wakeUp();
+    c.body.position.y = third ? 2.2 : -20; for (const i of loose) { i.body.wakeUp(); i.mesh.visible=!third; }
     if (third) { c.group.position.x = calm ? 2.35 : 6; c.start = clock + .35; fill(c, towers[2].blocks); }
     return third;
   };
