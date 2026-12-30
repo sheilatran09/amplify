@@ -10,6 +10,7 @@
 | The browser's own player | Sound, captions, speed and full screen work everywhere | A custom player (version 1) |
 | A balance scale for the 3D tool | Equal cost looks and behaves equal | 3D as decoration in the lesson |
 | Deterministic grading and optional teacher suggestions | Every response can be reviewed in advance | An AI chat tutor |
+| Weigh the student's own answer | It shows that $60 is too light before any words do | A text hint alone |
 | Settings in the link | One setup for a whole class, with no accounts | A setting on each device |
 | Its own product name | It must not pass for an official Amplify product | Using Amplify's name |
 

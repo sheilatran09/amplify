@@ -2,18 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How it was made | More Ways In</title>
 <meta name="description" content="How a teacher directed AI to research, build, narrate, test and review a math lesson prototype.">
-<meta name="theme-color" content="#0c0d22">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffd338'/><path d='M8 21h16M8 12h16' stroke='%2312132b' stroke-width='4' stroke-linecap='round'/></svg>">
+<!--head-->
 </head><body>
-<nav aria-label="Main"><b>More Ways In</b><a href="./">Lesson</a><a href="./plan">Product plan</a><a href="./how" aria-current="page">How it was made</a></nav>
-<main><div class="in"><a href="./story">Explore the interactive case study →</a></div>
-<header class="band deep"><p class="in kicker">Inside the studio &nbsp; / &nbsp; Design and engineering</p><div class="in two"><div><h1 style="font-size:clamp(34px,4.4vw,60px)">From a student’s answer to a one-minute film</h1></div>
-<div><p style="font-size:18.5px">I used Claude to build the first prototype and ChatGPT to extend the lesson and test how it counts retries. I chose the problem, judged each version and sent it back when it wasn't good enough.</p>
-<p style="font-size:18.5px">AI helped produce the materials. Math rules match numeric responses to examples. A separate teacher tool uses a small text classifier with fictional explanations. Everything runs locally in the browser.</p></div></div></header>
+<!--nav-->
+<main id="main"><header class="band deep top"><div class="in two"><div><p class="by"><b>Sheila Tran</b> How it was made</p><h1>From a student’s answer to a one-minute film</h1></div>
+<div class="lede"><p>I used Claude to build the first prototype and ChatGPT to extend the lesson and test how it counts retries. I chose the problem, judged each version and sent it back when it wasn't good enough.</p>
+<p>Written rules, not AI, check every student answer. The lesson runs in the browser and sends nothing anywhere.</p></div></div></header>
 <section id="films" class="band"><div class="in">
-<p class="kicker">Film studio · Three worked examples</p>
-<h2>Trace a response through the lesson</h2>
-<p>Choose a response. The same code that runs the lesson will show its interpretation and select a film. A number is a clue about a strategy, never a diagnosis.</p><p id="trace" role="status"></p>
+<h2>See which film each mistake gets</h2>
+<p>Choose a wrong answer. The lesson’s own rules pick the film. A number is a clue to what a student did, not proof.</p><p id="trace" role="status"></p>
 <div class="labgrid theater">
 <div id="filmMenu" role="group" aria-label="Choose an example"></div>
 <div><video controls playsinline preload="none" id="screening" aria-label="Worked example"></video>
@@ -21,52 +18,48 @@
 <p class="small" id="screenStatus" role="status"></p>
 <details id="words"><summary>Read the transcript</summary><div id="captions"></div></details>
 </div></div>
-<div class="row"><a class="btn alt" href="./#predict">Test the 3D scale →</a><a href="./plan">Read the product plan →</a></div>
 </div></section>
-<section class="band deep"><div class="in"><h2>How the animation works</h2>
-<div class="two"><div><h3>Direct the film</h3><p>A script pairs what students read with what the voice should say. Kokoro produces narration. Python uses the timing to render the worked example and align the captions. The original three Algebra films used Whisper to check the voice against the script.</p><a href="https://github.com/sheilatran09/amplify/tree/main/studio">Inspect the film studio →</a></div>
-<div><h3>Let the learner direct the scene</h3><p>Three.js draws the scale as the student changes the visit count. Each block represents a charge. The beam responds to the difference between the two totals. The opening balance compares Leo’s and Sam’s calculations. In the sandbox below, Cannon simulates gravity and collisions.</p><a href="./#predict">Change the starting fee →</a></div></div></div></section>
 
-<section class="band sandbox" id="sandbox"><div class="in two"><div><p class="kicker">Motion studio &nbsp; / &nbsp; Rigid bodies</p><h2>Drop the algebra blocks.</h2><p>Move the pointer through the stack and watch collisions ripple through it. These blocks demonstrate physics. In the lesson, the calculation controls the scale so equal costs stay level.</p><button id="drop" class="btn">Run the simulation</button><p class="small" role="status" id="physicsNote"></p></div>
-<div class="rig"><canvas id="blocks" aria-label="Interactive falling math blocks"></canvas><div aria-hidden="true" class="symbols"><b>15n</b><b>+</b><b>20</b><b>=</b><b>80</b></div></div></div></section>
-<section class="band"><div class="in"><p class="kicker">Production studio · One lesson format</p><h2>From four scenes to a playable lesson</h2><div class="cards">
-<div class="glow"><h3>Ages 5–7 · Make ten</h3><p>Move two of five green stars. Keep all thirteen visible while the grouping changes.</p><a href="./course?topic=primary#watch">Watch the grouping →</a></div>
-<div class="glow"><h3>Algebra 1 · Fixed costs</h3><p>Enter 60. Add the missing membership card, then view the same amount as a table and an equation.</p><a href="./#try">Rebuild the total →</a></div>
-<div class="glow"><h3>Ages 16–18 · A limit</h3><p>Change the time gap. The same formula drives the secant in the film and the graph in practice.</p><a href="./course?topic=calculus#watch">Follow the slope →</a></div></div>
-<section id="board" class="questionBox" style="margin-top:24px">
-<div class="row"><h3>Scrub the storyboard</h3><select aria-label="Storyboard lesson" id="boardTopic"><option value="primary">Make ten</option><option value="calculus">Calculus</option></select></div>
+
+<section class="band deep"><div class="in"><h2>Drag through a storyboard</h2><p>Each film starts as four scenes: set it up, show the likely mistake, change one thing, connect it to the math.</p><section id="board" class="questionBox" >
+<div class="row between"><h3>One storyboard, drawn by the same code as the lesson</h3><select aria-label="Storyboard lesson" id="boardTopic"><option value="calculus">Calculus</option><option value="primary">Make ten</option></select></div>
 <div class="two" style="align-items:center"><div><svg id="boardFrame" style="width:100%" role="img" viewBox="0 0 600 350"></svg>
 <input id="boardScrub" aria-label="Scene progress" type="range" min="0" max="400" value="240" style="width:100%;accent-color:var(--sun)"></div>
-<div><p id="boardPhase" class="kicker"></p><h3 id="boardMath"></h3><p id="boardCap"></p><small>Read-aloud script</small><p id="boardLine"></p>
-<div class="row"><button class="btn alt" id="boardNext">Next scene</button><a id="boardResult" href="./course?topic=primary#watch">See the film →</a></div></div></div>
-<details><summary>Estimate review and production labor</summary><p>Illustrative assumptions only. Include writing, math review and accessibility checks in hours per film. Excludes compute, licensing and overhead.</p><div class="row">
+<div><p id="boardPhase" class="by"></p><h3 id="boardMath"></h3><p id="boardCap"></p><small>What the narrator says</small><p id="boardLine"></p>
+<div class="row"><button class="btn alt" id="boardNext">Next scene</button><a id="boardResult" href="./course?topic=calculus#watch">See the film</a></div></div></div>
+<details><summary>Estimate the people time for more films</summary><p>My guesses, to change as you like. Hours cover writing, math review and accessibility checks. Software and overhead are not included.</p><div class="row">
 <label>Hours per film <input type="number" id="hours" value="6" min="0" max="1000"></label>
 <label>Hourly cost ($) <input type="number" id="hourly" value="75" min="0" max="10000"></label>
 <label>Films <input type="number" id="quantity" min="1" max="500" value="10"></label>
 <output id="estimate"></output></div></details></section>
-<p style="margin-top:24px">Pip waits for children to point to the empty spaces before the stars jump. The race pauses at three seconds so older students can challenge a teammate’s estimate. Python draws each frame with Cairo and times the action to Kokoro narration. FFmpeg combines the animation, voice and sound effects. The four-step diagrams offer a separate read-aloud option. For the <a href="./#cinema">24-second gym film</a>, an animated group chat opens on a climbing wall, followed by 384 frames rendered in Blender. Four blue cards make the recurring cost visible. The camera pulls back to reveal one gold membership card. A learner can pause to predict the missing charge.</p><p>The teacher lab compares short explanations against <span id="sampleCount"></span> authored examples using a local text classifier. Teachers can reject the suggestion. No classroom accuracy has been established.</p><p>One regression test starts with “I multiplied $15 by 4 then I added $20.” Matching the first step alone suggested a missing fee. The Algebra 1 model now asks for clarification when it detects both operations. This narrow rule can still miss paraphrases.</p><a href="./classroom#coach">Challenge the suggestion →</a></div></section>
+<div class="two gapTop"><div><h3>The films</h3><p>A script pairs what students read with what the voice says. The narration sets the timing, and the pictures and captions follow it. The gym cards are a 3D scene made in Blender.</p></div><div><h3>The scale</h3><p>Every block is a charge, and the beam tips by the difference between the two costs. It can only rest level when both sides cost the same.</p></div></div>
+<details><summary>Tools</summary><p>Claude and ChatGPT Codex for code and drafts. Kokoro for the computer voice. Blender, Python and FFmpeg for the films. Three.js and cannon-es for 3D in the browser. A word-matching tool (TF-IDF, <span id="sampleCount"></span> sample phrases) in the teacher lab. GitHub for tests and Vercel for hosting.</p></details></div></section>
+
+<section class="band sandbox" id="sandbox"><div class="in two"><div><p class="kicker">Motion studio &nbsp; / &nbsp; Rigid bodies</p><h2>Drop the algebra blocks.</h2><p>Move the pointer through the stack and watch collisions ripple through it. These blocks demonstrate physics. In the lesson, the calculation controls the scale so equal costs stay level.</p><button id="drop" class="btn">Run the simulation</button><p class="small" role="status" id="physicsNote"></p></div>
+<div class="rig"><canvas id="blocks" aria-label="Interactive falling math blocks"></canvas><div aria-hidden="true" class="symbols"><b>15n</b><b>+</b><b>20</b><b>=</b><b>80</b></div></div></div></section>
 <section class="band"><div class="in"><h2>Seven steps, each with a check</h2><ol class="flow">
 <li class="rise"><h3>Frame the problem</h3><p>I described what I saw as a teacher: students with gaps can't name what they are missing. <b>Check:</b> claims about my experience match what I actually did.</p></li>
 <li class="rise"><h3>Research</h3><p>AI read public pages from Amplify and its competitors. <b>Check:</b> every claim links to its source, and gaps are worded as "I did not see".</p></li>
-<li class="rise"><h3>Write the lesson rules</h3><p>Questions, mistakes and hints live in one file, apart from the design. <b>Check:</b> automated tests prove every answer in every version.</p></li>
-<li class="rise"><h3>Make the films</h3><p>The original Algebra scripts coordinate animation, narration and captions. <b>Check</b> each new cut for timing, mathematical accuracy and playback.</p></li>
+<li class="rise"><h3>Write the lesson rules</h3><p>Questions, mistakes and hints live in one file, apart from the design. <b>Check:</b> automated tests check the answer to every question in both versions.</p></li>
+<li class="rise"><h3>Make the films</h3><p>One script drives the pictures, voice and captions. <b>Check:</b> the math, the timing and playback on the live site.</p></li>
 <li class="rise"><h3>Build the experience</h3><p>The scale is a physics simulation driven by cost. <b>Check:</b> a test proves it rests level only when the two sides are equal.</p></li>
-<li class="rise"><h3>Review from four sides</h3><p>Four separate AI reviewers read the work without helping to build it: a math teacher, a hiring product leader, an accessibility tester, and a struggling student with a busy teacher. <b>Check:</b> findings are confirmed before anything changes.</p></li>
+<li class="rise"><h3>Review from four sides</h3><p>Separate AI reviewers read each version without helping to build it. They look at the math, the design, accessibility, and how a stuck student or a busy teacher would find it. <b>Check:</b> findings are confirmed before anything changes.</p></li>
 <li class="rise"><h3>Release</h3><p>Every change goes through GitHub. <b>Check:</b> tests run before each deployment, and a failure stops it.</p></li></ol></div></section>
 
 <section class="band deep"><div class="in"><h2>What the checks caught</h2><div class="cards">
-<div class="glow tilt rise"><h3>A wrong answer marked right</h3><p>In one question, both gyms cost the same, so using the wrong gym still scored. The numbers changed and a test now guards it.</p></div>
-<div class="glow tilt rise"><h3>A measure that rewarded copying</h3><p>Typing the film's answer counted as recovery. Now only new numbers count.</p></div>
-<div class="glow tilt rise"><h3>A voice that said "Jim"</h3><p>The narrator read "Gym A" as one blurred word. Speech recognition caught it, and the films were recorded again.</p></div>
-<div class="glow tilt rise"><h3>A scale that looked uneven</h3><p>The camera angle made equal sides look tilted. In a lesson about balance, that teaches the wrong thing.</p></div>
-<div class="glow tilt rise"><h3>A player that failed</h3><p>The first version had unreliable playback and a poor computer voice. It was replaced with real films in the browser's own player.</p></div>
-<div class="glow tilt rise"><h3>Clicks that misfired</h3><p>A double-click on "Next" opened a film by accident, and a failed 3D download left a blank space. Testing found ten such bugs, and all ten were fixed.</p></div>
+<div class="glow rise"><h3>A wrong answer marked right</h3><p>In one question, both gyms cost the same, so using the wrong gym still scored. The numbers changed and a test now guards it.</p></div>
+<div class="glow rise"><h3>A measure that rewarded copying</h3><p>Typing the film's answer counted as recovery. Now only new numbers count.</p></div>
+<div class="glow rise"><h3>A voice that said "Jim"</h3><p>The narrator read "Gym A" as one blurred word. Speech recognition caught it, and the films were recorded again.</p></div>
+<div class="glow rise"><h3>A scale that looked uneven</h3><p>The camera angle made equal sides look tilted. In a lesson about balance, that teaches the wrong thing.</p></div>
+<div class="glow rise"><h3>A player that failed</h3><p>The first version had unreliable playback and a poor computer voice. It was replaced with real films in the browser's own player.</p></div>
+<div class="glow rise"><h3>One wrong answer, two causes</h3><p>Every $60 was treated as a missing fee. A student who used the other gym's price got the wrong hint. Now the lesson asks first.</p></div>
+<div class="glow rise"><h3>Clicks that misfired</h3><p>A double-click on "Next" opened a film by accident, and a failed 3D download left a blank space. Testing found ten such bugs, and all ten were fixed.</p></div>
 </div></div></section>
 
 <section class="band"><div class="in two"><div><h2>What AI did not decide</h2><ul><li>Which problem was worth solving</li><li>That help must include a full worked solution</li><li>That the first version was not good enough</li><li>What I will claim about my own experience</li></ul></div>
 <div><h2>What still needs people</h2><ul><li>Real students and teachers. The AI "student" is a guess, not evidence</li><li>A fluent math teacher to review the Spanish captions, which are a draft</li><li>A full accessibility audit</li><li>Privacy and district review before any pilot</li></ul></div></div></section>
 
-<section class="band deep"><div class="in"><h2>How this would scale to a course</h2><p>A new film starts as a script of about 12 lines. The same tools then produce narration, animation timing, captions and chapters. Expert time goes where it matters: choosing the mistake, writing the explanation and approving the math.</p><p><a href="https://github.com/sheilatran09/amplify">See the code, tests and documents on GitHub</a>.</p></div></section>
+<section class="band deep"><div class="in"><h2>What a whole course would take</h2><p>A new film starts as a script of about 12 lines. The same tools then produce narration, animation timing, captions and chapters. Expert time goes where it matters: choosing the mistake, writing the explanation and approving the math.</p><p><a href="https://github.com/sheilatran09/amplify">See the code, tests and documents on GitHub</a>.</p></div></section>
 </main>
-<footer><div class="in small">More Ways In is a concept by Sheila Tran, high school math teacher. Independent work, not affiliated with or endorsed by Amplify.</div></footer>
+<!--footer-->
 <script type="module" src="/src/page.js"></script><script type="module" src="/src/studio.js"></script></body></html>

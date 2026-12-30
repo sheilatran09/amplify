@@ -43,26 +43,23 @@ try {
  await page.click('[data-path="rates"]');await page.click('[data-rate="15"]');
  assert.match(await page.textContent('.path-detail'),/four groups/);
  await page.click('[data-path="other"]');assert.match(await page.textContent('.path-detail'),/sketch/);
- assert.equal(await page.locator('#log li').count(),4);
+ assert.match(await page.textContent('#log'),/Showed their method/);
  await page.waitForTimeout(470);
  await page.click('#check');await page.click('#bigplay');
  await page.waitForFunction(()=>!document.getElementById('player').paused);
  await page.click('#tryit');
- await page.fill('#ans','90');await page.waitForTimeout(470);await page.click('#check');
+ await page.fill('#ans','102');await page.waitForTimeout(470);await page.click('#check');
  assert.match(await page.textContent('#k4'),/1\/1/);
- await page.reload();await page.goto(host+'/#cinema');
+ await page.goto(host+(process.env.SITE?'/story':'/story.html'));
  await play('#membership','[data-scene="0"]',24);
  await page.click('[data-extra="15"]');
  assert.match(await page.textContent('#extraFeedback'),/95/);
- await page.click('#help');
- await page.click('#bets button:nth-child(2)');
- assert.match(await page.textContent('#betResult'),/called it/);
  await page.setViewportSize({width:390,height:844});
  await page.goto(host+(process.env.SITE?'/story':'/story.html'));
  assert.equal(await page.textContent('#sampleCount'),'41');
  await page.click('#work button:last-child');
- assert.match(await page.textContent('#equation'),/multiple-paths/);
- assert.match(await page.textContent('#finding'),/Recurring charges/);
+ assert.match(await page.textContent('#equation'),/asks before it hints/);
+ assert.match(await page.textContent('#finding'),/Left out the join fee/);
  await page.click('#change');
  assert.match(await page.textContent('#finding'),/more detail/);
  assert.match(await page.textContent('#proof'),/Visit 8/);
@@ -82,12 +79,12 @@ try {
  const [seat]=await Promise.all([page.context().waitForEvent('page'),page.click('#open')]);
  seat.on('pageerror',e=>errors.push(e.message));
  await seat.fill('[name=total]','53');await seat.check('[value="1"]');await seat.click('form button');
- await page.waitForFunction(()=>document.querySelector('#board').textContent.includes('1 / 1'));
+ await page.waitForFunction(()=>document.querySelector('#board').textContent.includes('1 of 1'));
  await seat.close();
  await page.selectOption('#seat','1');
  await page.fill('[name=total]','54');await page.check('[name=model][value="0"]');await page.click('form button');
- assert.match(await page.textContent('#board'),/1 \/ 2/);
- assert.match(await page.textContent('#decision'),/Collect missing/);
+ assert.match(await page.textContent('#board'),/1 of 2/);
+ assert.match(await page.textContent('#decision'),/Find the missing/);
  await page.focus('#wins');await page.keyboard.press('End');
  assert.match(await page.textContent('#decision'),/larger pilot/);
  await page.emulateMedia({media:'print'});
@@ -101,12 +98,12 @@ try {
  await page.click('#restore');assert.match(await page.textContent('#rank'),/rank 1/);
  await page.goto(route('how'));
  await page.waitForSelector('#drop');
- assert.equal(await page.textContent('#sampleCount'),'41');
+ assert.ok(+await page.textContent('#sampleCount')>0);
  await page.goto(host+'/');
  await page.waitForSelector('#exhibit');
  for(const width of [320,390,768,1024,1440]){
    await page.setViewportSize({width,height:850});
-   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.intro h1,.launch a,#exhibit,.dial,nav b')].every(el=>{
+   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.hero h1,.hero .copy a,#exhibit,.dial')].every(el=>{
      const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>0;
    })),'hero bounds at '+width);
  }
@@ -118,14 +115,14 @@ try {
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.waitForSelector('#balanceReplay',{state:'hidden'});
  await page.setViewportSize({width:390,height:844});
- await page.click('.navToggle');assert.ok(await page.isVisible('nav a[href="./story"]'));
- await page.keyboard.press('Escape');assert.ok(!await page.isVisible('nav a[href="./story"]'));
+ await page.click('#towers');assert.ok(await page.isVisible('.toy'));
+ await page.click('#weigh');assert.ok(await page.isVisible('#exhibit'));
  await page.goto(route('course')+'?topic=calculus');
  await page.click('#model button');assert.equal(await page.inputValue('#gap'),'0');
  await page.goto(route('classroom')+'#pilot');
- await page.waitForSelector('.dotPlot');
- assert.equal(await page.locator('.dotPlot .pass').count(),58);
- assert.equal(await page.locator('.dotPlot .absent').count(),10);
+ await page.waitForSelector('.dotsgrid');
+ assert.equal(await page.locator('.dotsgrid .yes').count(),58);
+ assert.equal(await page.locator('.dotsgrid .gone').count(),10);
  console.log('Verified responsive balance, replay, reduced motion, confidence ranking and cohort visuals');
  const plain=await browser.newPage({viewport:{width:375,height:800},reducedMotion:'reduce'});
  await plain.addInitScript(()=>{

@@ -1,7 +1,7 @@
 {
  "start": {
   "title": "Join once, pay every visit",
-  "length": 54.627,
+  "length": 57.292,
   "chapters": [
    {
     "name": "What you need to know",
@@ -31,7 +31,7 @@
    "That covers the visits. We still need the join fee.",
    "20 plus 60 is 80. Four visits cost $80.",
    "Check by counting up: 20, 35, 50, 65, 80. It matches.",
-   "If you got 60, you left out the join fee. If you got 140, you paid it 4 times.",
+   "If you got 60, check two things: the join fee, and Gym A's visit price. If you got 140, you paid the fee 4 times.",
    "Now try one with new numbers."
   ]
  },

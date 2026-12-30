@@ -1,6 +1,6 @@
 import '@fontsource-variable/lexend';
 import './style.css';
-import './gallery.js';
+import './gallery.css';
 import {motion} from './graphics.js';
 import { reveal } from './motion.js';
 reveal();
@@ -48,7 +48,7 @@ if(drop){
   if(replay){replay();return}
   drop.disabled=true;note.textContent='Preparing the 3D scene…';
   try{
-   const {hero}=await import('./hero3d.js');
+   const {hero}=await import('./sandbox.js');
    replay=hero(document.getElementById('blocks'));
    document.querySelector('.rig').classList.add('running');
    note.textContent='Reduced motion displays the settled stack.';

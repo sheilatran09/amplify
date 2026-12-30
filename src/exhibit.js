@@ -21,7 +21,7 @@ export function mountExhibit(webgl){
     let top=y-7;
     for(const val of [...(side?[plans[1].fee]:[]),...Array(n).fill(plans[side].rate)]){
       const h=val*1.95;top-=h;
-      svg+='<rect x="'+(x-76)+'" y="'+top+'" width="152" height="'+(h-2)+'" rx="6" fill="'+(val===20?'#ffdb54':side?'#ff9986':'#6aeacf')+'"/><text x="'+x+'" y="'+(top+h*.71)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#111832">$'+val+'</text>';
+      svg+='<rect x="'+(x-76)+'" y="'+top+'" width="152" height="'+(h-2)+'" rx="6" fill="'+(val===20?'#ffdb54':side?'#cbaaff':'#8fd3ff')+'"/><text x="'+x+'" y="'+(top+h*.71)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#111832">$'+val+'</text>';
     }
   }
   $('lineScale').innerHTML=svg;

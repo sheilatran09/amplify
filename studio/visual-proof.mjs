@@ -12,6 +12,8 @@ try{
  await pg.screenshot({path:'proof/desktop.jpg',quality:84});
  await pg.setViewportSize({width:390,height:900});await pg.waitForTimeout(900);
  await pg.screenshot({path:'proof/mobile.jpg',quality:80});
+ await pg.click('#towers');await pg.waitForTimeout(2500);
+ await pg.screenshot({path:'proof/check.jpg',quality:80});
  await pg.setViewportSize({width:1100,height:810});
  await pg.goto('http://127.0.0.1:4173/how.html#sandbox');
  await pg.click('#drop');await pg.waitForSelector('.running',{timeout:20000});await pg.waitForTimeout(3000);

@@ -4,10 +4,10 @@ Vite builds six entry points. The application has no backend or database. Vercel
 
 | URL | Responsibility |
 | --- | --- |
-| / | Algebra, film selection and session counters |
+| / | The Algebra 1 lesson, its teacher view and the 3D scale |
 | /course | Addition and calculus, selected by topic |
 | /classroom | Teacher rehearsal, first-response board, printable slip and simulated pilot |
-| /story | Interactive walkthrough using the same lesson rules and language model |
+| /story | Case study, with the 24-second film, using the same rules as the lesson |
 | /how | Film studio, storyboard and production choices |
 | /plan | Proposed scope, roadmap, experiment and prioritization |
 
@@ -25,21 +25,15 @@ Vite builds six entry points. The application has no backend or database. Vercel
 | `src/physics.js` | Beam and falling-block motion. No page code |
 | `src/app.js` | The lesson page |
 | `src/scale3d.js` | The 3D balance scale (three.js) |
-| `src/hero3d.js` | On-demand physics sandbox on /how (Three.js and cannon-es) |
-| `src/exhibit.js` and `src/instrument.js` | Student comparison, SVG fallback and spring-driven Three.js mechanism |
-| `src/graphics.js` | Proportional cost strips, individual outcome marks and short feedback animations |
+| `src/hero3d.js` | The two $60 towers at the top of the home page (three.js and cannon-es) |
 | `src/blocks.js` | Shared block, light and stage setup |
 | `src/films.json` | Film titles, chapters and transcript, made by the studio |
 | `studio/` | Script, narration, 3D animation and listen check |
 
-## Where the motion comes from
-
-The opening balance uses the two fictional strategies in `src/evidence.js`. At four visits Leo has four $15 blocks. Sam has one $20 fee and four $10 blocks. Each block’s height encodes its value. The beam tilts toward the higher cost. Drag the slider back to zero to isolate the starting fee. Totals and formulas update from the same input on devices with and without WebGL.
-
-The Three.js version uses an orthographic camera, environmental reflections, rim lights and beveled geometry. It redraws while settling, resizing or responding to the pointer. The SVG version stays available if the GPU context is lost. The independent physics sandbox uses rigid-body collisions. Lesson scoring never depends on a physics simulation.
-
 ## Choices that matter
-- **The scale cannot lie.** Its angle is a damped spring pushed by the cost difference. Zero difference means level. A test proves it.
+- **One shell.** `vite.config.js` writes the same head, menu and footer into all six pages.
+- **Color has one meaning.** Yellow is a fee, blue is a visit, green is right, coral is wrong. The two gyms, and the two students, have their own colors and line styles.
+- **The scale cannot lie.** Its angle is a damped spring pushed by the cost difference. Zero difference means level. A test checks it.
 - **3D is optional.** Text loads first. Without WebGL, the lesson uses the table and graph.
 - **3D sleeps off screen.** Each scene stops drawing when it is out of view or the tab is hidden.
 - **Reduced motion is respected.** Scenes settle at once and nothing animates in.

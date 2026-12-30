@@ -14,23 +14,6 @@ export function receipt(host,p){
  });
  host.querySelector('strong').after(strip);
 }
-export function cohort(host,wins,missing){
- let panel=host.querySelector('.outcomes');
- if(!panel){
-  panel=document.createElement('div');panel.className='outcomes';
-  panel.innerHTML='<div class="dotPlot" aria-hidden="true">'+'<i></i>'.repeat(100)+'</div><div class="plotKey"></div>';
-  host.append(panel);
- }
- const key=panel.lastChild;
- key.innerHTML='<span>'+wins+' recovered</span><span>'+(100-wins-missing)+' did not recover</span><span>'+missing+' missing</span>';
- [...panel.firstChild.children].forEach((cell,i)=>{
-  const group=i<wins?'pass':i>=100-missing?'absent':'miss';
-  if(cell.className!==group){
-   cell.className=group;
-   motion(cell,[{transform:'scale(.38)'},{transform:'scale(1)'}],{duration:280,delay:3*i,easing:'ease-out'});
-  }
- });
-}
 export function celebrate(host){
  if(prefers.matches)return;
  const box=document.createElement('div');box.className='stardust';box.setAttribute('aria-hidden','true');host.append(box);

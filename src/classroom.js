@@ -1,8 +1,8 @@
 import '@fontsource-variable/lexend';
 import './style.css';
-import './gallery.js';
-import {cohort,motion} from './graphics.js';
 import './classroom.css';
+import {cohort} from './cohort.js';
+import {calm} from './motion.js';
 import {classify,corpusSize} from './reasoning.js';
 import {plans,at,tickets,expressions,record,summary,decide} from './evidence.js';
 const $=id=>document.getElementById(id);
@@ -19,44 +19,46 @@ function form(node,seat,submit){
  };
 }
 function learner(){
- document.querySelector('nav').remove();$('teacher').remove();
+ for(const el of document.querySelectorAll('nav,footer,.skip'))el.remove();
  document.title='Exit ticket';
  const seat=Number(session[1]),link=new BroadcastChannel(session[2]);
- $('lab').innerHTML='<section><p class="tag">Seat '+(seat+1)+' · Practice</p><article id="student"></article></section>';
+ $('lab').innerHTML='<section><h1 class="tag">Exit ticket, student '+(seat+1)+'</h1><article id="student"></article></section>';
  let timer;
  link.onmessage=({data})=>{
   if(data?.seat!==seat||data.type!=='received')return;
-  clearTimeout(timer);$('student').textContent='This seat has submitted. Return to the teacher tab.';
+  clearTimeout(timer);$('student').innerHTML='<p role="status" tabindex="-1">Submitted. You can close this tab.</p>';$('student').firstChild.focus();
  };
  form($('student'),seat,r=>{
   link.postMessage(r);clearTimeout(timer);
   $('student').querySelector('[role=status]').textContent='Sending…';
-  timer=setTimeout(()=>{const el=$('student').querySelector('[role=status]');if(el)el.textContent='No confirmation. Open a new seat from the active teacher tab.'},2500);
+  timer=setTimeout(()=>{const el=$('student').querySelector('[role=status]');if(el)el.textContent='The teacher page did not answer. Open a new ticket from there.'},2500);
  });
 }
+let shownVisits=4,tween=0;
 function graph(){
- const n=Number($('visits').value),truth=$('truth').checked,values=at(n);
+ const to=Number($('visits').value),from=shownVisits,t0=performance.now();cancelAnimationFrame(tween);
+ const move=time=>{const u=calm||from===to?1:Math.min(1,Math.max(0,time-t0)/380);shownVisits=from+(to-from)*(1-(1-u)**3);plot(shownVisits,to);if(u<1)tween=requestAnimationFrame(move)};
+ move(t0);
+}
+function plot(now,n){
+ const truth=$('truth').checked,values=at(n),live=at(now);
  const x=v=>48+52*v,y=d=>209-1.32*d;
  const line=(a,b,c,d,color,w=1,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
  const label=(u,v,s)=>'<text x="'+u+'" y="'+v+'" fill="#c4cbec" font-size="14">'+s+'</text>';
  let svg='';
  for(let j=0;j<= 4;j++)svg+=line(48,y(j*30),464,y(j*30),'#394064')+label(2,y(j*30)+4,'$'+j*30)+label(x(j*2)-5,232,j*2);
- svg+=line(x(n),16,x(n),210,'#ffffff88',2,'3 4');
+ svg+=line(x(now),16,x(now),210,'#ffffff55',2,'3 4');
+ const gap=Math.abs(live[0]-live[1]),left=now>5;
+ if(gap>4)svg+=line(x(now)+(left?-13:13),y(live[0]),x(now)+(left?-13:13),y(live[1]),'var(--sun)',3)+'<text x="'+(x(now)+(left?-22:now<2?8:22))+'" y="'+(now<2?y(Math.max(live[0],live[1]))-34:y((live[0]+live[1])/2)+5)+'" fill="var(--sun)" font-size="15" font-weight="650" text-anchor="'+(left?'end':'start')+'">$'+Math.round(gap)+' apart</text>';
  $('values').replaceChildren();
  plans.slice(0,truth?3:2).forEach((p,i)=>{
-  const color=['#66efcc','#ff9986','#ffda60'][i];
+  const color=['var(--a)','var(--b)','var(--sun)'][i];
   svg+=line(x(0),y(p.fee),x(8),y(at(8)[i]),color,4,['','9 4','3 4'][i]);
-  svg+='<circle cx="'+x(n)+'" cy="'+y(values[i])+'" r="'+(10-3*i)+'" fill="'+color+'"/>';
+  svg+='<circle cx="'+x(now)+'" cy="'+y(live[i])+'" r="'+(10-3*i)+'" fill="'+color+'"/>';
   const box=document.createElement('b');box.style.color=color;box.textContent=p.name+' $'+values[i];$('values').append(box);
  });
- const prior=[...$('plot').querySelectorAll('circle')].map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]);
- $('plot').innerHTML=svg;
- $('plot').querySelectorAll('circle').forEach((c,i)=>{
-  const [u,v]=prior[i]||[x(0),y(plans[i].fee)];
-  motion(c,[{transform:'translate('+(u-x(n))+'px,'+(v-y(values[i]))+'px)'},{transform:'none'}],{duration:prior.length?180:540,easing:'ease-out'});
- });
- $('num').textContent=n;
- $('insight').textContent=n===4?'Their totals agree here. Try zero visits to reveal the starting fee.':n===0?'Leo starts at zero. Sam starts at $20. Compare what changes after one visit.':'Each extra visit adds $15 for Leo and $10 for Sam. Their totals are $'+Math.abs(values[0]-values[1])+' apart.';
+ $('plot').innerHTML=svg;$('num').textContent=n;
+ $('insight').textContent=n===4?'At 4 visits both pay $60. Move the slider to tell them apart.':n===0?'Before any visit, Leo pays nothing and Sam pays $20. Leo left out the join fee.':'Each visit adds $15 for Leo and $10 for Sam.';
 }
 function coach(){
  $('sampleCount').textContent=corpusSize;
@@ -71,7 +73,7 @@ function coach(){
  function show(i){
   active=i;const m=classify('algebra',samples[i]);
   $('quote').textContent='“'+samples[i]+'”';$('label').textContent=m.label;$('why').textContent=m.evidence;
-  $('suggest').textContent=m.prompt;$('reply').textContent='Select a question for a scripted reply.';
+  $('suggest').textContent=m.prompt;$('reply').textContent='Choose a question to read a sample reply.';
   for(const b of $('cases').children)b.setAttribute('aria-pressed',String(+b.dataset.case===i));
   for(const b of $('probes').children)b.removeAttribute('aria-pressed');
  }
@@ -86,26 +88,26 @@ function coach(){
 function classroom(){
  const book=new Map(),seats=6;
  let link,channel;
- for(let i=0;i<seats;i++)$('seat').add(new Option('Seat '+(i+1),i));
+ for(let i=0;i<seats;i++)$('seat').add(new Option('Student '+(i+1),i));
  function draw(){
   const {both,total,pending}=summary(book,seats);
-  $('board').innerHTML='<strong>'+both+' / '+total+'</strong><p>Correct total and expression among submissions · '+pending+' seats pending</p>';
+  $('board').innerHTML='<strong>'+(total?both+' of '+total:'No responses yet')+'</strong><p>'+(total?'have the right total and a matching expression. '+pending+' still to answer.':'Submit an answer to see it here.')+'</p>';
   for(const [id,r] of book){
     const row=document.createElement('p');
-    row.className='result';row.textContent='Seat '+(id+1)+'  ·  $'+r.total+'  ·  '+expressions(tickets[id%2])[r.model]+' — '+r.next+'.';
+    row.className='result';row.textContent='Student '+(id+1)+': $'+r.total+', '+expressions(tickets[id%2])[r.model]+'. '+r.next+'.';
     $('board').append(row);
   }
-  if(!total)$('board').insertAdjacentHTML('beforeend','<p>Awaiting the first response. Try a correct total paired with an expression that leaves out the entry fee.</p>');
+  if(!total)$('board').insertAdjacentHTML('beforeend','<p>Try the right total with an expression that leaves out the entry fee. A correct number can hide a wrong method.</p>');
  }
  function select(){
   const n=Number($('seat').value);
   $('open').disabled=!link||book.has(n);
-  if(book.has(n))$('inline').textContent='Seat '+(n+1)+' submitted. Select a different seat to try again.';
+  if(book.has(n))$('inline').innerHTML='<p tabindex="-1">Student '+(n+1)+' has submitted. Choose another student to try again.</p>';
   else form($('inline'),n,receive);
  }
  function receive(data){
   if(record(book,data)){
-    draw();if(Number($('seat').value)===data.seat)select();
+    draw();if(Number($('seat').value)===data.seat){const typing=$('inline').contains(document.activeElement);select();if(typing)$('inline').firstChild.focus()}
   }
   if(book.has(data?.seat))link?.postMessage({type:'received',seat:data.seat});
  }
@@ -124,16 +126,14 @@ function classroom(){
 function pilot(){
  const [wins,missing,quiz,time]=['wins','missing','quiz','time'].map(id=>Number($(id).value));
  const {action,lower,upper,observed}=decide({wins,missing,quiz,time});
- $('winsN').textContent=wins;$('missingN').textContent=missing;$('quizN').textContent=quiz+' pp';$('timeN').textContent=time+' min';
+ $('winsN').textContent=wins;$('missingN').textContent=missing;$('quizN').textContent=(quiz>0?'+':'')+quiz+' points';$('timeN').textContent=time+' min';
  const signed=x=>(x>0?'+':'')+x;
- const plot=$('decision').querySelector('.outcomes');
- $('decision').innerHTML='<span class="tag">Recommendation</span><h3>'+action+'</h3><p>Observed recovery is '+wins+'/'+(100-missing)+' versus 50/100. The difference is '+signed(+observed.toFixed(1))+' percentage points.</p><strong>'+signed(lower)+' to '+signed(upper)+' pp</strong><div class="rail"><i style="left:'+((lower+20)/70*100)+'%;width:'+((upper-lower)/70*100)+'%"></i></div><p>Possible difference if all missing results fail or all succeed. The gold line marks the +10 point target. This range only accounts for missing responses.</p>';
- if(plot)$('decision').append(plot);
- cohort($('decision'),wins,missing);
+ const dots=$('decision').querySelector('.cohort');
+ $('decision').innerHTML='<p class="by">Decision</p><h3>'+action+'</h3><p>Of the film students with results, '+wins+' of '+(100-missing)+' solved it, against 50 of 100 without the film. That looks like '+signed(+observed.toFixed(1))+' points.</p><strong>'+signed(lower)+' to '+signed(upper)+' points</strong><div class="rail"><i style="left:'+((lower+20)/70*100)+'%;width:'+((upper-lower)/70*100)+'%"></i></div><p>The range covers every missing student getting it wrong, or every one getting it right. The gold line is the 10-point target. It does not account for chance.</p>';
+ if(dots)$('decision').append(dots);cohort($('decision'),wins,missing);
 }
 if(session)learner();
 else{
- $('lab').append($('teacher').content.cloneNode(true));
  $('visits').oninput=$('truth').onchange=graph;
  for(const b of $('jumps').children)b.onclick=()=>{$('visits').value=b.dataset.n;graph()};
  graph();coach();classroom();pilot();

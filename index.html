@@ -1,132 +1,94 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>More Ways In | Sheila Tran</title>
-<meta name="description" content="A working concept for Amplify Desmos Math: a high school lesson that notices a mistake and teaches it with a short narrated film and a 3D scale. By Sheila Tran.">
-<meta property="og:title" content="More Ways In: a math lesson that notices where you got stuck"><meta property="og:description" content="A working product concept by Sheila Tran, high school math teacher.">
-<meta name="theme-color" content="#0c0d22">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffd338'/><path d='M8 21h16M8 12h16' stroke='%2312132b' stroke-width='4' stroke-linecap='round'/></svg>">
+<meta name="description" content="A working Algebra 1 concept for Amplify Desmos Math by Sheila Tran. It asks how a student got a wrong answer, teaches the missing idea, then checks it with new numbers.">
+<meta property="og:title" content="Two students answer $60. They need different help."><meta property="og:description" content="A working Algebra 1 product concept by Sheila Tran, high school math teacher.">
+<!--head-->
 </head><body>
-<nav aria-label="Main"><b>More Ways In</b><a href="./" aria-current="page">Lesson</a><a href="./classroom">Teacher lab</a><a href="./story">Case study</a><a href="./plan">Product plan</a><a href="./how">How it was made</a></nav>
-<main>
-<header class="launch">
-<div class="launch-inner"><div class="intro">
-<p class="kicker">Sheila Tran &nbsp; / &nbsp; Interactive math lab</p>
-<h1>Same answer.<br><em>Different<br> thinking.<svg viewBox="0 0 330 24" aria-hidden="true"><path d="M5 19Q119 0 322 8Q200 8 104 19" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></em></h1>
-<p>Leo and Sam both got $60. Only Sam included the joining fee. Change the number of visits to see where their thinking splits.</p>
-<div class="row"><a class="btn" href="./classroom">Investigate two $60 answers →</a><a class="btn alt" href="#lessons">Explore lessons</a></div>
-<div class="row shortcuts"><a href="#cinema">▶ Watch the 24s film</a><a href="./story">Case study →</a></div>
-</div>
+<!--nav-->
+<main id="main">
+<header class="hero"><div class="copy">
+<p class="by"><b>Sheila Tran</b> High school math teacher</p>
+<h1>Two students answer <em>$60</em>. They need different help.</h1>
+<p>Move the slider to see where Leo and Sam’s calculations diverge. This working Algebra 1 lesson asks how a student got a wrong answer, teaches the idea they missed, then checks it with new numbers.</p>
+<div class="row"><a class="btn" href="#try">Try the $60 problem</a><a class="btn alt" href="./story">Read the case study</a></div>
+<p class="small">A concept for Amplify Desmos Math. Independent work, not affiliated with or endorsed by Amplify.</p></div>
+<div class="duet"><div class="modes" role="group" aria-label="Comparison mode"><button id="weigh" aria-pressed="true">Change visits</button><button id="towers" aria-pressed="false">Check Gym A</button></div>
 <div id="exhibit" aria-label="Compare two students’ calculations" role="group">
 <div class="readings" aria-live="polite" aria-atomic="true"><div>Leo <b id="leoCost">$60</b><small id="leoRule">4 × $15</small></div><span id="relation">=</span><div>Sam <b id="samCost">$60</b><small id="samRule">$20 + 4 × $10</small></div></div>
 <div class="dome" aria-hidden="true"><div class="orbit"></div><svg id="lineScale" viewBox="0 0 620 350"></svg><canvas id="instrument"></canvas></div>
 <div class="dial"><div class="row"><label for="countVisits"><output id="turns">4</output> <span id="visitWord">visits</span></label><button id="balanceReplay" type="button">↻ Replay</button></div><input type="range" min="0" max="6" value="4" id="countVisits"><div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>
-</div></div>
-<div class="launch-credit">An independent concept for Amplify Desmos Math by Sheila Tran, high school math teacher. No affiliation or endorsement.</div>
-</header>
-<section class="band levels" id="lessons"><div class="in"><p class="kicker">Lesson library · Three levels</p><h2>Where would you like to start?</h2>
-<div class="cards">
-<a href="./course?topic=primary" class="level"><img width="640" height="360" src="./video/primary.jpg" alt="A ten-frame with gold and green stars"><small>Ages 5–7 · Addition</small><h3>Light up Pip’s sky →</h3><p>Help Pip make ten. Tap the stars to move them.</p></a>
-<a href="#try" class="level"><img width="640" height="360" src="./video/membership.jpg" alt="The climbing club makes plans for four Fridays"><small>Ages 14–16 · Algebra 1</small><h3>Which gym costs less? →</h3><p>Plan gym visits with friends. Will $60 cover you?</p></a>
-<a href="./course?topic=calculus" class="level"><img width="640" height="360" src="./video/calculus.jpg" alt="Race car with its speed display missing"><small>Ages 16–18 · Calculus</small><h3>Race day →</h3><p>Your speed display died. Can you recover the reading from track footage?</p></a>
-</div></div></section>
+</div>
+<div class="toy" hidden><canvas id="hero3d" aria-hidden="true"></canvas><div class="towers" aria-hidden="true"><div><b>$60</b><i class="v" style="--v:15">$15</i><i class="v" style="--v:15">$15</i><i class="v" style="--v:15">$15</i><i class="v" style="--v:15">$15</i><span>Leo</span></div><div><b>$60</b><i class="v" style="--v:10">$10</i><i class="v" style="--v:10">$10</i><i class="v" style="--v:10">$10</i><i class="v" style="--v:10">$10</i><i class="f" style="--v:20">$20 join</i><span>Sam</span></div></div>
+<div class="toyline"><p id="toySay" role="status">Four visits to Gym A. Leo multiplied $15 by 4. Sam added $20 and four $10 visits.</p><button type="button" class="btn alt" id="toyGo">Show what Gym A costs</button></div></div></div></header>
 
-<section class="band" id="try"><div class="in"><h2><span class="adult">What does a $60 answer tell us?</span><span class="kid">Which place costs less?</span></h2>
-<p class="adult"><b>Enter 60.</b> Try both calculations to see how the hint changes. Submit 60 again to open the worked example. Or <a href="#predict">predict the next move on the scale</a>.</p><p class="kid">Answer 5 questions. If you get stuck, ask for help.</p>
-<div class="lesson" id="lesson" style="margin-top:28px">
- <section class="film" id="film" hidden aria-label="Lesson film" style="padding:clamp(18px,2.4vw,32px)"><header><div><h3 id="ft"></h3><p id="fq" role="status" class="small" style="margin:4px 0 0"></p></div><button type="button" class="btn alt" id="tryit">Keep trying without it</button></header>
-  <div class="screen"><video id="player" controls playsinline preload="metadata"></video><button type="button" class="btn" id="bigplay">Play the 1-minute film</button></div><div class="chapters" id="chapters" role="group" aria-label="Film chapters"></div>
-  <p id="callIt"></p><div id="bets" class="row"></div><p id="betResult" role="status"></p>
-  <details><summary>Read the transcript</summary><p id="script"></p></details></section>
- <div><div class="dots" id="dots" role="img"></div><div class="prices" id="prices"></div><div id="rebuild"></div>
+<section class="band" id="try"><div class="in"><h1 class="kid">Which gym costs less?</h1><h2 class="adult">Get it wrong on purpose</h2>
+<p class="adult"><b>Enter 60.</b> The lesson asks how you got it and weighs your answer. Enter 60 again and it offers a one-minute film.</p><p class="kid">Answer 5 questions. If you get stuck, ask for help.</p>
+<div class="lesson" id="lesson">
+ <div class="task"><div class="dots" id="dots" role="img"></div><div class="prices" id="prices"></div>
   <form id="form" novalidate><p id="fresh" hidden>Same idea, new numbers</p><label class="ask" id="ask" for="ans"></label><div class="row"><input type="number" id="ans" inputmode="decimal" step="any" autocomplete="off"><button class="btn" id="check">Check</button><button type="button" class="btn" id="next" hidden>Next question</button><button type="button" class="btn alt" id="help">Teach me this</button></div></form>
-  <p id="say" role="status"></p><div id="done" hidden><h3>You solved all 5</h3><p>The last one had new places, new prices and no tools.</p><button type="button" class="btn alt" id="again">Do it again</button> <a class="btn" href="#predict">Try the scale challenge ↓</a></div></div>
- <div class="work"><div id="locked" hidden><h3>This one is without the tools</h3><p>Write a cost for each park. Use paper. The scale comes back when you solve it.</p></div><div id="tools"><div class="pick" id="ways" role="group" aria-label="Choose how to work"><button type="button" data-w="scale">3D scale</button><button type="button" data-w="table">Table</button><button type="button" data-w="graph">Graph</button></div>
+  <p id="say" role="status"></p><div id="rebuild"></div><div id="done" hidden><h3>You solved all 5</h3><p>The last one had new places, new prices and no tools. In one sentence, how do you find where two prices match?</p><button type="button" class="btn alt" id="again">Start over</button></div></div>
+ <div class="work"><div class="hold">
+  <section class="film" id="film" hidden aria-label="Lesson film"><header><div><h3 id="ft"></h3><p id="fq" role="status" class="small"></p></div><button type="button" class="btn alt" id="tryit">Keep trying without it</button></header>
+   <div class="screen"><video id="player" controls playsinline preload="metadata"></video><button type="button" id="bigplay" aria-label="Play the 1-minute film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button></div><div class="chapters" id="chapters" role="group" aria-label="Film chapters"></div>
+   <div id="poll" hidden><p id="callIt"></p><div id="bets" class="row"></div><p id="betResult" role="status"></p></div>
+   <details><summary>Read the transcript</summary><p id="script"></p></details></section>
+  <div id="locked" hidden><h3>This one is without the tools</h3><p>Write a cost for each park. Use paper. The scale comes back when you solve it.</p></div>
+  <div id="tools"><div class="pick" id="ways" role="group" aria-label="Choose how to work"><button type="button" data-w="scale">3D scale</button><button type="button" data-w="table">Table</button><button type="button" data-w="graph">Graph</button></div>
   <div id="scalebox"><canvas id="scale" role="img" aria-label="A balance scale. Each side holds the cost of one place. The line below describes it."></canvas></div><div id="stage" hidden></div>
-  <div class="visits"><label for="n">Visits <output id="nl" for="n" aria-live="off"></output></label><button type="button" id="less" aria-label="One fewer visit">−</button><input type="range" id="n" min="0" max="10"><button type="button" id="more" aria-label="One more visit">+</button></div><p id="read" role="status"></p></div></div>
+  <p id="read" role="status"></p>
+  <div class="visits"><label for="n">Visits <output id="nl" for="n" aria-live="off"></output></label><button type="button" id="less" aria-label="One fewer visit">−</button><input type="range" id="n" min="0" max="10"><button type="button" id="more" aria-label="One more visit">+</button></div></div></div></div>
 </div>
-<section class="cinema" id="cinema" aria-labelledby="cinema-title">
-<div class="cinema-copy">
-<p class="kicker">Algebra 1 · 24 seconds · Narrated in 3D</p>
-<h2 id="cinema-title">Will $60 get you in?</h2>
-<p>Your friends want to climb every Friday for four weeks. The gym charges $15 a visit and $20 to join. Someone says $60 will cover you. Check the receipt.</p>
-<label class="pause-lesson"><input type="checkbox" id="predictPause"> Pause before the reveal</label>
-<p id="pausePrompt" role="status"></p>
-<div id="overtime" hidden>
-<h3>A fifth Friday?</h3><p>You already paid $80. How much extra will one more visit cost?</p>
-<div class="row"><button class="btn alt" data-extra="15">$15</button><button class="btn alt" data-extra="35">$35</button><button class="btn alt" data-extra="95">$95</button></div>
-<p id="extraFeedback" role="status"></p></div>
-<details><summary>Read the visual explanation</summary><p>Four blue visit cards total $60. A single gold membership card adds $20. The full cost is $20 + 4 × $15 = $80.</p></details>
-<a class="adult" href="#films">Explore the narrated examples ↓</a>
-</div>
-<div class="cinema-player">
-<video controls playsinline preload="none" id="membership" width="1280" height="720" poster="./video/membership.jpg" aria-labelledby="cinema-title">
-<source src="./video/membership.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="./video/membership.vtt">
-</video>
-<div class="chapters" role="group" aria-label="Membership film chapters">
-<button type="button" data-scene="0">Group chat</button>
-<button type="button" data-scene="4">Budget</button>
-<button type="button" data-scene="8">Visits</button>
-<button type="button" data-scene="12">Subtotal</button>
-<button type="button" data-scene="16">Joining fee</button>
-<button type="button" data-scene="20">Total</button>
-</div>
-<a class="small" href="./video/membership.mp4" download="More-Ways-In-Membership.mp4">Download MP4</a>
-</div>
-</section>
 </div></section>
 
-<section class="band deep" id="predict"><div class="in">
-<p class="kicker">Experiment · One more visit</p>
-<h2>Which side will drop?</h2>
-<div class="labgrid">
-<div class="balanceBox">
-<div class="row readout"><span>Gym A <b id="aTotal"></b></span><span id="visitCount"></span><span>Gym B <b id="bTotal"></b></span></div>
-<canvas id="trial" aria-label="The more expensive side drops. Totals are shown above." role="img" hidden></canvas>
-<div id="bars"><div><i></i><b>A</b></div><div><i></i><b>B</b></div></div>
-<p class="small" id="gesture">Bar height represents total cost.</p>
-</div>
-<div><h3 id="prompt"></h3><p id="rates"></p>
-<p>Predict the heavier side after one more visit. The higher total weighs more.</p>
-<div class="row" id="choices"><button class="btn alt" data-pick="A">A drops</button><button class="btn alt" data-pick="tie">Level</button><button class="btn alt" data-pick="B">B drops</button></div>
-<div id="explain" role="status"></div>
-<div id="follow" hidden>
-<details id="reason"><summary>Check your reasoning</summary><p id="answerKey"></p></details>
-<div class="row"><button class="btn" id="change"></button><button class="btn alt" id="repeat">Replay</button></div>
-</div>
-</div></div></div></section>
-<section id="films" class="band"><div class="in">
-<p class="kicker">Film studio · Three worked examples</p>
-<h2>What did the student see?</h2>
-<p>Choose a response to see why the lesson might offer that explanation. Explore the original narrated films without changing the lesson results.</p>
-<div class="labgrid theater">
-<div id="filmMenu" role="group" aria-label="Choose an example"></div>
-<div><video controls playsinline preload="none" id="screening" aria-label="Worked example"></video>
-<div class="chapters" id="markers" aria-label="Jump to a chapter" role="group"></div>
-<p class="small" id="screenStatus" role="status"></p>
-<details id="words"><summary>Read the transcript</summary><div id="captions"></div></details>
-</div></div>
-<div class="row"><a class="btn alt" href="./how">How it was made →</a><a href="./plan">Read the product plan →</a></div>
-</div></section>
-<section class="band deep" style="padding-bottom:0"><div class="in"><h2>Scroll to solve it</h2><p>Whatever you do to one side, you do to the other. The scale shows why: it stays level at every step.</p>
+<section class="band deep" id="teacher"><div class="in"><h2>What the teacher sees</h2>
+<p>Your attempts above appear here. They stay in this tab, are never sent anywhere, and disappear when you reload.</p>
+<div class="kpis" id="kpis" hidden><div class="glow"><b id="k1"></b>questions solved</div><div class="glow"><b id="k2"></b>right on the first try</div><div class="glow"><b id="k3"></b>films finished</div><div class="glow"><b id="k4"></b>new-number questions solved within two tries after help</div></div>
+<div class="two"><div class="glow"><h3>Activity</h3><ul id="log"></ul></div>
+<div class="glow"><h3>When help appears</h3><p><label for="limit">Offer a film after</label> <select id="limit"><option value="1">1 miss</option><option value="2" selected>2 misses</option><option value="3">3 misses</option></select> on the same question.</p><p>Your setting travels in the link, so you set it once for the whole class.</p><div class="row"><button type="button" class="btn" id="share">Copy student link</button><button type="button" class="btn alt" id="reset">Start over</button></div><p id="shared" class="small" role="status"></p></div></div></div></section>
+
+<section class="band deep solve" id="solve"><div class="in"><h2>Scroll to solve it</h2><p>When do the two gyms cost the same? Whatever you do to one side, you do to the other, and the scale stays level.</p>
 <div class="story"><div class="pin"><canvas id="story3d" aria-hidden="true"></canvas></div><div>
 <div class="step on" data-i="0"><p class="did">Set the two costs equal</p><code>20 + 15n = 50 + 10n</code><p>The letter n is the number of visits. Yellow blocks are join fees. Blue blocks are visits.</p></div>
-<div class="step" data-i="1"><p class="did">Subtract 10n from both sides</p><code>20 + 5n = 50</code><p>Gym B's visits are gone. Gym A keeps the extra 5 dollars a visit.</p></div>
-<div class="step" data-i="2"><p class="did">Subtract 20 from both sides</p><code>5n = 30</code><p>Each visit closes 5 dollars of the 30 dollar gap. How many visits close all of it? The blocks are zoomed in here.</p></div>
-<div class="step" data-i="3"><p class="did">Divide both sides by 5</p><code>n = 6</code><p>Split each side into five equal parts. Each n matches a 6, so 6 visits close the gap.</p></div>
+<div class="step" data-i="1"><p class="did">Subtract 10n from both sides</p><code><s>20 + 15n = 50 + 10n</s>20 + 5n = 50</code><p>Gym B's visits are gone. Gym A keeps the extra 5 dollars a visit.</p></div>
+<div class="step" data-i="2"><p class="did">Subtract 20 from both sides</p><code><s>20 + 5n = 50</s>5n = 30</code><p>Each visit closes 5 dollars of the 30 dollar gap. How many visits close all of it? The blocks are zoomed in here.</p></div>
+<div class="step" data-i="3"><p class="did">Divide both sides by 5</p><code><s>5n = 30</s>n = 6</code><p>Split each side into five equal parts. Each n matches a 6, so 6 visits close the gap.</p></div>
 <div class="step" data-i="4"><p class="did">Check it in both gyms</p><code>110 = 110</code><p>20 + 90 and 50 + 60 both make 110. After 6 visits, the gyms cost the same.</p></div>
 </div></div></div></section>
 
-<section class="band"><div class="in"><h2>Teacher view · This lesson</h2>
-<p>These update while you use the lesson. They stay in this tab, are never sent anywhere, and disappear when you reload.</p>
-<div class="kpis"><div class="glow"><b id="k1"></b>questions solved</div><div class="glow"><b id="k2"></b>right on the first try</div><div class="glow"><b id="k3"></b>films finished</div><div class="glow"><b id="k4"></b>of questions switched to new numbers after help, solved within two tries.</div></div>
-<div class="two"><div class="glow"><h3>Event log</h3><ul id="log"></ul></div>
-<div class="glow"><h3>Teacher control</h3><p><label for="limit">Offer a film after</label> <select id="limit"><option value="1">1 miss</option><option value="2" selected>2 misses</option><option value="3">3 misses</option></select> on the same question.</p><p>Your setting travels in the link, so you set it once for the whole class.</p><div class="row"><button type="button" class="btn" id="share">Copy student link</button><button type="button" class="btn alt" id="reset">Start over</button></div><p id="shared" class="small" role="status" style="margin:12px 0 0;overflow-wrap:anywhere"></p></div></div></div></section>
+<section class="band deep predict" id="predict"><div class="in">
+<div class="labgrid">
+<div class="balanceBox">
+<div class="row readout"><span>Gym A <b id="aTotal"></b></span><span id="visitCount"></span><span>Gym B <b id="bTotal"></b></span></div>
+<canvas id="trial" aria-label="The side that costs more sits lower. Totals are shown above." role="img" hidden></canvas>
+<div id="bars"><div><i></i><u></u><b>A</b></div><div><i></i><u></u><b>B</b></div></div>
+<p class="small" id="gesture">Bar height represents total cost.</p>
+</div>
+<div><h2>What happens one visit later?</h2><h3 id="prompt"></h3><p id="rates"></p>
+<p id="askNext">Which side will be heavier after one more visit? The side that costs more weighs more.</p>
+<div class="row" id="choices"><button type="button" class="btn alt" data-pick="A">Gym A</button><button type="button" class="btn alt" data-pick="tie">Level</button><button type="button" class="btn alt" data-pick="B">Gym B</button></div>
+<div id="explain" role="status"></div>
+<div id="follow" hidden>
+<details id="reason"><summary>Check your reasoning</summary><p id="answerKey"></p></details>
+<div class="row"><button type="button" class="btn" id="change"></button><button type="button" class="btn alt" id="repeat">Replay</button></div>
+</div>
+</div></div></div></section>
 
-<section class="band"><div class="in" id="reasoning"></div></section><section class="band deep"><div class="in"><h2>Why I built this</h2><div class="cards">
-<div class="glow tilt rise"><h3>What I saw as a teacher</h3><p>I assigned an Amplify Classroom activity on absolute value functions in August 2025, and reviewed functions and volume in Amplify Desmos Math Grade 8 in December 2026. Students with gaps often can't name the concept they are missing, so they don't know what help to ask for.</p></div>
-<div class="glow tilt rise"><h3>What Amplify already does well</h3><p><a href="https://admsample.amplify.com/?p=187">Responsive Feedback</a> shows students the meaning of their answers, and the program has <a href="https://service.amplify.com/article/9614232-amplify-desmos-math-navigating-a-unit">mini-lessons and personalized learning</a>.</p></div>
-<div class="glow tilt rise"><h3>What is still open</h3><p>A short lesson picked by the mistake, inside the core high school lesson, at the moment a student is stuck. It has not been tested with students. <a href="./plan">Testing it is the first step of the plan</a>.</p></div>
+<section class="band" id="why"><div class="in why"><div><h2>Why I built this</h2>
+<p class="lead">Students with gaps often can't name the concept they are missing, so they don't know what help to ask for.</p>
+<p>I assigned an Amplify Classroom activity on absolute value functions in August 2025, and looked through Amplify Desmos Math Grade 8 materials in December 2026. <a href="https://admsample.amplify.com/?p=187">Responsive Feedback</a> already shows students the meaning of their answers, and the program has <a href="https://service.amplify.com/article/9614232-amplify-desmos-math-navigating-a-unit">mini-lessons and personalized learning</a>.</p>
+<p>What I did not see is a short lesson, matched to the mistake, inside the core high school lesson at the moment a student is stuck.</p></div>
+<dl class="facts rise">
+<div><dt>Who it is for</dt><dd>Algebra 1 students who miss the same question twice</dd></div>
+<div><dt>The decision</dt><dd>Ask how they got there first. Then teach the whole method.</dd></div>
+<div><dt>The measure</dt><dd>They solve it again with new numbers in two tries or fewer</dd></div>
+<div><dt>The trade-off</dt><dd>A full solution can be copied, so only new numbers count</dd></div>
+<div><dt>What is not known</dt><dd>Whether it helps. No students have used it. <a href="./plan">Testing it is step one of the plan.</a></dd></div></dl></div></section>
+
+<section class="band deep levels" id="lessons"><div class="in"><h2>Could the format stretch?</h2><p>The pilot is Algebra 1. These two early experiments test whether the same steps work for a six-year-old and for a calculus student.</p>
+<div class="cards">
+<a href="./course?topic=calculus" class="level rise"><img width="1280" height="720" loading="lazy" src="./video/calculus.jpg" alt=""><div><small>Calculus, ages 16–18</small><h3>Race day</h3><p>Your speed display died. Recover the reading from track footage.</p></div></a>
+<a href="./course?topic=primary" class="level rise"><img width="1280" height="720" loading="lazy" src="./video/primary.jpg" alt=""><div><small>Addition, ages 5–7</small><h3>Light up Pip’s sky</h3><p>Tap the stars to make ten, then count on.</p></div></a>
 </div></div></section></main>
-<footer><div class="in small">More Ways In is a concept by Sheila Tran. Narration uses a computer-generated voice. No personal data is collected.</div></footer>
+<!--footer-->
 <script type="module" src="/src/app.js"></script></body></html>

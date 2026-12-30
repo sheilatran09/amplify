@@ -36,9 +36,10 @@ fee.
 Check by counting up: 20, 35, 50, 65, 80. It
 matches.
 
-00:00:44.810 --> 00:00:51.184
-If you got 60, you left out the join fee. If
-you got 140, you paid it 4 times.
+00:00:44.810 --> 00:00:53.849
+If you got 60, check two things: the join fee,
+and Gym A's visit price. If you got 140, you
+paid the fee 4 times.
 
-00:00:51.234 --> 00:00:53.527
+00:00:53.899 --> 00:00:56.192
 Now try one with new numbers.

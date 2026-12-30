@@ -43,7 +43,7 @@ def board():
         (T(5, .3), 'work', 150, 30, SOFT, 'cost = 20 + 15 × visits', 600), (T(5, 1.0), 'work', 214, 34, WHITE, 'visits = 4', 600), (T(6, .9), 'work', 284, 40, BLUE, '15 × 4 = 60', 800),
         (T(8, .4), 'work', 354, 40, SUN, '20 + 60 = 80', 800), (T(8, 2.3), 'work', 446, 62, MINT, '$80', 800),
         (T(9, .2), 'check', 150, 32, WHITE, 'Count up', 800), *[(T(9, 1.35+.65*i), 'check', 206, 34, MINT, ('    '*0)+str(v), 800, i*88) for i, v in enumerate((20, 35, 50, 65, 80))],
-        (T(10, .3), 'check', 306, 30, CORAL, '60: no join fee', 600), (T(10, 3.1), 'check', 356, 30, CORAL, '140: joined 4 times', 600), (T(11), 'check', 452, 40, SUN, 'Your turn', 800)]
+        (T(10, .3), 'check', 306, 30, CORAL, '60: check fee and price', 600), (T(10, 5.8), 'check', 356, 30, CORAL, '140: joined 4 times', 600), (T(11), 'check', 452, 40, SUN, 'Your turn', 800)]
     if key == 'tie': return [
         (T(0, .5), 'know', 160, 34, SUN, 'A: $20 join, $15 a visit', 600), (T(0, 2), 'know', 212, 34, SUN, 'B: $50 join, $10 a visit', 600), (T(2, .5), 'know', 306, 34, WHITE, 'Start: B costs $30 more', 600), (T(3, .8), 'know', 362, 34, BLUE, 'Each visit: gap shrinks $5', 600),
         (T(4, .3), 'method', 190, 32, WHITE, '1. Write each cost', 600), (T(4, 2.2), 'method', 252, 32, WHITE, '2. Set them equal', 600), (T(4, 3.0), 'method', 344, 44, MINT, 'cost A = cost B', 800),

@@ -44,12 +44,12 @@ export function instrument(canvas,motion,ready){
   const pan=new T.Group();root.add(pan);
   block(pan,3.46,.28,2.13,0x444c8a,0,.16,0);
   block(pan,3.28,.10,2.06,0xbfcaff,0,.34,0);
-  block(pan,2.62,.055,.05,i?0xff9a84:0x58ffde,0,.15,1.073);
+  block(pan,2.62,.055,.05,i?0xcbaaff:0x8fd3ff,0,.15,1.073);
   let floor=.4;
   const tokens=Array.from({length:i+6},(_,j)=>{
     const fee=i&&j===0,amount=fee?p.fee:p.rate,h=amount*.039;
-    const mesh=block(pan,2.75,h-.027,1.63,fee?colors.join:i?0xff8a7b:colors.mint,0,floor+h/2,0,'$'+amount);
-    if(i&&!fee)mesh.children[1].material.color.setHex(0x201831);
+    const mesh=block(pan,2.75,h-.027,1.63,fee?colors.join:i?0xcbaaff:0x8fd3ff,0,floor+h/2,0,'$'+amount);
+    if(!fee)mesh.children[1].material.color.setHex(0x201831);
     floor+=h;
     return {mesh,level:mesh.position.y,rank:j-i};
   });
