@@ -1,3 +1,5 @@
+import {mountExhibit} from './exhibit.js';
+import './gallery.css';
 import { mountPaths } from './rebuild.js';
 import '@fontsource-variable/lexend';
 import './style.css';
@@ -12,6 +14,18 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search), student = params.get('view') === 'student';
 if (student) document.documentElement.classList.add('student');
 reveal();
+if(!student){
+ mountExhibit(webgl);
+ function choose(towers){
+  $('exhibit').hidden=towers;document.querySelector('.toy').hidden=!towers;
+  $('weigh').setAttribute('aria-pressed',String(!towers));$('towers').setAttribute('aria-pressed',String(towers));
+  if(towers){
+   if($('balanceReplay').textContent.includes('Pause'))$('balanceReplay').click();
+   if($('toyGo').textContent.startsWith('Show')&&$('toyGo').onclick)$('toyGo').click();
+  }
+ }
+ $('weigh').onclick=()=>choose(false);$('towers').onclick=()=>choose(true);
+}
 
 /* ---------- 3D, loaded after the text so the page is readable at once ---------- */
 let scale = null;
@@ -20,7 +34,7 @@ const visitBlocks = (side, g, n) => [{ id: `${side}join`, label: `$${g.join} joi
   ...Array.from({ length: n }, (_, i) => ({ id: `${side}${i}`, label: `$${g.per}`, value: g.per, kind: 'visit' }))];
 if (webgl) document.fonts.load('800 92px "Lexend Variable"', '$20 join 15n').then(async () => {
   const [{ hero }, { Scale3D }] = await Promise.all([import('./hero3d.js'), import('./scale3d.js')]);
-  if (!student) { const compare = hero($('hero3d'), calm); $('toyGo').onclick = () => { const on = compare(); $('toyGo').textContent = on ? 'Back to the two answers' : 'Show what Gym A costs'; $('toySay').textContent = on ? 'Gym A costs $20 to join plus four $15 visits, $80. Leo left out the fee. Sam used the other gym’s visit price.' : TOY; }; }
+  if (!student) { const compare = hero($('hero3d'), calm); $('toyGo').onclick = () => { const on = compare(); $('toyGo').textContent = on ? 'Back to the two answers' : 'Show what Gym A costs'; $('toySay').textContent = on ? 'Gym A costs $20 to join plus four $15 visits, $80. Leo left out the fee. Sam used the other gym’s visit price.' : TOY; }; if(!$("hero3d").closest(".toy").hidden)$("toyGo").click(); }
   scale = new Scale3D($('scale'), { calm }); drawStage();
   const story = new Scale3D($('story3d'), { calm });
   const J = (id, label, value) => ({ id, label, value, kind: 'join' }), V = (id, label, value, show) => ({ id, label, value, kind: 'visit', show });
@@ -35,8 +49,20 @@ if (webgl) document.fonts.load('800 92px "Lexend Variable"', '$20 join 15n').the
   let shown = -1;
   const go = i => { if (i !== shown) { shown = i; story.set(...steps[i]); document.querySelectorAll('.step').forEach((s, k) => s.classList.toggle('on', k === i)); } };
   go(0);
-  const watch = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) go(Number(e.target.dataset.i)); }), { rootMargin: innerWidth <= 860 ? '-68% 0px -22% 0px' : '-45% 0px -45% 0px' });
-  document.querySelectorAll('.step').forEach(s => watch.observe(s));
+  const stepsOnPage=[...document.querySelectorAll('.step')];
+  let pending=false;
+  function nearest(){
+    pending=false;
+    const target=innerHeight*(innerWidth<=860?.76:.5);
+    let distance=Infinity,chosen=0;
+    stepsOnPage.forEach((s,i)=>{
+      const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-target);
+      if(d<distance){distance=d;chosen=i}
+    });
+    if(distance<innerHeight)go(chosen);
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(nearest)}}
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
 }).catch(() => { document.documentElement.classList.add('flat'); if (way === 'scale') { way = 'table'; drawStage(); } });
 else document.documentElement.classList.add('flat');
 

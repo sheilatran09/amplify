@@ -31,7 +31,7 @@ jobs:
           base='https://more-ways-in-sheila-tran.vercel.app'
           verify() {
             curl -fsSL --max-time 15 "$base/" -o "$RUNNER_TEMP/home" || return 1
-            if ! grep -q 'id="toyGo"' "$RUNNER_TEMP/home"; then
+            if ! grep -q 'id="countVisits"' "$RUNNER_TEMP/home"; then
               echo "The homepage has not picked up this release. Check which main commit Vercel deployed."
               return 1
             fi

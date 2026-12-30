@@ -90,5 +90,54 @@ try {
  await page.emulateMedia({media:'print'});
  assert.ok(await page.isVisible('#slip')&&!await page.isVisible('#board'));
  console.log('Classroom graph, teacher override, cross-tab responses, pilot gates and print verified');
+ await page.emulateMedia({media:'screen',reducedMotion:'no-preference'});
+ const route=slug=>host+'/'+slug+(process.env.SITE?'':'.html');
+ await page.goto(route('plan'));
+ await page.focus('#confidence');await page.keyboard.press('Home');
+ assert.match(await page.textContent('#rank'),/rank 6/);
+ await page.click('#restore');assert.match(await page.textContent('#rank'),/rank 1/);
+ await page.goto(route('how'));
+ await page.waitForSelector('#drop');
+ assert.ok(+await page.textContent('#sampleCount')>0);
+ await page.goto(host+'/');
+ await page.waitForSelector('#exhibit');
+ for(const width of [320,390,768,1024,1440]){
+   await page.setViewportSize({width,height:850});
+   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.hero h1,.hero .copy a,#exhibit,.dial')].every(el=>{
+     const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>0;
+   })),'hero bounds at '+width);
+ }
+ await page.click('#balanceReplay');
+ await page.waitForFunction(()=>document.querySelector('#turns').textContent==='1');
+ await page.focus('#countVisits');await page.keyboard.press('End');
+ assert.equal(await page.textContent('#leoCost'),'$90');
+ assert.equal(await page.textContent('#samCost'),'$80');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.waitForSelector('#balanceReplay',{state:'hidden'});
+ await page.setViewportSize({width:390,height:844});
+ await page.click('#towers');assert.ok(await page.isVisible('.toy'));
+ await page.waitForFunction(()=>document.documentElement.classList.contains('flat')||document.getElementById('hero3d').dataset.settled==='true');
+ if(await page.isVisible('#hero3d'))assert.match(await page.textContent('#toySay'),/80/);
+ await page.click('#weigh');assert.ok(await page.isVisible('#exhibit'));
+ await page.goto(route('course')+'?topic=calculus');
+ await page.click('#model button');assert.equal(await page.inputValue('#gap'),'0');
+ await page.goto(route('classroom')+'#pilot');
+ await page.waitForSelector('.dotsgrid');
+ assert.equal(await page.locator('.dotsgrid .yes').count(),58);
+ assert.equal(await page.locator('.dotsgrid .gone').count(),10);
+ console.log('Verified responsive balance, replay, reduced motion, confidence ranking and cohort visuals');
+ const plain=await browser.newPage({viewport:{width:375,height:800},reducedMotion:'reduce'});
+ await plain.addInitScript(()=>{
+   const get=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(type,...opts){return type==='webgl2'?null:get.call(this,type,...opts)};
+ });
+ await plain.goto(host+'/');
+ await plain.waitForSelector('#lineScale rect');
+ await plain.focus('#countVisits');await plain.keyboard.press('Home');
+ assert.equal(await plain.textContent('#leoCost'),'$0');
+ assert.equal(await plain.textContent('#samCost'),'$20');
+ assert.equal(await plain.locator('#lineScale text').count(),1);
+ await plain.close();
+ console.log('Verified SVG fallback at zero visits with WebGL disabled');
  assert.deepEqual(errors,[]);
 } finally {await browser.close()}

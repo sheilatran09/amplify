@@ -1,6 +1,8 @@
 import '@fontsource-variable/lexend';
 import './style.css';
 import './story.css';
+import './gallery.css';
+import {receipt} from './graphics.js';
 import './cinema.js';
 import { cohort } from './cohort.js';
 import { reveal } from './motion.js';
@@ -17,6 +19,7 @@ function select(i){
  $('equation').innerHTML='<strong>'+(p.fee?'$'+p.fee+' + ':'')+'4 × $'+p.rate+' = $'+sum+'</strong>'+
  '<p>'+ (i?'Sam used Gym A’s fee with Gym B’s visit price.':'Leo paid for four visits at the right price.')+'</p><h3>Ask: '+
  (i?'Which gym charges $10 a visit?':'What would you owe before your first visit?')+'</h3><p class="small">'+(diagnose(first,sum).code==='multiple-paths'?'The lesson sees only $60, so it asks before it hints.':'')+'</p>';
+ receipt($('equation'),p);
 }
 [...$('work').children].forEach((b,i)=>b.onclick=()=>select(i));select(0);
 function check(full){

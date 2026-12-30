@@ -8,6 +8,14 @@ An independent math product prototype by **Sheila Tran**, high school math teach
 
 [![Illustrated climbing club group chat asking whether $60 covers four visits](public/video/membership.jpg)](https://more-ways-in-sheila-tran.vercel.app/story#cinema)
 
+## Start with the interactive balance
+
+[![Compare two ways of arriving at $60](docs/screens/desktop.jpg)](https://more-ways-in-sheila-tran.vercel.app/)
+
+Ask what happens after one more visit. Move the slider from four to five. Leo’s rule produces $75 and Sam’s produces $70. The balance represents their calculations. **Check Gym A at 4** returns to the original four visits and reveals the real price of $80.
+
+[Mobile layout](docs/screens/mobile.jpg) · [Drop the physics blocks](https://more-ways-in-sheila-tran.vercel.app/how#sandbox) · [Change the film confidence estimate](https://more-ways-in-sheila-tran.vercel.app/plan#priorities)
+
 ## Try the product in 90 seconds
 
 1. **Surface the ambiguity.** In the [first question](https://more-ways-in-sheila-tran.vercel.app/#try), enter `60`. The scale weighs your $60 against what Gym A charges. Choose `4 × $15`, then `$20 + 4 × $10`, and the blocks change to match. Enter `60` again for the film, then solve a version with new numbers.

@@ -39,3 +39,10 @@ Vite builds six entry points. The application has no backend or database. Vercel
 - **Reduced motion is respected.** Scenes settle at once and nothing animates in.
 - **The browser plays the films.** Volume, captions, speed, picture-in-picture and full screen come built in.
 - **Teacher settings live in the link**, such as `?view=student&after=2`. Nothing is stored.
+
+## Interactive visuals
+
+- **Visit comparison.** `src/exhibit.js` uses the same cost rules as the teacher lab. `src/instrument.js` draws beveled 3D blocks with an orthographic camera and a damped beam. Each block’s height encodes its price. The keyboard slider also works with the SVG fallback. The separate Gym A view uses `src/hero3d.js` with the original four-visit example.
+- **Physics sandbox.** `src/sandbox.js` loads on request on the making-of page. Cannon handles rigid-body collisions. The lesson’s answers never depend on physics. Reduced motion shows the settled result.
+- **Case study.** `src/graphics.js` divides the same $60 strip into proportional charges as the selected learner changes. The optional star effect in the addition lesson runs after a successful attempt.
+- **Product plan.** `src/page.js` reorders six estimates by reach × impact × confidence ÷ effort. Ranking is a discussion aid. Dependencies and accessibility commitments still constrain sequencing.
